@@ -23,10 +23,10 @@ export default function HomePage() {
   return (
     <>
       {/* v2 background: flat cool light grey (Orbix reference), no texture or glow.
-          Cards on this page get rounder corners (24px instead of 16px). */}
+          Cards on this page get rounder corners (24px instead of 16px) and no shadow. */}
       {/* v2 colour scheme (Taski reference): bright blue accent instead of orange, cool light background. */}
       <div
-        className="relative isolate flex flex-1 flex-col bg-[#eceef3] [&_.rounded-2xl]:rounded-[24px]"
+        className="relative isolate flex flex-1 flex-col bg-[#eceef3] [&_.rounded-2xl]:rounded-[24px] [&_.rounded-2xl]:shadow-none"
         style={v2Blue}
       >
       <TopBar crumbs={["Dashboard"]} flat />
