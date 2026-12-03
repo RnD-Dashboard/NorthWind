@@ -17,8 +17,21 @@ const SEG = [
   { key: "shortlisted", label: "Shortlisted", dot: "bg-ink-700" },
 ] as const;
 
-const UP_MAX = Math.max(...pipelineDays.map((d) => d.contacted + d.replied));
-const DOWN_MAX = Math.max(...pipelineDays.map((d) => d.shortlisted));
+/* Bars: 4 per day, heights on a smooth (cosine) curve through the daily values, normalised to 0–1. */
+const PER_DAY = 4;
+const ups = pipelineDays.map((d) => d.contacted + d.replied);
+const downs = pipelineDays.map((d) => d.shortlisted);
+const smooth = (arr: number[], x: number) => {
+  const i = Math.min(Math.floor(x), arr.length - 1), j = Math.min(i + 1, arr.length - 1), f = x - i;
+  const c = (1 - Math.cos(f * Math.PI)) / 2;
+  return arr[i] * (1 - c) + arr[j] * c;
+};
+const UP_MAX = Math.max(...ups), DOWN_MAX = Math.max(...downs);
+const BARS = Array.from({ length: pipelineDays.length * PER_DAY }, (_, k) => {
+  const x = (k + 0.5) / PER_DAY - 0.5; // position in days, centred on each day
+  const cx = Math.max(0, x);
+  return { x, up: Math.max(0.08, smooth(ups, cx) / UP_MAX), down: Math.max(0.08, smooth(downs, cx) / DOWN_MAX) };
+});
 
 export function ActivityChart() {
   const today = pipelineDays.length - 1;
@@ -46,37 +59,32 @@ export function ActivityChart() {
         <span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-ink-700" />Shortlisted</span>
       </div>
 
-      {/* waveform: outreach above the centre line, shortlisted below. Five evenly spaced bars per day,
-          stepping smoothly towards the next day so it reads as one continuous wave. */}
-      <div className="relative mt-4 flex min-h-[260px] flex-1 flex-col" onMouseLeave={() => setActive(today)}>
-        <div className="flex flex-1 items-stretch justify-between gap-[3px]">
-          {pipelineDays.map((day, i) => {
-            const next = pipelineDays[Math.min(i + 1, pipelineDays.length - 1)];
-            const up = day.contacted + day.replied, upN = next.contacted + next.replied;
-            const dist = Math.abs(i - active);
-            const tone = dist === 0 ? 2 : dist === 1 ? 1 : 0;
-            const upC = ["bg-gray-200", "bg-brand-200", "bg-brand-500"][tone];
-            const downC = ["bg-gray-100", "bg-gray-300", "bg-ink-700"][tone];
-            return (
-              <button
-                key={day.day}
-                onMouseEnter={() => setActive(i)}
-                onFocus={() => setActive(i)}
-                aria-label={`${day.day}: ${up} contacted or replied, ${day.shortlisted} shortlisted`}
-                className="flex min-w-0 flex-1 justify-between gap-[3px]"
-              >
-                {[0, 0.2, 0.4, 0.6, 0.8].map((f) => {
-                  const u = up + (upN - up) * f, dn = day.shortlisted + (next.shortlisted - day.shortlisted) * f;
-                  return (
-                    <span key={f} className="flex w-full max-w-[5px] flex-col">
-                      <span className="flex flex-1 items-end pb-[2px]"><span className={cn("w-full rounded-full transition-colors duration-200", upC)} style={{ height: `${Math.max(u / UP_MAX, 0.06) * 92}%` }} /></span>
-                      <span className="flex flex-1 items-start pt-[2px]"><span className={cn("w-full rounded-full transition-colors duration-200", downC)} style={{ height: `${Math.max(dn / DOWN_MAX, 0.06) * 92}%` }} /></span>
-                    </span>
-                  );
-                })}
-              </button>
-            );
-          })}
+      {/* waveform: one continuous row of thin, evenly spaced bars. Outreach (contacted + replied) rises
+          above the centre line, shortlisted hangs below it. Heights follow a smooth curve through the
+          daily values; the colour fades in around the hovered day. */}
+      <div className="relative mt-5 flex min-h-[220px] flex-1 flex-col" onMouseLeave={() => setActive(today)}>
+        <div className="relative flex flex-1">
+          <div className="absolute inset-0 flex items-stretch justify-between">
+            {BARS.map((b, k) => {
+              const w = Math.max(0, 1 - Math.abs(b.x - active) / 1.6); // 1 at the hovered day, fading to 0
+              return (
+                <span key={k} className="flex w-[3px] flex-col sm:w-1">
+                  <span className="flex flex-1 items-end pb-[3px]">
+                    <span className="w-full rounded-full transition-[background-color,opacity] duration-300" style={{ height: `${b.up * 96}%`, backgroundColor: w > 0 ? `color-mix(in srgb, var(--brand-500) ${Math.round(35 + w * 65)}%, #f3f3f3)` : "#e9e9e9" }} />
+                  </span>
+                  <span className="flex flex-1 items-start pt-[3px]">
+                    <span className="w-full rounded-full transition-[background-color] duration-300" style={{ height: `${b.down * 80}%`, backgroundColor: w > 0 ? `color-mix(in srgb, #3a3a3a ${Math.round(25 + w * 65)}%, #f3f3f3)` : "#efefef" }} />
+                  </span>
+                </span>
+              );
+            })}
+          </div>
+          {/* invisible day columns for hover */}
+          <div className="absolute inset-0 flex">
+            {pipelineDays.map((day, i) => (
+              <button key={day.day} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} aria-label={`${day.day}: ${day.contacted + day.replied} contacted or replied, ${day.shortlisted} shortlisted`} className="h-full flex-1" />
+            ))}
+          </div>
         </div>
         {/* day labels */}
         <div className="mt-2 flex justify-between gap-[3px]">
