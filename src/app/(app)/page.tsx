@@ -2,7 +2,7 @@ import { Mail, MailOpen, UserCheck } from "lucide-react";
 import { TopBar } from "@/components/shell/page-header";
 import { OverviewHeader } from "@/components/home/overview-header";
 import { SourcedCard } from "@/components/home/sourced-card";
-import { ActivityChart } from "@/components/home/activity-chart";
+import { ActivityChart } from "@/components/home-v2/activity-chart";
 import { MetricCard } from "@/components/home/metric-card";
 import { ReplyBreakdown } from "@/components/home/reply-breakdown";
 import { TopMatchesCard } from "@/components/home/top-matches-card";
