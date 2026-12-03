@@ -23,9 +23,10 @@ export default function HomePage() {
           top middle, sweeps out to the right and comes back down to the bottom middle. */}
       <div className="relative isolate flex flex-1 flex-col bg-[#f5f4f2]">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          {/* very light diagonal-line texture over the whole page */}
-          <div className="absolute inset-0 opacity-[0.035] [background-image:repeating-linear-gradient(135deg,#000_0_1.5px,transparent_1.5px_6px)]" />
-          <div className="sticky top-0 h-dvh overflow-hidden">
+          {/* layer 1 (bottom): very light diagonal-line texture */}
+          <div className="absolute inset-0 z-0 opacity-[0.02] [background-image:repeating-linear-gradient(135deg,#000_0_1.5px,transparent_1.5px_6px)]" />
+          {/* layer 2: the glow, above the texture; the dashboard sits on top of both */}
+          <div className="sticky top-0 z-[1] h-dvh overflow-hidden">
             <div className="absolute inset-0 opacity-50 [filter:blur(70px)]">
               <div
                 className="absolute inset-[-6%]"
