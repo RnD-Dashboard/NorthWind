@@ -6,10 +6,10 @@ export function Delta({ value, suffix = "vs last week", className }: { value: nu
   const up = value >= 0;
   return (
     <span className={cn("inline-flex items-center gap-1.5 text-xs", className)}>
-      <span className={cn("grid size-4 place-items-center rounded-full text-white", up ? "bg-primary" : "bg-danger")}>
+      <span className={cn("grid size-4 place-items-center rounded-full text-white", up ? "bg-success" : "bg-danger")}>
         {up ? <ArrowUpRight className="size-2.5" strokeWidth={3} /> : <ArrowDownRight className="size-2.5" strokeWidth={3} />}
       </span>
-      <span className={cn("font-medium tabular", up ? "text-primary" : "text-danger")}>
+      <span className={cn("font-medium tabular", up ? "text-success" : "text-danger")}>
         {up ? "+" : ""}
         {value}%
       </span>
