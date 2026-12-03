@@ -10,6 +10,7 @@ import { OpenRolesCard } from "@/components/home-v2/open-roles-card";
 import { ShortlistList } from "@/components/home/shortlist-list";
 import { DotMatrix, LineChart } from "@/components/home-v2/mini-charts";
 import { pipelineDays, shortlistDaily } from "@/lib/mock";
+import { v2Blue } from "@/lib/v2-theme";
 
 /*
  * Layout
@@ -26,19 +27,7 @@ export default function HomePage() {
       {/* v2 colour scheme (Taski reference): bright blue accent instead of orange, cool light background. */}
       <div
         className="relative isolate flex flex-1 flex-col bg-[#f3f5f9]"
-        style={{
-          ["--brand-50" as string]: "#eef4ff",
-          ["--brand-100" as string]: "#dce8ff",
-          ["--brand-200" as string]: "#bcd2ff",
-          ["--brand-400" as string]: "#6a9cff",
-          ["--brand-500" as string]: "#3b7bf6",
-          ["--brand-600" as string]: "#2a66e8",
-          ["--brand-700" as string]: "#1d4fc4",
-          ["--primary" as string]: "#2a66e8",
-          ["--accent" as string]: "#eef4ff",
-          ["--accent-foreground" as string]: "#2a66e8",
-          ["--ring" as string]: "#2a66e8",
-        }}
+        style={v2Blue}
       >
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           {/* layer 1 (bottom): very light diagonal-line texture */}
