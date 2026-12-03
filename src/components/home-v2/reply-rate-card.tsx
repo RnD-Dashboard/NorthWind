@@ -1,15 +1,17 @@
 import { ArrowUpRight, MailOpen } from "lucide-react";
 import { replyBreakdown } from "@/lib/mock";
 
-/* Reply rate (v2): same content as the v1 metric card, on a blue gradient like Top matches. */
+/* Reply rate (v2): same content as the v1 metric card, on a dark card with a blue glowing ring. */
+/* eslint-disable @next/next/no-img-element */
 const SHADE = ["bg-white", "bg-white/60", "bg-white/25"];
 
 export function ReplyRateCard() {
   return (
-    <section className="relative flex flex-col overflow-hidden rounded-2xl bg-gradient-to-bl from-[#7fb3ff] via-brand-500 to-brand-700 p-4 text-white shadow-[0_8px_24px_-8px_rgba(42,102,232,0.5)]">
-      {/* soft light + line texture, as on Top matches */}
-      <div aria-hidden className="pointer-events-none absolute -left-12 -top-16 size-56 rounded-full bg-white/20 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-40 [background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.16)_0_2px,transparent_2px_9px)] [mask-image:linear-gradient(160deg,black,transparent_75%)]" />
+    <section className="relative isolate flex flex-col overflow-hidden rounded-2xl bg-[#01030d] p-4 text-white">
+      {/* the glowing ring sits off to the right, partly cut by the card edges */}
+      <img src="/images/v2/reply-glow.webp" alt="" aria-hidden className="pointer-events-none absolute -right-[18%] top-1/2 -z-10 w-[92%] max-w-none -translate-y-1/2 select-none" />
+      {/* keeps the text side calm and readable */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#01030d]/80 via-[#01030d]/25 to-transparent" />
 
       <div className="relative flex items-center gap-2 text-[13px] font-medium">
         <span className="grid size-7 place-items-center rounded-full bg-white/15"><MailOpen className="size-3.5" strokeWidth={1.75} /></span>
