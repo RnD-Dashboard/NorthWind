@@ -5,7 +5,7 @@ import Link from "next/link";
 import localFont from "next/font/local";
 import { useState } from "react";
 import { ArrowUpRight, Check, MailWarning, MessageSquareReply, PauseCircle, Plus, Sparkles, X } from "lucide-react";
-import { searches, shortlisted, user } from "@/lib/mock";
+import { pipelineDays, searches, shortlistDaily, shortlisted, user, weeklySourced } from "@/lib/mock";
 import { cn } from "@/lib/utils";
 
 /*
@@ -60,37 +60,119 @@ function Header() {
   );
 }
 
-/* ------------------------------------------------- 1. pipeline, full width */
+/* ------------------------------------------- 1. pipeline: four cards with charts */
 
-const STAGES = [
-  { v: 1284, l: "Sourced", d: "profiles reviewed by Lasso" },
-  { v: 126, l: "Shortlisted", d: "saved to your collections" },
-  { v: 84, l: "Contacted", d: "first emails sent" },
-  { v: 15, l: "Replied", d: "candidates wrote back" },
-];
+const SOURCED_WEEKS = weeklySourced; // profiles sourced per week, last 12 weeks
+const SHORT_DAYS = shortlistDaily; // shortlisted per day, last 14 days
+const CONTACT_DAYS = pipelineDays.map((d) => ({ label: d.day, value: d.contacted }));
+const REPLY_DAYS = pipelineDays.map((d) => ({ label: d.day, value: d.replied }));
+
+function StageCard({ label, value, desc, conv, from, to, children }: { label: string; value: number; desc: string; conv?: number; from: string; to: string; children: React.ReactNode }) {
+  return (
+    <div className={cn(card, "flex min-h-[250px] flex-col p-5")}>
+      <div className="flex h-6 items-center gap-2 text-[12.5px] text-[#6a6a6a]">
+        {label}
+        {/* share of the previous step that made it here */}
+        {conv !== undefined && <Lime>{conv}%</Lime>}
+      </div>
+      <div className={cn(num, "mt-2 text-[44px] leading-none text-[#3a3a3a]")}>{value.toLocaleString("en-US")}</div>
+      <div className="mt-1.5 text-[11.5px] text-[#9a9a9a]">{desc}</div>
+      <div className="mt-auto pt-5">{children}</div>
+      <div className="mt-2 flex justify-between text-[10.5px] text-[#aaa]"><span>{from}</span><span>{to}</span></div>
+    </div>
+  );
+}
+
+/** Weekly bars; the latest week is highlighted. */
+function WeekBars({ data }: { data: { label: string; value: number }[] }) {
+  const max = Math.max(...data.map((d) => d.value));
+  return (
+    <div className="flex h-16 items-end gap-1.5">
+      {data.map((d, i) => {
+        const last = i === data.length - 1;
+        return (
+          <div key={d.label} className="group relative flex h-full flex-1 items-end" title={`${d.label}: ${d.value}`}>
+            <div className={cn("w-full rounded-[5px] transition-colors", last ? "bg-[#1d1d1d]" : "bg-black/[0.09] group-hover:bg-black/20")} style={{ height: `${(d.value / max) * 100}%` }} />
+            {last && <span className={cn(num, "absolute -top-5 left-1/2 -translate-x-1/2 text-[11px] text-[#1d1d1d]")}>{d.value}</span>}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Smooth line with a soft fill and a dot on the latest day. */
+function SmoothLine({ data }: { data: { label: string; value: number }[] }) {
+  const W = 240, H = 64, max = Math.max(...data.map((d) => d.value));
+  const pts = data.map((d, i) => [(i / (data.length - 1)) * W, H - 4 - (d.value / max) * (H - 10)] as const);
+  const path = pts.map(([x, y], i) => {
+    if (i === 0) return `M${x},${y}`;
+    const [px, py] = pts[i - 1];
+    const cx = (px + x) / 2;
+    return `C${cx},${py} ${cx},${y} ${x},${y}`;
+  }).join(" ");
+  const [lx, ly] = pts[pts.length - 1];
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-16 w-full overflow-visible">
+      <defs>
+        <linearGradient id="short-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#ff7a3d" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="#ff7a3d" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path d={`${path} L${W},${H} L0,${H} Z`} fill="url(#short-fill)" />
+      <path d={path} fill="none" stroke="#ff7a3d" strokeWidth="1.8" vectorEffect="non-scaling-stroke" />
+      <circle cx={lx} cy={ly} r="3.5" fill="#fff" stroke="#ff7a3d" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}
+
+/** One column of pixel dots per day. */
+function DotColumns({ data }: { data: { label: string; value: number }[] }) {
+  const max = Math.max(...data.map((d) => d.value));
+  return (
+    <div className="flex h-16 items-end justify-between">
+      {data.map((d, i) => (
+        <span key={d.label} className="flex flex-col-reverse gap-[3px]" title={`${d.label}: ${d.value}`}>
+          {Array.from({ length: max }).map((_, k) => (
+            <span key={k} className={cn("size-[6px] rounded-full", k < d.value ? (i === data.length - 1 ? "bg-[#1d1d1d]" : "bg-[#6a6a6a]") : "bg-black/[0.06]")} />
+          ))}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** Slim lollipop bars; days with replies get a lime head. */
+function Lollipops({ data }: { data: { label: string; value: number }[] }) {
+  const max = Math.max(...data.map((d) => d.value), 1);
+  return (
+    <div className="flex h-16 items-end justify-between">
+      {data.map((d) => (
+        <span key={d.label} className="flex h-full flex-col items-center justify-end" title={`${d.label}: ${d.value}`}>
+          <span className={cn("size-[9px] rounded-full", d.value ? "bg-[#e5f74a] ring-1 ring-[#c9db2f]" : "bg-black/[0.08]")} />
+          <span className="w-px bg-black/20" style={{ height: `${(d.value / max) * 44 + 4}px` }} />
+        </span>
+      ))}
+    </div>
+  );
+}
 
 function Pipeline() {
   return (
-    <div className={cn(card, "p-6 lg:p-8")}>
-      <CardHead title="Your pipeline" href="/collections" action="Open library" />
-      <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4 lg:gap-0">
-        {STAGES.map((s, i) => {
-          const prev = STAGES[i - 1];
-          const conv = prev ? Math.round((s.v / prev.v) * 1000) / 10 : null;
-          return (
-            <div key={s.l} className={cn("relative lg:px-6", i > 0 && "lg:border-l lg:border-black/[0.07]", i === 0 && "lg:pl-0")}>
-              <div className="flex items-center gap-2 text-[12px] text-[#8a8a8a]">
-                {s.l}
-                {/* share of the previous step that made it here */}
-                {conv !== null && <Lime>{conv}%</Lime>}
-              </div>
-              <div className={cn(num, "mt-2 text-[44px] leading-none text-[#3a3a3a] sm:text-[48px] lg:text-[56px]")}>{s.v.toLocaleString("en-US")}</div>
-              <div className="mt-2 text-[11.5px] text-[#9a9a9a]">{s.d}</div>
-              <Ticks className="mt-5" n={30} hi={Math.max(2, Math.round((s.v / STAGES[0].v) * 29))} />
-            </div>
-          );
-        })}
-      </div>
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 [&>*]:min-w-0">
+      <StageCard label="Sourced" value={1284} desc="profiles reviewed by Lasso" from={SOURCED_WEEKS[0].label} to="This week">
+        <WeekBars data={SOURCED_WEEKS} />
+      </StageCard>
+      <StageCard label="Shortlisted" value={126} conv={9.8} desc="saved to your collections" from={SHORT_DAYS[0].label} to="Today">
+        <SmoothLine data={SHORT_DAYS} />
+      </StageCard>
+      <StageCard label="Contacted" value={84} conv={66.7} desc="first emails sent" from={CONTACT_DAYS[0].label} to="Today">
+        <DotColumns data={CONTACT_DAYS} />
+      </StageCard>
+      <StageCard label="Replied" value={15} conv={17.9} desc="candidates wrote back" from={REPLY_DAYS[0].label} to="Today">
+        <Lollipops data={REPLY_DAYS} />
+      </StageCard>
     </div>
   );
 }
