@@ -1,6 +1,6 @@
 import { Mail, MailOpen, UserCheck } from "lucide-react";
 import { TopBar } from "@/components/shell/page-header";
-import { HeroBanner } from "@/components/home-v2/hero-banner";
+import { OverviewHeader } from "@/components/home/overview-header";
 import { SourcedCard } from "@/components/home/sourced-card";
 import { ActivityChart } from "@/components/home-v2/activity-chart";
 import { MetricCard } from "@/components/home/metric-card";
@@ -42,10 +42,9 @@ export default function HomePage() {
         </div>
       <TopBar crumbs={["Dashboard"]} flat />
       <div className="mx-auto w-full max-w-[1684px] px-4 pb-8 pt-4 lg:px-8">
-        <HeroBanner />
+        <OverviewHeader />
 
-        {/* the first row of cards rises out of the banner */}
-        <div className="relative z-10 -mt-16 px-3 sm:px-5">
+        <div className="mt-5">
           <div className="grid grid-cols-2 gap-3 xl:grid-cols-12">
             <div className="contents xl:col-span-5 xl:flex xl:flex-col xl:gap-3">
               <div className="col-span-2 flex md:col-span-1 xl:block">
