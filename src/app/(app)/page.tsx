@@ -23,8 +23,8 @@ export default function HomePage() {
           top middle, sweeps out to the right and comes back down to the bottom middle. */}
       <div className="relative isolate flex flex-1 flex-col bg-[#f5f4f2]">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          {/* very light hatched-tile texture over the whole page */}
-          <div className="absolute inset-0 opacity-[0.035]" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2744%27%20height%3D%2744%27%3E%3Cdefs%3E%3Cpattern%20id%3D%27h%27%20width%3D%275%27%20height%3D%275%27%20patternUnits%3D%27userSpaceOnUse%27%20patternTransform%3D%27rotate%2845%29%27%3E%3Crect%20width%3D%271.4%27%20height%3D%275%27%20fill%3D%27%23000%27/%3E%3C/pattern%3E%3C/defs%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2740%27%20height%3D%2740%27%20rx%3D%276%27%20fill%3D%27url%28%23h%29%27/%3E%3C/svg%3E\")", backgroundSize: "44px 44px" }} />
+          {/* very light diagonal-line texture over the whole page */}
+          <div className="absolute inset-0 opacity-[0.035] [background-image:repeating-linear-gradient(135deg,#000_0_1.5px,transparent_1.5px_6px)]" />
           <div className="sticky top-0 h-dvh overflow-hidden">
             <div className="absolute inset-0 opacity-50 [filter:blur(70px)]">
               <div
