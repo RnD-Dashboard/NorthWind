@@ -6,7 +6,7 @@ import { ActivityChart } from "@/components/home/activity-chart";
 import { MetricCard } from "@/components/home/metric-card";
 import { ReplyBreakdown } from "@/components/home/reply-breakdown";
 import { TopMatchesCard } from "@/components/home/top-matches-card";
-import { OpenRolesCard } from "@/components/home/open-roles-card";
+import { OpenRolesCard } from "@/components/home-v2/open-roles-card";
 import { ShortlistList } from "@/components/home/shortlist-list";
 
 /*
