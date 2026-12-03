@@ -22,29 +22,13 @@ import { v2Blue } from "@/lib/v2-theme";
 export default function HomePage() {
   return (
     <>
-      {/* v2: only the page background changes. A very light glow in an arrow shape: it starts at the
-          top middle, sweeps out to the right and comes back down to the bottom middle. */}
+      {/* v2 background: flat cool light grey (Orbix reference), no texture or glow.
+          Cards on this page get rounder corners (24px instead of 16px). */}
       {/* v2 colour scheme (Taski reference): bright blue accent instead of orange, cool light background. */}
       <div
-        className="relative isolate flex flex-1 flex-col bg-[#f3f5f9]"
+        className="relative isolate flex flex-1 flex-col bg-[#eceef3] [&_.rounded-2xl]:rounded-[24px]"
         style={v2Blue}
       >
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          {/* layer 1 (bottom): very light diagonal-line texture */}
-          <div className="absolute inset-0 z-0 opacity-[0.02] [background-image:repeating-linear-gradient(135deg,#000_0_1.5px,transparent_1.5px_6px)]" />
-          {/* layer 2: the glow, above the texture; the dashboard sits on top of both */}
-          <div className="sticky top-0 z-[1] h-dvh overflow-hidden">
-            <div className="absolute inset-0 opacity-50 [filter:blur(70px)]">
-              <div
-                className="absolute inset-[-6%]"
-                style={{
-                  clipPath: "polygon(38% 0%, 74% 0%, 100% 50%, 74% 100%, 38% 100%, 66% 50%)",
-                  background: "linear-gradient(180deg, #d6e4ff 0%, #e1ebff 30%, #dff0f4 55%, #e3e6fb 80%, #d9e5ff 100%)",
-                }}
-              />
-            </div>
-          </div>
-        </div>
       <TopBar crumbs={["Dashboard"]} flat />
       <div className="mx-auto w-full max-w-[1684px] px-4 pb-8 pt-4 lg:px-8">
         <OverviewHeader />
