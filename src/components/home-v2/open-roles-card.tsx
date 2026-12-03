@@ -37,7 +37,7 @@ export function OpenRolesCard() {
               <Link href={`/search/${r.id}`} className="group grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl bg-gray-25 px-3 py-2 transition-colors hover:bg-gray-50 @md:grid-cols-[auto_minmax(0,1fr)_minmax(0,150px)_auto_auto]">
                 <Icon className="size-4 text-gray-500" strokeWidth={1.75} />
                 <span className="min-w-0">
-                  <span className="block truncate text-[13px] text-foreground">{r.title}</span>
+                  <span className="block truncate text-[13px] font-medium text-foreground">{r.title}</span>
                   <span className="mt-2 block h-1 rounded-full bg-gray-100 @md:hidden">
                     <span className="block h-full rounded-full bg-gradient-to-r from-brand-400 to-brand-500" style={{ width: `${pct}%` }} />
                   </span>
