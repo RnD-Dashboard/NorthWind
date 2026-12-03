@@ -1,3 +1,4 @@
+import { DotBar } from "./dot-bar";
 import Link from "next/link";
 import { BarChart3, BriefcaseBusiness, ChevronRight, Code, PenTool, Plus, TrendingUp } from "lucide-react";
 import { roles as baseRoles } from "@/lib/mock";
@@ -38,15 +39,11 @@ export function OpenRolesCard() {
                 <Icon className="size-4 text-gray-500" strokeWidth={1.75} />
                 <span className="min-w-0">
                   <span className="block truncate text-[13px] font-medium text-foreground">{r.title}</span>
-                  <span className="mt-2 block h-1 rounded-full bg-gray-100 @md:hidden">
-                    <span className="block h-full rounded-full bg-gradient-to-r from-brand-400 to-brand-500" style={{ width: `${pct}%` }} />
-                  </span>
+                  <DotBar pct={pct} className="mt-2 @md:hidden" />
                 </span>
                 <span className="hidden items-center gap-2 @md:flex">
                   <span className="w-8 text-right text-xs text-gray-500 tabular">{pct}%</span>
-                  <span className="h-1.5 flex-1 rounded-full bg-gray-100">
-                    <span className="block h-full rounded-full bg-gradient-to-r from-brand-400 to-brand-500" style={{ width: `${pct}%` }} />
-                  </span>
+                  <DotBar pct={pct} className="flex-1" />
                 </span>
                 <span className="text-xs text-gray-500 tabular">
                   <span className="font-medium text-foreground">{r.shortlisted}</span> / {r.target}
@@ -64,9 +61,7 @@ export function OpenRolesCard() {
         <span>
           <span className="font-medium text-foreground tabular">{totalShort}</span> of {totalTarget} shortlisted across {roles.length} roles
         </span>
-        <span className="h-1 flex-1 rounded-full bg-gray-100">
-          <span className="block h-full rounded-full bg-ink-900" style={{ width: `${Math.round((totalShort / totalTarget) * 100)}%` }} />
-        </span>
+        <DotBar pct={Math.round((totalShort / totalTarget) * 100)} tone="ink" className="flex-1" />
         <span className="tabular">{Math.round((totalShort / totalTarget) * 100)}%</span>
       </div>
     </section>

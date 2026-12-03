@@ -7,7 +7,7 @@ import { MetricCard } from "@/components/home/metric-card";
 import { ReplyRateCard } from "@/components/home-v2/reply-rate-card";
 import { TopMatchesCardV2 } from "@/components/home-v2/top-matches-card";
 import { OpenRolesCard } from "@/components/home-v2/open-roles-card";
-import { ShortlistList } from "@/components/home/shortlist-list";
+import { ShortlistList } from "@/components/home-v2/shortlist-list";
 import { DotMatrix, LineChart } from "@/components/home-v2/mini-charts";
 import { pipelineDays, shortlistDaily } from "@/lib/mock";
 import { v2Blue } from "@/lib/v2-theme";
