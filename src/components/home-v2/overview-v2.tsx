@@ -279,14 +279,14 @@ const TONE_DOT: Record<string, string> = { blue: "bg-[#ff7a3d]", violet: "bg-[#8
 function RecentlyShortlisted() {
   const people = shortlisted.slice(0, 4);
   return (
-    <div className={cn(card, "p-6")}>
+    <div className={cn(card, "flex h-full flex-col p-6")}>
       <CardHead title="Recently shortlisted" href="/collections" action="View all" />
-      <div className="mt-4 space-y-2">
+      <div className="mt-4 flex flex-1 flex-col gap-2">
         {people.map((p) => {
           const col = collections.find((x) => x.id === p.collection)!;
           const st = STATUS[p.status];
           return (
-            <Link key={p.id} href={`/candidates/${p.id}`} className="flex flex-wrap items-center gap-3 rounded-[20px] bg-white/80 p-3 transition-colors hover:bg-white sm:flex-nowrap">
+            <Link key={p.id} href={`/candidates/${p.id}`} className="flex flex-1 flex-wrap items-center gap-3 rounded-[20px] bg-white/80 p-3 transition-colors hover:bg-white sm:flex-nowrap">
               <img src={p.avatar} alt="" className="size-10 shrink-0 rounded-full object-cover" />
               <div className="min-w-0 flex-1">
                 <div className="truncate text-[13px] text-[#2a2a2a]">{p.name}</div>
@@ -313,13 +313,13 @@ function RecentlyShortlisted() {
 
 function OpenRoles() {
   return (
-    <div className={cn(card, "p-6")}>
+    <div className={cn(card, "flex h-full flex-col p-6")}>
       <CardHead title="Open roles" href="/searches" />
-      <div className="mt-4 space-y-2">
+      <div className="mt-4 flex flex-1 flex-col gap-2">
         {searches.map((r) => {
           const live = r.status === "searching";
           return (
-            <Link key={r.id} href="/searches" className="block rounded-[20px] bg-white/80 p-4 transition-colors hover:bg-white">
+            <Link key={r.id} href="/searches" className="flex flex-1 flex-col justify-center rounded-[20px] bg-white/80 p-4 transition-colors hover:bg-white">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="truncate text-[13px] text-[#2a2a2a]">{r.title}</div>
