@@ -4,7 +4,7 @@
 import Link from "next/link";
 import localFont from "next/font/local";
 import { useState } from "react";
-import { ArrowDownRight, ArrowUpRight, Check, ChevronRight, Mail, MailOpen, Plus, Share2, Upload, UserCheck } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, ChevronRight, Plus, Share2, Upload } from "lucide-react";
 import { OptionsMenu } from "@/components/ui/pop";
 import { ImportDialog, AddRoleDialog } from "@/components/popups/page-popups";
 import { ShareDialog } from "@/components/popups/common-popups";
@@ -23,7 +23,7 @@ const pixel = localFont({ src: "../../app/fonts/GeistPixel-Circle.woff2", variab
 
 const card = "rounded-[28px] bg-[#f6f6f6] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_1px_2px_rgba(0,0,0,0.04)]";
 const num = "font-[family-name:var(--font-pixel)] tabular-nums tracking-[-0.02em]";
-const pillBtn = "inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-[12px] text-[#2a2a2a] shadow-sm transition-colors hover:bg-[#fafafa]";
+const textBtn = "inline-flex items-center gap-1.5 text-[12px] text-[#6a6a6a] transition-colors hover:text-[#1d1d1d]";
 
 /** Change vs last period: lime when up, soft red when down. */
 function Delta({ value, suffix, light }: { value: number; suffix?: string; light?: boolean }) {
@@ -80,31 +80,27 @@ function Sourced() {
         </span>
       </div>
 
-      {/* each search as a soft segment, filled to its progress */}
-      <div className="mt-5 grid grid-cols-2 gap-2">
+      {/* each search as a quiet row with a thin progress line */}
+      <ul className="mt-6 divide-y divide-black/[0.06] border-y border-black/[0.06]">
         {searches.map((s) => {
           const live = s.status === "searching";
           return (
-            <Link key={s.id} href={`/search/${s.id}`} className="group rounded-[18px] bg-white/70 p-3 transition-colors hover:bg-white">
-              <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-[11.5px] text-[#2a2a2a]">{s.title}</span>
-                <span className={cn("size-1.5 shrink-0 rounded-full", live ? "animate-pulse bg-[#ff7a3d]" : "bg-[#3cae3f]")} />
-              </div>
-              <div className="mt-2.5 h-5 overflow-hidden rounded-full bg-[#ececec]">
-                <div className={cn("flex h-full items-center justify-end rounded-full pr-1.5", live ? "bg-gradient-to-r from-[#ffd9c2] to-[#ff7a3d]" : "bg-gradient-to-r from-[#d9efc8] to-[#3cae3f]")} style={{ width: `${Math.max(s.progress * 100, 18)}%` }}>
-                  <span className="size-2.5 rounded-full bg-white" />
-                </div>
-              </div>
-              <div className="mt-1.5 text-[10.5px] text-[#9a9a9a]"><span className={cn(num, "text-[#4a4a4a]")}>{s.strong}</span> strong</div>
-            </Link>
+            <li key={s.id}>
+              <Link href={`/search/${s.id}`} className="flex items-center gap-3 py-2.5 hover:opacity-70">
+                <span className={cn("size-1.5 shrink-0 rounded-full", live ? "animate-pulse bg-[#ff7a3d]" : "bg-[#bdbdbd]")} />
+                <span className="min-w-0 flex-1 truncate text-[12.5px] text-[#2a2a2a]">{s.title}</span>
+                <span className="h-[2px] w-16 shrink-0 rounded-full bg-black/[0.08]"><span className="block h-full rounded-full bg-[#2a2a2a]" style={{ width: `${s.progress * 100}%` }} /></span>
+                <span className="w-16 shrink-0 text-right text-[11.5px] text-[#9a9a9a]"><span className={cn(num, "text-[#4a4a4a]")}>{s.strong}</span> strong</span>
+              </Link>
+            </li>
           );
         })}
-      </div>
+      </ul>
 
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mt-5 flex flex-wrap items-center gap-5">
         <Link href="/search/new" className="inline-flex items-center gap-1.5 rounded-full bg-[#1d1d1d] px-4 py-2 text-[12px] text-white hover:bg-black"><Plus className="size-3.5" />New search</Link>
-        <ImportDialog triggerClassName={pillBtn} trigger={<><Upload className="size-3.5 text-[#6a6a6a]" />Import list</>} />
-        <ShareDialog title="Share hiring report" link="report-nov" triggerClassName={pillBtn} trigger={<><Share2 className="size-3.5 text-[#6a6a6a]" />Share report</>} />
+        <ImportDialog triggerClassName={textBtn} trigger={<><Upload className="size-3.5" />Import list</>} />
+        <ShareDialog title="Share hiring report" link="report-nov" triggerClassName={textBtn} trigger={<><Share2 className="size-3.5" />Share report</>} />
       </div>
     </div>
   );
@@ -120,7 +116,7 @@ function TopMatches() {
   const top = shortlisted.slice(0, 3);
   return (
     <div className="mt-8">
-      <div className="flex items-end justify-between border-b border-black/[0.07] pb-2">
+      <div className="flex items-end justify-between">
         <div className="flex items-center gap-2">
           <span className="text-[14px] text-[#1d1d1d]">Top matches</span>
           <span className="text-[11.5px] text-[#9a9a9a]">Best of this week</span>
@@ -138,37 +134,27 @@ function TopMatches() {
             <div className="mt-auto">
               <div className="text-[10.5px] text-white/85">Match</div>
               <div className={cn(num, "text-[40px] leading-none")}>{c.match}%</div>
-              <div className="mt-2 h-1 rounded-full bg-white/30"><div className="h-full rounded-full bg-white" style={{ width: `${c.match}%` }} /></div>
             </div>
           </Link>
         ))}
       </div>
-      <div className="mt-3 grid grid-cols-3 gap-3">
-        {([["Design", 38], ["Engineering", 21], ["Growth", 17]] as const).map(([k, v]) => (
-          <div key={k} className="rounded-[18px] bg-white/70 px-3 py-2">
-            <div className="text-[10.5px] text-[#9a9a9a]">{k}</div>
-            <div className={cn(num, "text-[20px] leading-tight text-[#2a2a2a]")}>{v}</div>
-          </div>
+      <p className="mt-3 text-[11.5px] text-[#9a9a9a]">
+        {([["Design", 38], ["Engineering", 21], ["Growth", 17]] as const).map(([k, v], i) => (
+          <span key={k}>{i > 0 && <span className="mx-2 text-[#cfcfcf]">·</span>}{k} <span className={cn(num, "text-[#4a4a4a]")}>{v}</span></span>
         ))}
-      </div>
+      </p>
     </div>
   );
 }
 
 /* ------------------------------------------------------ middle column */
 
-function SmallMetric({ icon: Icon, label, value, delta }: { icon: React.ElementType; label: string; value: string; delta: number }) {
+function SmallMetric({ label, value, delta }: { label: string; value: string; delta: number }) {
   return (
-    <div className={cn(card, "flex aspect-square min-h-[170px] flex-col p-5 sm:aspect-auto xl:aspect-square")}>
-      <div className="flex items-start justify-between">
-        <span className="grid size-9 place-items-center rounded-full bg-white shadow-sm"><Icon className="size-4 text-[#4a4a4a]" /></span>
-        <span className="text-right text-[11.5px] text-[#9a9a9a]">vs last month</span>
-      </div>
-      <div className="mt-3 text-[13px] text-[#2a2a2a]">{label}</div>
-      <div className="mt-auto flex items-end justify-between gap-2">
-        <span className={cn(num, "text-[44px] leading-none text-[#2a2a2a]")}>{value}</span>
-        <span className="mb-1"><Delta value={delta} /></span>
-      </div>
+    <div className={cn(card, "flex min-h-[160px] flex-col p-5")}>
+      <div className="text-[12.5px] text-[#6a6a6a]">{label}</div>
+      <div className={cn(num, "mt-auto text-[44px] leading-none text-[#2a2a2a]")}>{value}</div>
+      <div className="mt-2"><Delta value={delta} suffix="vs last month" /></div>
     </div>
   );
 }
@@ -176,30 +162,20 @@ function SmallMetric({ icon: Icon, label, value, delta }: { icon: React.ElementT
 function ReplyRate() {
   return (
     <div className={cn(card, "p-5")}>
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <span className="grid size-9 place-items-center rounded-full bg-white shadow-sm"><MailOpen className="size-4 text-[#4a4a4a]" /></span>
-          <div>
-            <div className="text-[13px] text-[#2a2a2a]">Reply rate</div>
-            <Delta value={12.2} suffix="vs last month" />
-          </div>
+      <div className="flex items-end justify-between gap-3">
+        <div>
+          <div className="text-[12.5px] text-[#6a6a6a]">Reply rate</div>
+          <div className="mt-2"><Delta value={12.2} suffix="vs last month" /></div>
         </div>
         <span className={cn(num, "text-[40px] leading-none text-[#2a2a2a]")}>18%</span>
       </div>
-      <div className="mt-4 flex gap-1">
-        {replyBreakdown.map((s, i) => (
-          <div key={s.key} style={{ width: `${s.pct}%` }}>
-            <div className="mb-1.5 text-[10.5px]">
-              {i === 0 ? <span className="inline-flex h-4 items-center rounded-full bg-[#e5f74a] px-1.5 font-medium text-[#2b3000]">{s.pct}%</span> : <span className="inline-block h-4 leading-4 text-[#9a9a9a]">{s.pct}%</span>}
-            </div>
-            <div className={cn("h-2 rounded-full", i === 0 ? "bg-[#ff7a3d]" : i === 1 ? "bg-[#2a2a2a]" : "bg-[#dcdcdc]")} />
-          </div>
-        ))}
+      <div className="mt-5 flex h-[3px] gap-1">
+        {replyBreakdown.map((s, i) => <div key={s.key} className={cn("h-full rounded-full", i === 0 ? "bg-[#ff7a3d]" : i === 1 ? "bg-[#2a2a2a]" : "bg-[#d4d4d4]")} style={{ width: `${s.pct}%` }} />)}
       </div>
-      <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1">
+      <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1">
         {replyBreakdown.map((s, i) => (
-          <span key={s.key} className="inline-flex items-center gap-1.5 text-[11px] text-[#8a8a8a]">
-            <span className={cn("size-1.5 rounded-full", i === 0 ? "bg-[#ff7a3d]" : i === 1 ? "bg-[#2a2a2a]" : "bg-[#cfcfcf]")} />{s.label}
+          <span key={s.key} className="inline-flex items-center gap-1.5 text-[11px] text-[#9a9a9a]">
+            <span className={cn("size-1.5 rounded-full", i === 0 ? "bg-[#ff7a3d]" : i === 1 ? "bg-[#2a2a2a]" : "bg-[#d4d4d4]")} />{s.label} <span className={cn(num, "text-[#4a4a4a]")}>{s.pct}%</span>
           </span>
         ))}
       </div>
@@ -242,7 +218,7 @@ function PipelineActivity() {
             return (
               <button key={day.day} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} aria-label={`${day.day}: ${day.shortlisted} shortlisted, ${day.contacted} contacted, ${day.replied} replied`} className="flex flex-col items-center">
                 <div className="flex flex-col-reverse gap-1">
-                  {Array.from({ length: ROWS }).map((_, r) => <span key={r} className={cn("rounded-full transition-opacity", cells[r] ?? "bg-[#ececec]", !on && cells[r] && "opacity-80")} style={{ width: "var(--cell)", height: "var(--cell)" }} />)}
+                  {Array.from({ length: ROWS }).map((_, r) => <span key={r} className={cn("rounded-full transition-opacity", cells[r] ?? "bg-black/[0.035]", !on && cells[r] && "opacity-80")} style={{ width: "var(--cell)", height: "var(--cell)" }} />)}
                 </div>
                 <span className={cn("mt-2 text-[10px]", on ? "rounded-full bg-[#e5f74a] px-1.5 text-[#2b3000]" : "text-[#aaa]", i % 2 === 1 && !on && "max-sm:invisible")}>{day.day.split(" ")[1]}</span>
               </button>
@@ -274,7 +250,7 @@ function OpenRoles() {
   const totalTarget = roles.reduce((n, r) => n + r.target, 0);
   const totalPct = Math.round((totalShort / totalTarget) * 100);
   return (
-    <section className="relative flex h-full flex-col overflow-hidden rounded-[32px] p-5" style={{ background: "radial-gradient(90% 60% at 100% 0%, #c9e3a0 0%, transparent 60%), radial-gradient(80% 60% at 0% 100%, #f6b39f 0%, transparent 65%), radial-gradient(70% 50% at 100% 100%, #f3a7b8 0%, transparent 60%), #ebe6e1" }}>
+    <section className="relative flex h-full flex-col overflow-hidden rounded-[32px] p-5" style={{ background: "radial-gradient(80% 45% at 100% 0%, #dcecc2 0%, transparent 65%), radial-gradient(80% 45% at 0% 100%, #f7cfc2 0%, transparent 70%), #f2efec" }}>
       <div className="flex items-center justify-between gap-3">
         <div className="text-[18px] font-light tracking-[-0.02em] text-[#1d1d1d]">Open roles</div>
         <AddRoleDialog
@@ -288,77 +264,74 @@ function OpenRoles() {
         <span className="mb-1 text-[12px] text-[#6a6a6a]">of {totalTarget} shortlisted across {roles.length} roles</span>
       </div>
       <div className="mt-3 flex items-center gap-2">
-        <div className="relative h-1.5 flex-1 rounded-full bg-white/60"><span className="absolute inset-y-0 left-0 rounded-full bg-[#1d1d1d]" style={{ width: `${totalPct}%` }} /></div>
+        <div className="relative h-[2px] flex-1 rounded-full bg-black/[0.08]"><span className="absolute inset-y-0 left-0 rounded-full bg-[#1d1d1d]" style={{ width: `${totalPct}%` }} /></div>
         <span className={cn(num, "text-[13px] text-[#2a2a2a]")}>{totalPct}%</span>
       </div>
 
-      <div className="mt-5 flex flex-col gap-3">
+      <ul className="mt-6 divide-y divide-black/[0.07] border-t border-black/[0.07]">
         {roles.map((r) => {
           const pct = Math.round((r.shortlisted / r.target) * 100);
           return (
-            <Link key={r.id} href={`/search/${r.id}`} className="group flex flex-col rounded-[22px] bg-white/55 p-4 backdrop-blur-md transition-colors hover:bg-white/75">
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <div className="truncate text-[13px] text-[#1d1d1d]">{r.title}</div>
-                  <div className="mt-0.5 text-[11px] text-[#6a6a6a]"><span className={cn(num, "text-[#1d1d1d]")}>{r.shortlisted}</span> / {r.target} · {pct}%</div>
-                </div>
-                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-white/80 text-[#6a6a6a] group-hover:text-[#1d1d1d]"><ChevronRight className="size-3.5" /></span>
-              </div>
-              <div className="mt-3 grid grid-cols-10 gap-1.5">
-                {Array.from({ length: r.target }).map((_, k) => (
-                  <span key={k} className={cn("grid aspect-square place-items-center rounded-[8px]", k < r.shortlisted ? "bg-white shadow-sm" : "bg-white/35")}>
-                    {k < r.shortlisted && <span className="grid size-3.5 place-items-center rounded-full bg-[#e5f74a]"><Check className="size-2 text-[#2b3000]" strokeWidth={3.5} /></span>}
+            <li key={r.id}>
+              <Link href={`/search/${r.id}`} className="group block py-4 hover:opacity-70">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="truncate text-[13px] text-[#1d1d1d]">{r.title}</span>
+                  <span className="flex shrink-0 items-center gap-2 text-[11.5px] text-[#6a6a6a]">
+                    <span><span className={cn(num, "text-[#1d1d1d]")}>{r.shortlisted}</span> / {r.target}</span>
+                    <ChevronRight className="size-3.5 text-[#9a9a9a]" />
                   </span>
-                ))}
-              </div>
-            </Link>
+                </div>
+                <div className="mt-2.5 flex items-center gap-3">
+                  <span className="h-[2px] flex-1 rounded-full bg-black/[0.08]"><span className="block h-full rounded-full bg-[#1d1d1d]" style={{ width: `${pct}%` }} /></span>
+                  <span className={cn(num, "w-9 text-right text-[11.5px] text-[#6a6a6a]")}>{pct}%</span>
+                </div>
+              </Link>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </section>
   );
 }
 
 /* ---------------------------------------------------------- bottom */
 
-const STATUS: Record<CandidateStatus, { label: string; c: string }> = {
-  new: { label: "Not contacted", c: "bg-white text-[#6a6a6a]" },
-  emailed: { label: "Emailed", c: "bg-[#2a2a2a] text-white" },
-  replied: { label: "Replied", c: "bg-[#e5f74a] text-[#2b3000]" },
-  "no-email": { label: "No email yet", c: "bg-[#ffe6d6] text-[#a8480f]" },
+const STATUS: Record<CandidateStatus, { label: string; d: string }> = {
+  new: { label: "Not contacted", d: "bg-[#cfcfcf]" },
+  emailed: { label: "Emailed", d: "bg-[#2a2a2a]" },
+  replied: { label: "Replied", d: "bg-[#9bc400]" },
+  "no-email": { label: "No email yet", d: "bg-[#ff7a3d]" },
 };
 const DOT: Record<string, string> = { blue: "bg-[#5b8def]", violet: "bg-[#8b6cf0]", amber: "bg-[#f5a524]", green: "bg-[#3cae3f]", rose: "bg-[#e5484d]", slate: "bg-[#8a8a8a]" };
 
 function RecentlyShortlisted() {
   return (
-    <div className={cn(card, "@container p-3 sm:p-4")}>
-      <div className="flex items-center justify-between px-2 pb-2 pt-1">
-        <div className="flex items-center gap-2 text-[14px] text-[#1d1d1d]"><UserCheck className="size-4 text-[#6a6a6a]" />Recently shortlisted</div>
-        <Link href="/collections" className="inline-flex items-center gap-1 rounded-full bg-white px-3.5 py-1.5 text-[12px] text-[#2a2a2a] shadow-sm hover:bg-[#fafafa]">View all <ChevronRight className="size-3" /></Link>
+    <div className={cn(card, "@container p-5 sm:p-6")}>
+      <div className="flex items-center justify-between">
+        <div className="text-[14px] text-[#1d1d1d]">Recently shortlisted</div>
+        <Link href="/collections" className={textBtn}>View all <ChevronRight className="size-3" /></Link>
       </div>
-      <div className="space-y-1.5">
+      <ul className="mt-3 divide-y divide-black/[0.06]">
         {shortlisted.slice(0, 4).map((c) => {
           const col = collections.find((x) => x.id === c.collection)!;
           return (
-            <Link key={c.id} href={`/candidates/${c.id}`} className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 rounded-[18px] bg-white/70 px-3 py-2.5 transition-colors hover:bg-white @3xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_auto_minmax(0,200px)_auto]">
-              <span className="flex min-w-0 items-center gap-3">
-                <img src={c.avatar} alt="" className="size-9 shrink-0 rounded-full object-cover" />
-                <span className="min-w-0 leading-tight">
-                  <span className="block truncate text-[13px] text-[#1d1d1d]">{c.name}</span>
-                  <span className="block truncate text-[11px] text-[#9a9a9a]">{c.title} · {c.company}</span>
+            <li key={c.id}>
+              <Link href={`/candidates/${c.id}`} className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-4 py-3 hover:opacity-70 @3xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_140px_60px]">
+                <span className="flex min-w-0 items-center gap-3">
+                  <img src={c.avatar} alt="" className="size-8 shrink-0 rounded-full object-cover" />
+                  <span className="min-w-0 leading-tight">
+                    <span className="block truncate text-[13px] text-[#1d1d1d]">{c.name}</span>
+                    <span className="block truncate text-[11px] text-[#9a9a9a]">{c.title} · {c.company}</span>
+                  </span>
                 </span>
-              </span>
-              <span className="hidden min-w-0 items-center gap-2 text-[12px] text-[#6a6a6a] @3xl:flex"><span className={cn("size-1.5 shrink-0 rounded-full", DOT[col.tone])} /><span className="truncate">{col.name}</span></span>
-              <span className={cn("whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] shadow-sm", STATUS[c.status].c)}>{STATUS[c.status].label}</span>
-              <span className="flex items-center gap-2.5">
-                <span className="hidden h-1.5 flex-1 rounded-full bg-black/[0.07] @3xl:block"><span className="block h-full rounded-full bg-[#ff7a3d]" style={{ width: `${c.match}%` }} /></span>
-                <span className={cn(num, "w-10 text-right text-[15px] text-[#2a2a2a]")}>{c.match}%</span>
-              </span>
-              <ChevronRight className="hidden size-4 text-[#bbb] @3xl:block" />
-            </Link>
+                <span className="hidden min-w-0 items-center gap-2 text-[12px] text-[#9a9a9a] @3xl:flex"><span className={cn("size-1.5 shrink-0 rounded-full", DOT[col.tone])} /><span className="truncate">{col.name}</span></span>
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[11.5px] text-[#6a6a6a]"><span className={cn("size-1.5 rounded-full", STATUS[c.status].d)} />{STATUS[c.status].label}</span>
+                <span className={cn(num, "text-right text-[15px] text-[#2a2a2a]")}>{c.match}%</span>
+              </Link>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </div>
   );
 }
@@ -369,7 +342,7 @@ export function OverviewV2() {
   return (
     <div className={cn(pixel.variable, "min-h-full flex-1 bg-[#e9e9e9]")}>
       <div className="mx-auto w-full max-w-[1684px] px-4 pb-10 pt-6 lg:px-8 lg:pt-8">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-12 [&>*]:min-w-0">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 xl:grid-cols-12 xl:gap-10 [&>*]:min-w-0">
           {/* left */}
           <div className="xl:col-span-4">
             <Overview />
@@ -379,8 +352,8 @@ export function OverviewV2() {
           {/* middle */}
           <div className="flex flex-col gap-4 xl:col-span-4">
             <div className="grid grid-cols-2 gap-4">
-              <SmallMetric icon={UserCheck} label="Shortlisted" value="126" delta={8.2} />
-              <SmallMetric icon={Mail} label="Emails sent" value="84" delta={-5.3} />
+              <SmallMetric label="Shortlisted" value="126" delta={8.2} />
+              <SmallMetric label="Emails sent" value="84" delta={-5.3} />
             </div>
             <ReplyRate />
             <PipelineActivity />
