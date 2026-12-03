@@ -39,7 +39,7 @@ function Item({ href, label, icon: Icon, active }: { href: string; label: string
       aria-current={active ? "page" : undefined}
       className={cn(
         "side-center flex h-8 items-center gap-2.5 rounded-full px-3 text-[13px] transition-colors",
-        active ? "bg-ink-900 font-medium text-white shadow-[0_4px_10px_-4px_rgba(0,0,0,0.45)]" : "text-gray-600 hover:bg-black/[0.04] hover:text-foreground"
+        active ? "bg-gradient-to-r from-brand-400 via-brand-500 to-brand-700 font-medium text-white shadow-[0_6px_14px_-6px_rgba(42,102,232,0.6)]" : "text-gray-600 hover:bg-black/[0.04] hover:text-foreground"
       )}
     >
       <Icon className={cn("size-4 shrink-0", active ? "text-white" : "text-gray-500")} strokeWidth={1.75} />
