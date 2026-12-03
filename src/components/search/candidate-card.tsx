@@ -18,7 +18,7 @@ export function CandidateCard({
       data-status={c.status}
       onClick={onSelect}
       className={cn(
-        "cursor-pointer rounded-2xl border bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.05)] transition-all",
+        "cursor-pointer rounded-[24px] border bg-white p-4 transition-all",
         selected ? "border-brand-400 shadow-md" : "border-black/[0.06] hover:border-black/[0.12] hover:shadow-md"
       )}
     >

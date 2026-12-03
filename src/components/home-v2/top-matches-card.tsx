@@ -20,7 +20,7 @@ export function TopMatchesCardV2() {
   return (
     <Link
       href="/search/s1"
-      className="@container group relative flex min-h-[200px] flex-col overflow-hidden rounded-2xl border border-black/[0.06] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.05),0_4px_12px_-6px_rgba(16,24,40,0.08)]"
+      className="@container group relative flex min-h-[200px] flex-col overflow-hidden rounded-[24px] border border-black/[0.06] bg-white p-4"
     >
 
       <div className="relative flex items-start justify-between">

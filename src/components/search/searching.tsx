@@ -43,7 +43,7 @@ export function Searching({ brief }: { brief: string }) {
   return (
     <div className="relative isolate mx-auto w-full max-w-[720px] px-4 pb-10 pt-10 lg:px-6" data-run-root>
       <div aria-hidden className="fx-aura left-1/2 top-24 -z-10 h-64 w-[min(560px,100%)] -translate-x-1/2 opacity-40" />
-      <div className="rounded-2xl border border-black/[0.06] bg-white p-6 shadow-[0_1px_2px_rgba(16,24,40,0.05),0_4px_12px_-6px_rgba(16,24,40,0.08)] sm:p-8">
+      <div className="rounded-[24px] border border-black/[0.06] bg-white p-6 sm:p-8">
         <div className="flex items-center gap-2 text-xs text-brand-700">
           <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-brand-500 opacity-50" /><span className="relative inline-flex size-2 rounded-full bg-brand-500" /></span>
           <span data-run-status>{status[f.step]}</span>

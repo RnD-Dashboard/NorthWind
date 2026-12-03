@@ -1,4 +1,4 @@
-import { DotBar } from "@/components/home-v2/dot-bar";
+import { DotBar } from "@/components/ui/dot-bar";
 import Link from "next/link";
 import { ChevronRight, Users } from "lucide-react";
 import { Card, CardTitle } from "@/components/ui/delta";

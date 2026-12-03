@@ -1,3 +1,4 @@
+import { DotBar } from "@/components/ui/dot-bar";
 import Link from "next/link";
 import { ArrowRight, Check, FolderPlus, Mail, Radar, Send, Sparkles, UserCheck } from "lucide-react";
 import { TopBar } from "@/components/shell/page-header";
@@ -5,7 +6,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { NewCollectionDialog } from "@/components/popups/shell-popups";
 import { Roll, Beam } from "@/components/ui/fx";
 
-const card = "rounded-2xl border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.05),0_4px_12px_-6px_rgba(16,24,40,0.08)]";
+const card = "rounded-[24px] border border-black/[0.06] bg-white";
 const steps = [
   { done: true, title: "Create your workspace", hint: "Northwind is ready", href: "/settings" },
   { done: true, title: "Connect Gmail", hint: "alex@northwind.com", href: "/settings" },
@@ -29,7 +30,7 @@ export default function WelcomePage() {
               <span className="text-[13px] font-medium">Getting started</span>
               <span className="text-xs text-muted-foreground"><span className="font-medium text-foreground">2</span> of 5 done</span>
             </div>
-            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-gray-100"><div className="h-full w-2/5 rounded-full bg-brand-500" /></div>
+            <DotBar pct={40} className="mt-3" />
             <ol className="mt-5 space-y-1">
               {steps.map((s, i) => (
                 <li key={s.title}>
@@ -48,7 +49,7 @@ export default function WelcomePage() {
             </ol>
           </section>
 
-          <section className="relative overflow-hidden rounded-2xl bg-ink-900 p-6 text-white xl:col-span-5">
+          <section className="relative overflow-hidden rounded-[24px] bg-ink-900 p-6 text-white xl:col-span-5">
             <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-brand-500/25 blur-3xl" />
             <span className="relative inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-xs"><Sparkles className="size-3.5 text-brand-400" />Takes about 4 minutes</span>
             <h2 className="relative mt-4 text-[22px] font-medium leading-tight tracking-[-0.02em]">Start with one role you&apos;re hiring for right now.</h2>

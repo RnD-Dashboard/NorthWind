@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
+import { DotBar } from "@/components/ui/dot-bar";
 import Link from "next/link";
 import { useState } from "react";
 import { Building2, CreditCard, LogOut, Mail, Plus, Sparkles, User, Users } from "lucide-react";
@@ -15,7 +16,7 @@ import { user, workspace } from "@/lib/mock";
 import { cn } from "@/lib/utils";
 import { Roll } from "@/components/ui/fx";
 
-const card = "rounded-2xl border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.05),0_4px_12px_-6px_rgba(16,24,40,0.08)]";
+const card = "rounded-[24px] border border-black/[0.06] bg-white";
 const input = "mt-1 h-10 w-full rounded-xl border border-black/[0.08] bg-gray-25 px-3.5 text-[13px] outline-none focus:border-gray-300 focus:bg-white";
 
 const sections = [
@@ -69,9 +70,7 @@ function Usage({ label, used, total, unit }: { label: string; used: number; tota
         <span className="text-gray-600">{label}</span>
         <span className="tabular"><span className="font-medium">{used}</span> <span className="text-muted-foreground">of {total} {unit}</span></span>
       </div>
-      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-gray-100">
-        <div className={cn("h-full rounded-full", pct >= 80 ? "bg-brand-500" : "bg-ink-900")} style={{ width: `${pct}%` }} />
-      </div>
+      <DotBar pct={pct} tone={pct >= 80 ? "blue" : "ink"} className="mt-2" />
     </div>
   );
 }
@@ -208,7 +207,7 @@ export function SettingsView({ initial = "profile" }: { initial?: Key }) {
                 </div>
                 <p className="mt-5 text-xs text-muted-foreground">Usage resets on December 1.</p>
               </Panel>
-              <section className="relative overflow-hidden rounded-2xl bg-ink-900 p-5 text-white">
+              <section className="relative overflow-hidden rounded-[24px] bg-ink-900 p-5 text-white">
                 <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-brand-500/30 blur-3xl" />
                 <span className="relative inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-xs"><Sparkles className="size-3.5 text-brand-400" />Growth</span>
                 <div className="relative mt-4 text-[28px] font-medium leading-none tracking-[-0.02em]">$149<span className="text-sm font-normal text-ink-300"> / month</span></div>

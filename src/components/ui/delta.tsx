@@ -20,7 +20,7 @@ export function Delta({ value, suffix = "vs last week", className }: { value: nu
 
 /** White rounded surface used for every dashboard card. */
 export function Card({ className, ...props }: React.ComponentProps<"section">) {
-  return <section className={cn("rounded-2xl border border-black/[0.06] bg-card p-4 shadow-[0_1px_2px_rgba(16,24,40,0.05),0_4px_12px_-6px_rgba(16,24,40,0.08)]", className)} {...props} />;
+  return <section className={cn("rounded-[24px] border border-black/[0.06] bg-card p-4", className)} {...props} />;
 }
 
 export function CardTitle({ icon: Icon, children, className }: { icon: React.ElementType; children: React.ReactNode; className?: string }) {

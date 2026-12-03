@@ -13,7 +13,7 @@ const verdict = (m: number) => (m >= 90 ? "Excellent match" : m >= 80 ? "Strong 
 
 export function ProfilePane({ c, criteriaList = criteria, flat }: { c: Candidate; criteriaList?: typeof criteria; flat?: boolean }) {
   return (
-    <aside data-profile className={flat ? "flex min-h-0 flex-col" : "flex min-h-0 flex-col overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.05),0_4px_12px_-6px_rgba(16,24,40,0.08)]"}>
+    <aside data-profile className={flat ? "flex min-h-0 flex-col" : "flex min-h-0 flex-col overflow-hidden rounded-[24px] border border-black/[0.06] bg-white"}>
       <div className="min-h-0 flex-1 overflow-y-auto">
         {/* Header */}
         <div className="border-b border-black/[0.06] p-4">

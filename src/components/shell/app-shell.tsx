@@ -6,7 +6,6 @@ import { AppSidebar } from "./app-sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/toaster";
 import { cn } from "@/lib/utils";
-import { v2Blue } from "@/lib/v2-theme";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -22,13 +21,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <TooltipProvider>
       <div className="flex min-h-dvh bg-canvas">
-        <aside data-sidebar data-collapsed={collapsed} style={v2Blue} className="sticky top-0 z-40 hidden h-dvh w-[236px] shrink-0 overflow-y-auto overflow-x-hidden border-r border-black/[0.05] bg-white lg:block">
+        <aside data-sidebar data-collapsed={collapsed} className="sticky top-0 z-40 hidden h-dvh w-[236px] shrink-0 overflow-y-auto overflow-x-hidden border-r border-black/[0.05] bg-white lg:block">
           <AppSidebar onToggle={() => setCollapsed((c) => !c)} />
         </aside>
 
         <div className={cn("fixed inset-0 z-40 lg:hidden", open ? "pointer-events-auto" : "pointer-events-none")}>
           <div className={cn("absolute inset-0 bg-black/25 transition-opacity", open ? "opacity-100" : "opacity-0")} onClick={() => setOpen(false)} />
-          <aside data-mobile-drawer style={v2Blue} className={cn("absolute inset-y-0 left-0 w-[264px] overflow-y-auto bg-white shadow-xl transition-transform", open ? "translate-x-0" : "-translate-x-full")}>
+          <aside data-mobile-drawer className={cn("absolute inset-y-0 left-0 w-[264px] overflow-y-auto bg-white shadow-xl transition-transform", open ? "translate-x-0" : "-translate-x-full")}>
             <button onClick={() => setOpen(false)} aria-label="Close menu" className="absolute right-3 top-3.5 z-10 grid size-8 place-items-center rounded-md text-gray-500 hover:bg-gray-75">
               <X className="size-4" />
             </button>

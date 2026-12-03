@@ -1,6 +1,7 @@
 "use client";
  
 
+import { DotBar } from "@/components/ui/dot-bar";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -310,9 +311,7 @@ function UsageBar({ label, used, total }: { label: string; used: number; total: 
         <span className="text-gray-600">{label}</span>
         <span className="tabular"><span className="font-medium">{used}</span><span className="text-muted-foreground"> / {total}</span></span>
       </div>
-      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-gray-100">
-        <div className={cn("h-full rounded-full", pct >= 80 ? "bg-brand-500" : "bg-ink-900")} style={{ width: `${pct}%` }} />
-      </div>
+      <DotBar pct={pct} tone={pct >= 80 ? "blue" : "ink"} className="mt-1.5" />
     </div>
   );
 }

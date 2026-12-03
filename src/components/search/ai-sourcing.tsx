@@ -259,7 +259,7 @@ export function AiSourcing() {
               <div data-ai-reply className={cn("space-y-6", phase !== "refine" && "hidden")}>
                 <AiBubble>
                   <p>Here&apos;s how I read your brief. I&apos;ll score every profile against these criteria. Tell me how much each one counts, or ask me to change anything.</p>
-                  <div className="rounded-2xl border border-black/[0.06] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.05),0_4px_12px_-6px_rgba(16,24,40,0.08)]">
+                  <div className="rounded-[24px] border border-black/[0.06] bg-white p-4">
                     <div className="flex items-center justify-between">
                       <span className="text-[13px] font-medium text-foreground">Criteria</span>
                       <span className="rounded-full bg-gray-50 px-2.5 py-1 text-xs text-gray-600"><span data-active-count>{crit.filter((c) => c.on).length}</span> active</span>

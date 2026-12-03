@@ -1,3 +1,4 @@
+import { DotBar } from "@/components/ui/dot-bar";
 import Link from "next/link";
 import { ChevronRight, Search } from "lucide-react";
 import { searches } from "@/lib/mock";
@@ -18,7 +19,7 @@ export function RecentSearches() {
           <Link
             key={s.id}
             href={`/search/${s.id}`}
-            className="group flex flex-col rounded-2xl border border-black/[0.06] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.05),0_4px_12px_-6px_rgba(16,24,40,0.08)] transition-shadow hover:shadow-md"
+            className="group flex flex-col rounded-[24px] border border-black/[0.06] bg-white p-4 transition-shadow hover:shadow-md"
           >
             <div className="flex items-center gap-2">
               <span className={cn("grid size-7 shrink-0 place-items-center rounded-full", toneClasses[s.tone])}>
@@ -34,9 +35,7 @@ export function RecentSearches() {
                 {s.status === "searching" ? "Searching" : "Done"}
               </span>
             </div>
-            <div className="mt-2 h-1 overflow-hidden rounded-full bg-gray-100">
-              <div className={cn("h-full rounded-full", s.status === "searching" ? "bg-brand-500" : "bg-ink-900")} style={{ width: `${s.progress * 100}%` }} />
-            </div>
+            <DotBar pct={Math.round(s.progress * 100)} tone={s.status === "searching" ? "blue" : "ink"} className="mt-2" />
             <div className="mt-2.5 text-[11px] text-gray-400">Updated {s.updated}</div>
           </Link>
         ))}

@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "@/components/ui/toaster";
 import { Roll } from "@/components/ui/fx";
 
-const card = "rounded-2xl border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.05),0_4px_12px_-6px_rgba(16,24,40,0.08)]";
+const card = "rounded-[24px] border border-black/[0.06] bg-white";
 const actIcon: Record<string, React.ElementType> = { found: Search, shortlist: Star, email: Send, open: Eye, reply: MessageSquareReply };
 const stages: { key: Outreach | "shortlisted"; label: string }[] = [
   { key: "shortlisted", label: "Shortlisted" },

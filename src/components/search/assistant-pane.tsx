@@ -1,3 +1,4 @@
+import { DotBar } from "@/components/ui/dot-bar";
 import Link from "next/link";
 import { ArrowUp, Sparkles } from "lucide-react";
 import { chat, criteria, importanceLabel, pool } from "@/lib/search-mock";
@@ -14,7 +15,7 @@ const bands = [
 export function AssistantPane() {
   const progress = pool.reviewed / pool.total;
   return (
-    <aside className="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.05),0_4px_12px_-6px_rgba(16,24,40,0.08)]">
+    <aside className="flex min-h-0 flex-col overflow-hidden rounded-[24px] border border-black/[0.06] bg-white">
       <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
         {/* Pool */}
         <section>
@@ -22,9 +23,7 @@ export function AssistantPane() {
             <span className="text-[13px] font-medium">Profiles reviewed</span>
             <span className="text-xs text-muted-foreground tabular">{pool.reviewed} of ~{pool.total}</span>
           </div>
-          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-gray-100">
-            <div className="h-full rounded-full bg-ink-900" style={{ width: `${progress * 100}%` }} />
-          </div>
+          <DotBar pct={Math.round(progress * 100)} className="mt-2" />
           <div className="mt-3 flex h-2 gap-0.5 overflow-hidden rounded-full">
             {bands.map((b) => (
               <span key={b.key} className={b.className} style={{ width: `${(pool[b.key] / pool.reviewed) * 100}%` }} />

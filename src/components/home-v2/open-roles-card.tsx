@@ -1,4 +1,4 @@
-import { DotBar } from "./dot-bar";
+import { DotBar } from "@/components/ui/dot-bar";
 import Link from "next/link";
 import { BarChart3, BriefcaseBusiness, ChevronRight, Code, PenTool, Plus, TrendingUp } from "lucide-react";
 import { roles as baseRoles } from "@/lib/mock";
@@ -15,7 +15,7 @@ export function OpenRolesCard() {
   const totalShort = roles.reduce((n, r) => n + r.shortlisted, 0);
   const totalTarget = roles.reduce((n, r) => n + r.target, 0);
   return (
-    <section className="@container relative isolate flex h-full w-full flex-col overflow-hidden rounded-2xl border border-black/[0.06] bg-white p-4 text-foreground shadow-[0_1px_2px_rgba(16,24,40,0.05),0_4px_12px_-6px_rgba(16,24,40,0.08)]">
+    <section className="@container relative isolate flex h-full w-full flex-col overflow-hidden rounded-[24px] border border-black/[0.06] bg-white p-4 text-foreground">
       <div className="flex items-center justify-between px-1">
         <div className="flex items-center gap-2.5 text-[13px] font-medium text-foreground">
           <span className="grid size-7 place-items-center rounded-full bg-gray-50 text-gray-600">

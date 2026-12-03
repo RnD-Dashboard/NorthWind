@@ -10,7 +10,6 @@ import { OpenRolesCard } from "@/components/home-v2/open-roles-card";
 import { ShortlistList } from "@/components/home-v2/shortlist-list";
 import { DotMatrix, LineChart } from "@/components/home-v2/mini-charts";
 import { pipelineDays, shortlistDaily } from "@/lib/mock";
-import { v2Blue } from "@/lib/v2-theme";
 
 /*
  * Layout
@@ -24,10 +23,9 @@ export default function HomePage() {
     <>
       {/* v2 background: flat cool light grey (Orbix reference), no texture or glow.
           Cards on this page get rounder corners (24px instead of 16px) and no shadow. */}
-      {/* v2 colour scheme (Taski reference): bright blue accent instead of orange, cool light background. */}
       <div
-        className="relative isolate flex flex-1 flex-col bg-[#eceef3] [&_.rounded-2xl]:rounded-[24px] [&_.rounded-2xl]:shadow-none"
-        style={v2Blue}
+        className="relative isolate flex flex-1 flex-col bg-canvas [&_.rounded-2xl]:rounded-[24px] [&_.rounded-2xl]:shadow-none"
+       
       >
       <TopBar crumbs={["Dashboard"]} flat />
       <div className="mx-auto w-full max-w-[1684px] px-4 pb-8 pt-4 lg:px-8">

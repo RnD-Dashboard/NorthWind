@@ -1,5 +1,6 @@
 "use client";
 
+import { DotBar } from "@/components/ui/dot-bar";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -122,9 +123,7 @@ export function AppSidebar({ onNavigate, onToggle }: { onNavigate?: () => void; 
           <p className="relative mt-1 text-[11px] leading-snug text-gray-500">
             Enjoy {workspace.trialDaysLeft} more days of access to Starter benefits with your free trial.
           </p>
-          <div className="relative mt-2.5 h-1.5 overflow-hidden rounded-full bg-gray-100">
-            <div className="h-full rounded-full bg-brand-500" style={{ width: `${pct}%` }} />
-          </div>
+          <DotBar pct={pct} className="relative mt-2.5" />
         </div>
 
         <div className="mt-2 space-y-px">

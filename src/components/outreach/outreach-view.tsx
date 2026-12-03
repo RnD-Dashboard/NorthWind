@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
+import { DotBar } from "@/components/ui/dot-bar";
 import Link from "next/link";
 import { useState } from "react";
 import { ChevronRight, CircleX, FileText, Mail, MailOpen, MessageSquareReply, Pencil, Plus, Send, Timer } from "lucide-react";
@@ -13,12 +14,12 @@ import { fill, mails, sequences, templates } from "@/lib/outreach-mock";
 import { cn } from "@/lib/utils";
 import { Roll, Beam } from "@/components/ui/fx";
 
-const card = "rounded-2xl border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.05),0_4px_12px_-6px_rgba(16,24,40,0.08)]";
+const card = "rounded-[24px] border border-black/[0.06] bg-white";
 
 function Rate({ value }: { value: number }) {
   return (
     <span className="flex items-center gap-2">
-      <span className="h-1.5 w-16 rounded-full bg-gray-100"><span className="block h-full rounded-full bg-ink-900" style={{ width: `${value}%` }} /></span>
+      <DotBar pct={value} className="w-16" />
       <span className="w-8 text-xs font-medium tabular">{value}%</span>
     </span>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import { DotBar } from "@/components/ui/dot-bar";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Calendar, Check, ImagePlus, Inbox, Lock, Sparkles } from "lucide-react";
@@ -14,7 +15,7 @@ const steps = [
   { title: "Connect Gmail", hint: "Send from your inbox" },
   { title: "Start your first search", hint: "Describe a hire" },
 ];
-const card = "rounded-2xl border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.05),0_4px_12px_-6px_rgba(16,24,40,0.08)]";
+const card = "rounded-[24px] border border-black/[0.06] bg-white";
 const roles = ["Product Designer", "Software Engineer", "Marketing Lead", "Data Scientist"];
 
 export function Onboarding() {
@@ -119,9 +120,7 @@ export function Onboarding() {
         <aside className={cn(card, "p-5")}>
           <div className="text-[13px] font-medium">Getting set up</div>
           <div className="mt-1 text-xs text-muted-foreground">About 2 minutes</div>
-          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-gray-100">
-            <div data-ostep-bar className="h-full rounded-full bg-brand-500 transition-all" style={{ width: `${((step + 1) / 3) * 100}%` }} />
-          </div>
+          <DotBar pct={Math.round(((step + 1) / 3) * 100)} className="mt-3" />
           <ol className="mt-5 space-y-4">
             {steps.map((s, i) => (
               <li key={s.title} data-ostep-dot={i} data-state={i < step ? "done" : i === step ? "current" : "todo"} className="group flex items-start gap-3">

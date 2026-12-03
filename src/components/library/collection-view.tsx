@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
+import { DotBar } from "@/components/ui/dot-bar";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Check, ChevronRight, Download, Eye, Folder, Link2, Loader2, MailSearch, Plus, Search, Send, Share2, Trash2, Users, X } from "lucide-react";
@@ -23,7 +24,7 @@ import { Roll, Beam } from "@/components/ui/fx";
 type Row = Member & { c: Candidate };
 type View = "all" | Outreach;
 
-const card = "rounded-2xl border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.05),0_4px_12px_-6px_rgba(16,24,40,0.08)]";
+const card = "rounded-[24px] border border-black/[0.06] bg-white";
 
 function Box({ checked, onClick, label }: { checked: boolean | "mixed"; onClick: () => void; label: string }) {
   return (
@@ -148,9 +149,7 @@ export function CollectionView({ collectionId, rows: initialRows }: { collection
               <span className="text-[24px] font-medium leading-none tracking-[-0.02em] tabular">{withEmail}</span>
               <span className="text-xs text-muted-foreground">of {rows.length} ready to contact</span>
             </div>
-            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-gray-100">
-              <div className="h-full rounded-full bg-ink-900 transition-all" style={{ width: `${rows.length ? (withEmail / rows.length) * 100 : 0}%` }} />
-            </div>
+            <DotBar pct={rows.length ? Math.round((withEmail / rows.length) * 100) : 0} tone="ink" className="mt-3" />
             {withEmail < rows.length && (
               <button
                 data-find-all
@@ -248,9 +247,7 @@ export function CollectionView({ collectionId, rows: initialRows }: { collection
                       </td>
                       <td className="px-3 py-2.5">
                         <span className="flex items-center gap-2.5">
-                          <span className="h-1.5 flex-1 rounded-full bg-gray-100">
-                            <span className="block h-full rounded-full bg-ink-900" style={{ width: `${r.c.match}%` }} />
-                          </span>
+                          <DotBar pct={r.c.match} className="flex-1" />
                           <span className="w-8 text-right text-xs font-medium tabular">{r.c.match}%</span>
                         </span>
                       </td>
