@@ -5,7 +5,7 @@ import { SourcedCard } from "@/components/home-v2/sourced-card";
 import { ActivityChart } from "@/components/home-v2/activity-chart";
 import { MetricCard } from "@/components/home/metric-card";
 import { ReplyRateCard } from "@/components/home-v2/reply-rate-card";
-import { TopMatchesCard } from "@/components/home/top-matches-card";
+import { TopMatchesCardV2 } from "@/components/home-v2/top-matches-card";
 import { OpenRolesCard } from "@/components/home-v2/open-roles-card";
 import { ShortlistList } from "@/components/home/shortlist-list";
 import { DotMatrix, LineChart } from "@/components/home-v2/mini-charts";
@@ -82,7 +82,7 @@ export default function HomePage() {
                 <ReplyRateCard />
               </div>
               <div className="col-span-2 grid md:col-span-1">
-                <TopMatchesCard />
+                <TopMatchesCardV2 />
               </div>
               <div className="col-span-2 grid md:col-span-1 xl:col-span-2">
                 <OpenRolesCard />
