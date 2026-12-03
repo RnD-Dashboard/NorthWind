@@ -4,357 +4,249 @@
 import Link from "next/link";
 import localFont from "next/font/local";
 import { useState } from "react";
-import { ArrowDownRight, ArrowUpRight, Check, ChevronRight, Mail, MailOpen, Plus, Share2, Upload, UserCheck } from "lucide-react";
-import { OptionsMenu } from "@/components/ui/pop";
-import { ImportDialog, AddRoleDialog } from "@/components/popups/page-popups";
-import { ShareDialog } from "@/components/popups/common-popups";
-import { collections, pipelineDays, replyBreakdown, roles, searches, shortlisted, sourced, type CandidateStatus } from "@/lib/mock";
+import { ArrowUpRight, Check, MailWarning, MessageSquareReply, PauseCircle, Plus, Sparkles, X } from "lucide-react";
+import { searches, shortlisted, user } from "@/lib/mock";
 import { cn } from "@/lib/utils";
 
 /*
- * Dashboard v2 — same content as the v1 dashboard, nothing added or removed.
- * Colours and shapes: grey canvas, off-white cards with large radii, lime highlights,
- * soft gradient cards and Geist Pixel (Circle) numbers.
- * Layout: left column (overview, sourced, top matches), middle column (metrics, reply rate,
- * pipeline activity), right column (open roles panel), recently shortlisted underneath.
+ * Dashboard v2. Design style: soft grey canvas, off-white cards with 28px corners, lime highlights,
+ * gradient cards, ruler ticks and Geist Pixel (Circle) numbers.
+ * Layout: Lasso's own, following the sourcing flow — find, shortlist, contact, reply.
  */
 
 const pixel = localFont({ src: "../../app/fonts/GeistPixel-Circle.woff2", variable: "--font-pixel", weight: "500", display: "swap" });
 
 const card = "rounded-[28px] bg-[#f6f6f6] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_1px_2px_rgba(0,0,0,0.04)]";
 const num = "font-[family-name:var(--font-pixel)] tabular-nums tracking-[-0.02em]";
-const pillBtn = "inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-[12px] text-[#2a2a2a] shadow-sm transition-colors hover:bg-[#fafafa]";
+const pill = "rounded-full bg-white px-3.5 py-1.5 text-[12px] text-[#2a2a2a] shadow-sm transition-colors hover:bg-[#fafafa]";
 
-/** Change vs last period: lime when up, soft red when down. */
-function Delta({ value, suffix, light }: { value: number; suffix?: string; light?: boolean }) {
-  const up = value >= 0;
+function Lime({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <span className={cn("inline-flex items-center rounded-full bg-[#e5f74a] px-2 py-0.5 text-[10.5px] font-medium text-[#2b3000]", className)}>{children}</span>;
+}
+
+function Ticks({ n = 40, hi, light, className }: { n?: number; hi?: number; light?: boolean; className?: string }) {
   return (
-    <span className="inline-flex flex-wrap items-center gap-1.5 text-[11.5px]">
-      <span className={cn("inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 font-medium", up ? "bg-[#e5f74a] text-[#2b3000]" : "bg-[#ffe1dc] text-[#b3261e]")}>
-        {up ? <ArrowUpRight className="size-3" strokeWidth={2.5} /> : <ArrowDownRight className="size-3" strokeWidth={2.5} />}
-        {up ? "+" : ""}{value}%
-      </span>
-      {suffix && <span className={light ? "text-white/80" : "text-[#9a9a9a]"}>{suffix}</span>}
-    </span>
+    <div className={cn("flex h-4 items-end justify-between", className)}>
+      {Array.from({ length: n }).map((_, i) => (
+        <span key={i} className={cn("w-px rounded-full", i === hi ? (light ? "h-4 bg-white" : "h-4 bg-[#333]") : i % 5 === 0 ? (light ? "h-2.5 bg-white/60" : "h-2.5 bg-black/25") : light ? "h-1.5 bg-white/35" : "h-1.5 bg-black/15")} />
+      ))}
+    </div>
   );
 }
 
-/* --------------------------------------------------------- left column */
-
-function Overview() {
+function CardHead({ title, href, action = "See all" }: { title: string; href?: string; action?: string }) {
   return (
-    <div>
-      <h1 className="text-[32px] font-light leading-[1.05] tracking-[-0.035em] text-[#1d1d1d] sm:text-[38px]">Hiring overview</h1>
-      <p className="mt-1 max-w-[380px] text-[18px] font-light leading-snug tracking-[-0.02em] text-[#9a9a9a]">Everything Lasso found, shortlisted and sent for you this month.</p>
-      <div className="mt-5 flex flex-wrap items-center gap-3">
-        <OptionsMenu
-          align="start"
-          value="This month"
-          options={["This week", "This month", "Last 30 days", "This quarter"]}
-          triggerClassName="inline-flex h-9 items-center gap-2 rounded-full bg-white px-4 text-[12.5px] text-[#2a2a2a] shadow-sm hover:bg-[#fafafa]"
-        />
-        <span className="inline-flex items-center gap-1.5 text-[12px] text-[#8a8a8a]">
-          <span className="relative flex size-2">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#9bc400] opacity-50" />
-            <span className="relative inline-flex size-2 rounded-full bg-[#9bc400]" />
-          </span>
-          Live updates
-        </span>
+    <div className="flex items-center justify-between gap-3">
+      <h2 className="text-[14px] text-[#2a2a2a]">{title}</h2>
+      {href && <Link href={href} className={pill}>{action}</Link>}
+    </div>
+  );
+}
+
+/* ---------------------------------------------------------------- header */
+
+function Header() {
+  return (
+    <div className="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p className="text-[13px] text-[#8a8a8a]">Good morning, {user.firstName}</p>
+        <h1 className="mt-1 text-[32px] font-light leading-none tracking-[-0.035em] text-[#1d1d1d] sm:text-[40px]">Your hiring this month</h1>
+      </div>
+      <div className="flex items-center gap-2">
+        <span className="rounded-full bg-white/60 px-3.5 py-2 text-[12px] text-[#6a6a6a]">Nov 4 – Dec 3</span>
+        <Link href="/search/new" className="inline-flex items-center gap-1.5 rounded-full bg-[#1d1d1d] px-4 py-2 text-[12.5px] text-white hover:bg-black"><Plus className="size-3.5" />New search</Link>
       </div>
     </div>
   );
 }
 
-function Sourced() {
-  return (
-    <div className="mt-7">
-      <div className="flex items-center gap-2 text-[12.5px] text-[#6a6a6a]">
-        Candidates sourced
-        <span className="rounded-full bg-white px-2 py-0.5 text-[11px] text-[#6a6a6a] shadow-sm">{searches.length} searches</span>
-      </div>
-      <div className="mt-2 flex items-end gap-3">
-        <span className={cn(num, "text-[64px] leading-none text-[#1d1d1d]")}>{sourced.total.toLocaleString("en-US")}</span>
-        <span className="mb-1.5 flex flex-col gap-1">
-          <Delta value={sourced.delta} />
-          <span className="text-[11.5px] text-[#9a9a9a]"><span className={cn(num, "text-[#2a2a2a]")}>{sourced.strong}</span> strong matches</span>
-        </span>
-      </div>
+/* ------------------------------------------------- 1. pipeline, full width */
 
-      {/* each search as a soft segment, filled to its progress */}
-      <div className="mt-5 grid grid-cols-2 gap-2">
-        {searches.map((s) => {
-          const live = s.status === "searching";
+const STAGES = [
+  { v: 1284, l: "Sourced", d: "profiles reviewed by Lasso" },
+  { v: 126, l: "Shortlisted", d: "saved to your collections" },
+  { v: 84, l: "Contacted", d: "first emails sent" },
+  { v: 15, l: "Replied", d: "candidates wrote back" },
+];
+
+function Pipeline() {
+  return (
+    <div className={cn(card, "p-6 lg:p-8")}>
+      <CardHead title="Your pipeline" href="/collections" action="Open library" />
+      <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4 lg:gap-0">
+        {STAGES.map((s, i) => {
+          const prev = STAGES[i - 1];
+          const conv = prev ? Math.round((s.v / prev.v) * 1000) / 10 : null;
           return (
-            <Link key={s.id} href={`/search/${s.id}`} className="group rounded-[18px] bg-white/70 p-3 transition-colors hover:bg-white">
-              <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-[11.5px] text-[#2a2a2a]">{s.title}</span>
-                <span className={cn("size-1.5 shrink-0 rounded-full", live ? "animate-pulse bg-[#ff7a3d]" : "bg-[#3cae3f]")} />
+            <div key={s.l} className={cn("relative lg:px-6", i > 0 && "lg:border-l lg:border-black/[0.07]", i === 0 && "lg:pl-0")}>
+              <div className="flex items-center gap-2 text-[12px] text-[#8a8a8a]">
+                {s.l}
+                {/* share of the previous step that made it here */}
+                {conv !== null && <Lime>{conv}%</Lime>}
               </div>
-              <div className="mt-2.5 h-5 overflow-hidden rounded-full bg-[#ececec]">
-                <div className={cn("flex h-full items-center justify-end rounded-full pr-1.5", live ? "bg-gradient-to-r from-[#ffd9c2] to-[#ff7a3d]" : "bg-gradient-to-r from-[#d9efc8] to-[#3cae3f]")} style={{ width: `${Math.max(s.progress * 100, 18)}%` }}>
-                  <span className="size-2.5 rounded-full bg-white" />
-                </div>
-              </div>
-              <div className="mt-1.5 text-[10.5px] text-[#9a9a9a]"><span className={cn(num, "text-[#4a4a4a]")}>{s.strong}</span> strong</div>
-            </Link>
+              <div className={cn(num, "mt-2 text-[44px] leading-none text-[#3a3a3a] sm:text-[48px] lg:text-[56px]")}>{s.v.toLocaleString("en-US")}</div>
+              <div className="mt-2 text-[11.5px] text-[#9a9a9a]">{s.d}</div>
+              <Ticks className="mt-5" n={30} hi={Math.max(2, Math.round((s.v / STAGES[0].v) * 29))} />
+            </div>
           );
         })}
       </div>
-
-      <div className="mt-4 flex flex-wrap gap-2">
-        <Link href="/search/new" className="inline-flex items-center gap-1.5 rounded-full bg-[#1d1d1d] px-4 py-2 text-[12px] text-white hover:bg-black"><Plus className="size-3.5" />New search</Link>
-        <ImportDialog triggerClassName={pillBtn} trigger={<><Upload className="size-3.5 text-[#6a6a6a]" />Import list</>} />
-        <ShareDialog title="Share hiring report" link="report-nov" triggerClassName={pillBtn} trigger={<><Share2 className="size-3.5 text-[#6a6a6a]" />Share report</>} />
-      </div>
     </div>
   );
 }
 
-const MATCH_BG = [
-  "radial-gradient(120% 100% at 30% 110%, #2f9a37 0%, #6bbd4f 35%, #c9dc9a 65%, #efe2c4 100%)",
-  "radial-gradient(110% 100% at 70% 100%, #ff7a1a 0%, #ffa45a 35%, #f6cbb0 65%, #e3dcdc 100%)",
-  "radial-gradient(110% 100% at 50% 100%, #e83a52 0%, #f27a8f 35%, #f5b9c5 65%, #ede0e3 100%)",
+/* ------------------------------------------------------- 2. row of three */
+
+function LiveSearch() {
+  const s = searches[0];
+  const pct = Math.round(s.progress * 100);
+  return (
+    <Link href="/searches" className="group relative flex min-h-[270px] flex-col overflow-hidden rounded-[28px] p-6 transition-transform hover:-translate-y-0.5" style={{ background: "radial-gradient(90% 85% at 32% 78%, #ff5a2a 0%, #ff7d4a 24%, #f7ae94 50%, #ead9d6 76%, #e2e0e3 100%)" }}>
+      <div className="flex items-start justify-between">
+        <div>
+          <div className="text-[12px] text-[#5a3a32]">Searching now</div>
+          <div className="mt-0.5 text-[15px] text-[#2a2020]">{s.title}</div>
+        </div>
+        <span className="grid size-8 place-items-center rounded-full bg-white/85"><ArrowUpRight className="size-4" /></span>
+      </div>
+      <div className="mt-auto flex items-end justify-between text-white">
+        <div>
+          <div className={cn(num, "text-[60px] leading-none")}>{s.strong}</div>
+          <div className="mt-1 text-[12px] text-white/90">strong matches so far</div>
+        </div>
+        <div className="text-right">
+          <div className={cn(num, "text-[22px] leading-none")}>{pct}%</div>
+          <div className="mt-1 text-[11px] text-white/85">{s.reviewed} reviewed</div>
+        </div>
+      </div>
+      <Ticks className="mt-5" n={44} hi={Math.round(s.progress * 43)} light />
+    </Link>
+  );
+}
+
+const ATTENTION = [
+  { id: "a1", icon: MessageSquareReply, t: "2 replies waiting", d: "Maya Chen and Erik Lindqvist wrote back", cta: "Reply", href: "/outreach", tone: "bg-[#e5f74a] text-[#2b3000]" },
+  { id: "a2", icon: MailWarning, t: "3 candidates need an email", d: "Find work emails before you reach out", cta: "Find", href: "/collections/c1", tone: "bg-white text-[#2a2a2a]" },
+  { id: "a3", icon: PauseCircle, t: "Sequence paused", d: "Backend · Go stopped after a bounce", cta: "Resume", href: "/outreach", tone: "bg-white text-[#2a2a2a]" },
 ];
 
-function TopMatches() {
-  const top = shortlisted.slice(0, 3);
+function Attention() {
+  const [done, setDone] = useState<string[]>([]);
+  const items = ATTENTION.filter((a) => !done.includes(a.id));
   return (
-    <div className="mt-8">
-      <div className="flex items-end justify-between border-b border-black/[0.07] pb-2">
-        <div className="flex items-center gap-2">
-          <span className="text-[14px] text-[#1d1d1d]">Top matches</span>
-          <span className="text-[11.5px] text-[#9a9a9a]">Best of this week</span>
-        </div>
-        <Link href="/search/s1" className="grid size-8 place-items-center rounded-full bg-white shadow-sm hover:bg-[#fafafa]" aria-label="Open top matches"><ArrowUpRight className="size-4" /></Link>
+    <div className={cn(card, "flex min-h-[270px] flex-col p-6")}>
+      <div className="flex items-center gap-2">
+        <h2 className="text-[14px] text-[#2a2a2a]">Needs your attention</h2>
+        <span className={cn(num, "text-[14px] text-[#9a9a9a]")}>{items.length}</span>
       </div>
-      <div className="-mx-4 mt-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
-        {top.map((c, i) => (
-          <Link key={c.id} href={`/candidates/${c.id}`} className="flex min-h-[200px] w-[200px] shrink-0 snap-start flex-col rounded-[24px] p-4 text-white transition-transform hover:-translate-y-0.5 sm:w-auto" style={{ background: MATCH_BG[i] }}>
-            <img src={c.avatar} alt="" className="size-9 rounded-full object-cover ring-2 ring-white/50" />
-            <div className="mt-2 leading-tight">
-              <div className="text-[12.5px] text-[#2a2a2a]">{c.name}</div>
-              <div className="truncate text-[10.5px] text-[#2a2a2a]/60">{c.company}</div>
+      <div className="mt-4 space-y-2">
+        {items.map((a) => (
+          <div key={a.id} className="flex items-center gap-3 rounded-[20px] bg-white/80 p-3">
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#efefef]"><a.icon className="size-4 text-[#4a4a4a]" /></span>
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-[12.5px] text-[#2a2a2a]">{a.t}</div>
+              <div className="truncate text-[11px] text-[#9a9a9a]">{a.d}</div>
             </div>
-            <div className="mt-auto">
-              <div className="text-[10.5px] text-white/85">Match</div>
-              <div className={cn(num, "text-[40px] leading-none")}>{c.match}%</div>
-              <div className="mt-2 h-1 rounded-full bg-white/30"><div className="h-full rounded-full bg-white" style={{ width: `${c.match}%` }} /></div>
-            </div>
-          </Link>
-        ))}
-      </div>
-      <div className="mt-3 grid grid-cols-3 gap-3">
-        {([["Design", 38], ["Engineering", 21], ["Growth", 17]] as const).map(([k, v]) => (
-          <div key={k} className="rounded-[18px] bg-white/70 px-3 py-2">
-            <div className="text-[10.5px] text-[#9a9a9a]">{k}</div>
-            <div className={cn(num, "text-[20px] leading-tight text-[#2a2a2a]")}>{v}</div>
+            <Link href={a.href} className={cn("shrink-0 rounded-full px-3 py-1.5 text-[11.5px] shadow-sm", a.tone)}>{a.cta}</Link>
+            <button onClick={() => setDone((d) => [...d, a.id])} aria-label="Dismiss" className="grid size-7 shrink-0 place-items-center rounded-full text-[#9a9a9a] hover:bg-black/[0.05] hover:text-[#2a2a2a]"><X className="size-3.5" /></button>
           </div>
         ))}
+        {items.length === 0 && (
+          <div className="grid place-items-center rounded-[20px] bg-white/80 py-10 text-center">
+            <span className="grid size-9 place-items-center rounded-full bg-[#e5f74a]"><Check className="size-4 text-[#2b3000]" /></span>
+            <div className="mt-2 text-[12.5px] text-[#2a2a2a]">You&apos;re all caught up</div>
+            <button onClick={() => setDone([])} className="mt-1 text-[11px] text-[#9a9a9a] underline underline-offset-2">Show again</button>
+          </div>
+        )}
       </div>
     </div>
   );
 }
 
-/* ------------------------------------------------------ middle column */
-
-function SmallMetric({ icon: Icon, label, value, delta }: { icon: React.ElementType; label: string; value: string; delta: number }) {
-  return (
-    <div className={cn(card, "flex aspect-square min-h-[170px] flex-col p-5 sm:aspect-auto xl:aspect-square")}>
-      <div className="flex items-start justify-between">
-        <span className="grid size-9 place-items-center rounded-full bg-white shadow-sm"><Icon className="size-4 text-[#4a4a4a]" /></span>
-        <span className="text-right text-[11.5px] text-[#9a9a9a]">vs last month</span>
-      </div>
-      <div className="mt-3 text-[13px] text-[#2a2a2a]">{label}</div>
-      <div className="mt-auto flex items-end justify-between gap-2">
-        <span className={cn(num, "text-[44px] leading-none text-[#2a2a2a]")}>{value}</span>
-        <span className="mb-1"><Delta value={delta} /></span>
-      </div>
-    </div>
-  );
-}
+/** 14 days of replies, drawn as a column of pixel dots per day. */
+const REPLIES = [0, 1, 0, 2, 1, 1, 3, 1, 2, 2, 1, 3, 2, 4];
 
 function ReplyRate() {
   return (
-    <div className={cn(card, "p-5")}>
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <span className="grid size-9 place-items-center rounded-full bg-white shadow-sm"><MailOpen className="size-4 text-[#4a4a4a]" /></span>
-          <div>
-            <div className="text-[13px] text-[#2a2a2a]">Reply rate</div>
-            <Delta value={12.2} suffix="vs last month" />
-          </div>
-        </div>
-        <span className={cn(num, "text-[40px] leading-none text-[#2a2a2a]")}>18%</span>
+    <div className="relative flex min-h-[270px] flex-col overflow-hidden rounded-[28px] p-6" style={{ background: "radial-gradient(110% 90% at 50% 110%, #1f8a2a 0%, #45a83f 30%, #9fcf7a 55%, #e2dcb6 80%, #ece7d8 100%)" }}>
+      <div className="text-[12px] text-[#4f5a3a]">Reply rate</div>
+      <div className={cn(num, "mt-auto text-[60px] leading-none text-white")}>18%</div>
+      <div className="mt-1 text-[12px] text-white/90">+12.2% vs last month</div>
+      <div className="mt-5 flex h-10 items-end justify-between">
+        {REPLIES.map((r, i) => (
+          <span key={i} className="flex flex-col-reverse gap-[3px]">
+            {Array.from({ length: Math.max(1, r * 2) }).map((_, k) => <span key={k} className={cn("size-[4px] rounded-full", r === 0 ? "bg-white/30" : "bg-white/90")} />)}
+          </span>
+        ))}
       </div>
-      <div className="mt-4 flex gap-1">
-        {replyBreakdown.map((s, i) => (
-          <div key={s.key} style={{ width: `${s.pct}%` }}>
-            <div className="mb-1.5 text-[10.5px]">
-              {i === 0 ? <span className="inline-flex h-4 items-center rounded-full bg-[#e5f74a] px-1.5 font-medium text-[#2b3000]">{s.pct}%</span> : <span className="inline-block h-4 leading-4 text-[#9a9a9a]">{s.pct}%</span>}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------ 3. two columns */
+
+const CRITERIA: Record<string, string[]> = { p1: ["Design systems", "B2B SaaS", "Figma"], p2: ["Research", "B2B SaaS", "Figma"], p3: ["Leadership", "Figma"], p4: ["Go", "Distributed systems"] };
+
+function BestMatches() {
+  const [state, setState] = useState<Record<string, "kept" | "skipped">>({});
+  const people = shortlisted.slice(0, 4);
+  return (
+    <div className={cn(card, "p-6")}>
+      <CardHead title="Today's best matches" href="/collections" />
+      <div className="mt-4 space-y-2">
+        {people.map((p) => {
+          const st = state[p.id];
+          return (
+            <div key={p.id} className={cn("flex flex-wrap items-center gap-3 rounded-[20px] bg-white/80 p-3 transition-opacity sm:flex-nowrap", st === "skipped" && "opacity-40")}>
+              <img src={p.avatar} alt="" className="size-10 shrink-0 rounded-full object-cover" />
+              <Link href={`/candidates/${p.id}`} className="min-w-0 flex-1">
+                <div className="truncate text-[13px] text-[#2a2a2a]">{p.name}</div>
+                <div className="truncate text-[11px] text-[#9a9a9a]">{p.title} · {p.company}</div>
+              </Link>
+              <div className="hidden min-w-0 gap-1 lg:flex">
+                {(CRITERIA[p.id] ?? []).slice(0, 2).map((c) => <span key={c} className="whitespace-nowrap rounded-full bg-[#efefef] px-2 py-0.5 text-[10.5px] text-[#6a6a6a]">{c}</span>)}
+              </div>
+              <span className={cn(num, "w-12 shrink-0 text-right text-[26px] leading-none text-[#3a3a3a]")}>{p.match}</span>
+              <div className="flex shrink-0 gap-1.5 max-sm:basis-full max-sm:pl-[52px]">
+                {st === "kept" ? (
+                  <Lime className="px-3 py-1.5 text-[11.5px]"><Check className="mr-1 size-3" />Shortlisted</Lime>
+                ) : (
+                  <>
+                    <button onClick={() => setState((s) => ({ ...s, [p.id]: "kept" }))} className="rounded-full bg-[#1d1d1d] px-3 py-1.5 text-[11.5px] text-white hover:bg-black">Shortlist</button>
+                    <button onClick={() => setState((s) => { const n = { ...s }; if (n[p.id] === "skipped") delete n[p.id]; else n[p.id] = "skipped"; return n; })} className="rounded-full bg-white px-3 py-1.5 text-[11.5px] text-[#6a6a6a] shadow-sm hover:text-[#2a2a2a]">{st === "skipped" ? "Undo" : "Skip"}</button>
+                  </>
+                )}
+              </div>
             </div>
-            <div className={cn("h-2 rounded-full", i === 0 ? "bg-[#ff7a3d]" : i === 1 ? "bg-[#2a2a2a]" : "bg-[#dcdcdc]")} />
-          </div>
-        ))}
-      </div>
-      <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1">
-        {replyBreakdown.map((s, i) => (
-          <span key={s.key} className="inline-flex items-center gap-1.5 text-[11px] text-[#8a8a8a]">
-            <span className={cn("size-1.5 rounded-full", i === 0 ? "bg-[#ff7a3d]" : i === 1 ? "bg-[#2a2a2a]" : "bg-[#cfcfcf]")} />{s.label}
-          </span>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
 }
 
-const LEGEND = [
-  { key: "replied", label: "Replied", c: "bg-[#ff7a3d]" },
-  { key: "contacted", label: "Contacted", c: "bg-[#2a2a2a]" },
-  { key: "shortlisted", label: "Shortlisted", c: "bg-[#cfcfcf]" },
-] as const;
-const totalOf = (d: (typeof pipelineDays)[number]) => d.shortlisted + d.contacted + d.replied;
-const ROWS = Math.max(...pipelineDays.map(totalOf));
-
-/** One column per day, one rounded square per candidate. Hover a day to read it. */
-function PipelineActivity() {
-  const today = pipelineDays.length - 1;
-  const [active, setActive] = useState(today);
-  const sum = pipelineDays.reduce((a, d) => a + d.contacted + d.replied, 0);
-  const d = pipelineDays[active];
-  return (
-    <div className={cn(card, "p-5")}>
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <div className="text-[13px] text-[#2a2a2a]">Pipeline activity</div>
-          <div className="mt-1.5 flex flex-wrap items-center gap-2">
-            <span className={cn(num, "text-[30px] leading-none text-[#2a2a2a]")}>{sum}</span>
-            <span className="text-[11.5px] text-[#9a9a9a]">contacted</span>
-            <Delta value={8.6} suffix="vs last 14 days" />
-          </div>
-        </div>
-        <OptionsMenu align="end" width={160} value="14 days" options={["7 days", "14 days", "30 days"]} triggerClassName="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-white px-3 text-[11.5px] text-[#4a4a4a] shadow-sm hover:bg-[#fafafa]" />
-      </div>
-      <div className="@container mt-5" onMouseLeave={() => setActive(today)}>
-        <div className="flex justify-between gap-1" style={{ ["--cell" as string]: "clamp(8px, calc((100cqw - 13 * 4px) / 14), 16px)" }}>
-          {pipelineDays.map((day, i) => {
-            const cells = [...Array(day.replied).fill(LEGEND[0].c), ...Array(day.contacted).fill(LEGEND[1].c), ...Array(day.shortlisted).fill(LEGEND[2].c)];
-            const on = i === active;
-            return (
-              <button key={day.day} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} aria-label={`${day.day}: ${day.shortlisted} shortlisted, ${day.contacted} contacted, ${day.replied} replied`} className="flex flex-col items-center">
-                <div className="flex flex-col-reverse gap-1">
-                  {Array.from({ length: ROWS }).map((_, r) => <span key={r} className={cn("rounded-full transition-opacity", cells[r] ?? "bg-[#ececec]", !on && cells[r] && "opacity-80")} style={{ width: "var(--cell)", height: "var(--cell)" }} />)}
-                </div>
-                <span className={cn("mt-2 text-[10px]", on ? "rounded-full bg-[#e5f74a] px-1.5 text-[#2b3000]" : "text-[#aaa]", i % 2 === 1 && !on && "max-sm:invisible")}>{day.day.split(" ")[1]}</span>
-              </button>
-            );
-          })}
-        </div>
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-black/[0.06] pt-2.5 text-[11.5px]">
-          <span className="flex flex-wrap gap-x-3 gap-y-1">
-            {LEGEND.map((l) => (
-              <span key={l.key} className="inline-flex items-center gap-1.5">
-                <span className={cn("size-2 rounded-full", l.c)} />
-                <span className={cn(num, "text-[#2a2a2a]")}>{d[l.key]}</span>
-                <span className="text-[#9a9a9a]">{l.label.toLowerCase()}</span>
-              </span>
-            ))}
-          </span>
-          <span className="text-[#9a9a9a]">{d.day}</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------- right column */
-
-/** Open roles in a tall gradient panel; each role's shortlist shown as filled slots out of its target. */
 function OpenRoles() {
-  const totalShort = roles.reduce((n, r) => n + r.shortlisted, 0);
-  const totalTarget = roles.reduce((n, r) => n + r.target, 0);
-  const totalPct = Math.round((totalShort / totalTarget) * 100);
   return (
-    <section className="relative flex h-full flex-col overflow-hidden rounded-[32px] p-5" style={{ background: "radial-gradient(90% 60% at 100% 0%, #c9e3a0 0%, transparent 60%), radial-gradient(80% 60% at 0% 100%, #f6b39f 0%, transparent 65%), radial-gradient(70% 50% at 100% 100%, #f3a7b8 0%, transparent 60%), #ebe6e1" }}>
-      <div className="flex items-center justify-between gap-3">
-        <div className="text-[18px] font-light tracking-[-0.02em] text-[#1d1d1d]">Open roles</div>
-        <AddRoleDialog
-          triggerClassName="inline-flex items-center gap-1.5 rounded-full bg-[#1d1d1d] py-1.5 pl-1.5 pr-3.5 text-[12px] text-white hover:bg-black"
-          trigger={<><span className="grid size-5 place-items-center rounded-full bg-white text-[#1d1d1d]"><Plus className="size-3" strokeWidth={2.5} /></span>Add role</>}
-        />
-      </div>
-
-      <div className="mt-5 flex items-end gap-2">
-        <span className={cn(num, "text-[48px] leading-none text-[#1d1d1d]")}>{totalShort}</span>
-        <span className="mb-1 text-[12px] text-[#6a6a6a]">of {totalTarget} shortlisted across {roles.length} roles</span>
-      </div>
-      <div className="mt-3 flex items-center gap-2">
-        <div className="relative h-1.5 flex-1 rounded-full bg-white/60"><span className="absolute inset-y-0 left-0 rounded-full bg-[#1d1d1d]" style={{ width: `${totalPct}%` }} /></div>
-        <span className={cn(num, "text-[13px] text-[#2a2a2a]")}>{totalPct}%</span>
-      </div>
-
-      <div className="mt-5 flex flex-col gap-3">
-        {roles.map((r) => {
-          const pct = Math.round((r.shortlisted / r.target) * 100);
+    <div className={cn(card, "p-6")}>
+      <CardHead title="Open roles" href="/searches" />
+      <div className="mt-4 space-y-2">
+        {searches.map((r) => {
+          const live = r.status === "searching";
           return (
-            <Link key={r.id} href={`/search/${r.id}`} className="group flex flex-col rounded-[22px] bg-white/55 p-4 backdrop-blur-md transition-colors hover:bg-white/75">
-              <div className="flex items-start justify-between gap-2">
+            <Link key={r.id} href="/searches" className="block rounded-[20px] bg-white/80 p-4 transition-colors hover:bg-white">
+              <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <div className="truncate text-[13px] text-[#1d1d1d]">{r.title}</div>
-                  <div className="mt-0.5 text-[11px] text-[#6a6a6a]"><span className={cn(num, "text-[#1d1d1d]")}>{r.shortlisted}</span> / {r.target} · {pct}%</div>
+                  <div className="truncate text-[13px] text-[#2a2a2a]">{r.title}</div>
+                  <div className="mt-0.5 text-[11px] text-[#9a9a9a]">{r.shortlisted} shortlisted · {r.updated}</div>
                 </div>
-                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-white/80 text-[#6a6a6a] group-hover:text-[#1d1d1d]"><ChevronRight className="size-3.5" /></span>
+                <div className="flex shrink-0 items-center gap-2">
+                  {live ? <Lime>Live</Lime> : <span className="rounded-full bg-[#efefef] px-2 py-0.5 text-[10.5px] text-[#6a6a6a]">Ready</span>}
+                  <span className={cn(num, "text-[22px] leading-none text-[#3a3a3a]")}>{r.strong}</span>
+                </div>
               </div>
-              <div className="mt-3 grid grid-cols-10 gap-1.5">
-                {Array.from({ length: r.target }).map((_, k) => (
-                  <span key={k} className={cn("grid aspect-square place-items-center rounded-[8px]", k < r.shortlisted ? "bg-white shadow-sm" : "bg-white/35")}>
-                    {k < r.shortlisted && <span className="grid size-3.5 place-items-center rounded-full bg-[#e5f74a]"><Check className="size-2 text-[#2b3000]" strokeWidth={3.5} /></span>}
-                  </span>
-                ))}
+              <div className="relative mt-3 h-1.5 rounded-full bg-black/[0.07]">
+                <span className={cn("absolute inset-y-0 left-0 rounded-full", live ? "bg-[#ff7a3d]" : "bg-[#2a2a2a]")} style={{ width: `${r.progress * 100}%` }} />
               </div>
-            </Link>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
-/* ---------------------------------------------------------- bottom */
-
-const STATUS: Record<CandidateStatus, { label: string; c: string }> = {
-  new: { label: "Not contacted", c: "bg-white text-[#6a6a6a]" },
-  emailed: { label: "Emailed", c: "bg-[#2a2a2a] text-white" },
-  replied: { label: "Replied", c: "bg-[#e5f74a] text-[#2b3000]" },
-  "no-email": { label: "No email yet", c: "bg-[#ffe6d6] text-[#a8480f]" },
-};
-const DOT: Record<string, string> = { blue: "bg-[#5b8def]", violet: "bg-[#8b6cf0]", amber: "bg-[#f5a524]", green: "bg-[#3cae3f]", rose: "bg-[#e5484d]", slate: "bg-[#8a8a8a]" };
-
-function RecentlyShortlisted() {
-  return (
-    <div className={cn(card, "@container p-3 sm:p-4")}>
-      <div className="flex items-center justify-between px-2 pb-2 pt-1">
-        <div className="flex items-center gap-2 text-[14px] text-[#1d1d1d]"><UserCheck className="size-4 text-[#6a6a6a]" />Recently shortlisted</div>
-        <Link href="/collections" className="inline-flex items-center gap-1 rounded-full bg-white px-3.5 py-1.5 text-[12px] text-[#2a2a2a] shadow-sm hover:bg-[#fafafa]">View all <ChevronRight className="size-3" /></Link>
-      </div>
-      <div className="space-y-1.5">
-        {shortlisted.slice(0, 4).map((c) => {
-          const col = collections.find((x) => x.id === c.collection)!;
-          return (
-            <Link key={c.id} href={`/candidates/${c.id}`} className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 rounded-[18px] bg-white/70 px-3 py-2.5 transition-colors hover:bg-white @3xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_auto_minmax(0,200px)_auto]">
-              <span className="flex min-w-0 items-center gap-3">
-                <img src={c.avatar} alt="" className="size-9 shrink-0 rounded-full object-cover" />
-                <span className="min-w-0 leading-tight">
-                  <span className="block truncate text-[13px] text-[#1d1d1d]">{c.name}</span>
-                  <span className="block truncate text-[11px] text-[#9a9a9a]">{c.title} · {c.company}</span>
-                </span>
-              </span>
-              <span className="hidden min-w-0 items-center gap-2 text-[12px] text-[#6a6a6a] @3xl:flex"><span className={cn("size-1.5 shrink-0 rounded-full", DOT[col.tone])} /><span className="truncate">{col.name}</span></span>
-              <span className={cn("whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] shadow-sm", STATUS[c.status].c)}>{STATUS[c.status].label}</span>
-              <span className="flex items-center gap-2.5">
-                <span className="hidden h-1.5 flex-1 rounded-full bg-black/[0.07] @3xl:block"><span className="block h-full rounded-full bg-[#ff7a3d]" style={{ width: `${c.match}%` }} /></span>
-                <span className={cn(num, "w-10 text-right text-[15px] text-[#2a2a2a]")}>{c.match}%</span>
-              </span>
-              <ChevronRight className="hidden size-4 text-[#bbb] @3xl:block" />
             </Link>
           );
         })}
@@ -363,34 +255,51 @@ function RecentlyShortlisted() {
   );
 }
 
-/* ------------------------------------------------------------- page */
+/* ---------------------------------------------------- 4. activity strip */
+
+const ACTIVITY = [
+  { t: "Maya Chen replied", s: "2 min ago", a: "/avatars/a5.jpg" },
+  { t: "12 new matches · Backend", s: "14 min ago", icon: true },
+  { t: "Daniel Reyes opened your email", s: "1 hr ago", a: "/avatars/a2.jpg" },
+  { t: "Data Scientist search finished", s: "1 hr ago", icon: true },
+  { t: "Erik Lindqvist replied", s: "Yesterday", a: "/avatars/a1.jpg" },
+];
+
+function Activity() {
+  return (
+    <div className="mt-6">
+      <h2 className="text-[14px] text-[#2a2a2a]">Recent activity</h2>
+      <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:mx-0 lg:px-0 [&::-webkit-scrollbar]:hidden">
+        {ACTIVITY.map((x) => (
+          <div key={x.t} className="flex shrink-0 items-center gap-2.5 rounded-full bg-white/80 py-1.5 pl-1.5 pr-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+            {x.a ? <img src={x.a} alt="" className="size-7 rounded-full object-cover" /> : <span className="grid size-7 place-items-center rounded-full bg-[#e5f74a]"><Sparkles className="size-3.5 text-[#2b3000]" /></span>}
+            <span className="whitespace-nowrap text-[12px] text-[#2a2a2a]">{x.t}</span>
+            <span className="whitespace-nowrap text-[11px] text-[#9a9a9a]">{x.s}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* --------------------------------------------------------------- page */
 
 export function OverviewV2() {
   return (
     <div className={cn(pixel.variable, "min-h-full flex-1 bg-[#e9e9e9]")}>
       <div className="mx-auto w-full max-w-[1684px] px-4 pb-10 pt-6 lg:px-8 lg:pt-8">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-12 [&>*]:min-w-0">
-          {/* left */}
-          <div className="xl:col-span-4">
-            <Overview />
-            <Sourced />
-            <TopMatches />
-          </div>
-          {/* middle */}
-          <div className="flex flex-col gap-4 xl:col-span-4">
-            <div className="grid grid-cols-2 gap-4">
-              <SmallMetric icon={UserCheck} label="Shortlisted" value="126" delta={8.2} />
-              <SmallMetric icon={Mail} label="Emails sent" value="84" delta={-5.3} />
-            </div>
-            <ReplyRate />
-            <PipelineActivity />
-          </div>
-          {/* right */}
-          <div className="lg:col-span-2 xl:col-span-4">
-            <OpenRoles />
-          </div>
+        <Header />
+        <div className="mt-6"><Pipeline /></div>
+        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-12 [&>*]:min-w-0">
+          <div className="xl:col-span-4"><LiveSearch /></div>
+          <div className="md:col-span-2 md:row-start-2 xl:col-span-5 xl:row-start-auto"><Attention /></div>
+          <div className="md:col-start-2 md:row-start-1 xl:col-span-3 xl:col-start-auto xl:row-start-auto"><ReplyRate /></div>
         </div>
-        <div className="mt-6"><RecentlyShortlisted /></div>
+        <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-12 [&>*]:min-w-0">
+          <div className="xl:col-span-7"><BestMatches /></div>
+          <div className="xl:col-span-5"><OpenRoles /></div>
+        </div>
+        <Activity />
       </div>
     </div>
   );
