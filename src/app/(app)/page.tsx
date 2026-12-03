@@ -8,6 +8,8 @@ import { ReplyBreakdown } from "@/components/home/reply-breakdown";
 import { TopMatchesCard } from "@/components/home/top-matches-card";
 import { OpenRolesCard } from "@/components/home-v2/open-roles-card";
 import { ShortlistList } from "@/components/home/shortlist-list";
+import { DotMatrix, LineChart } from "@/components/home-v2/mini-charts";
+import { pipelineDays, shortlistDaily } from "@/lib/mock";
 
 /*
  * Layout
@@ -54,8 +56,12 @@ export default function HomePage() {
             </div>
 
             <div className="contents xl:col-span-7 xl:grid xl:grid-cols-2 xl:grid-rows-[auto_auto_1fr] xl:gap-3">
-              <MetricCard icon={UserCheck} label="Shortlisted" value="126" delta={8.2} suffix="vs last month" />
-              <MetricCard icon={Mail} label="Emails sent" value="84" delta={-5.3} suffix="vs last month" />
+              <MetricCard icon={UserCheck} label="Shortlisted" value="126" delta={8.2} suffix="vs last month">
+                <LineChart data={shortlistDaily} />
+              </MetricCard>
+              <MetricCard icon={Mail} label="Emails sent" value="84" delta={-5.3} suffix="vs last month">
+                <DotMatrix data={pipelineDays.map((d) => ({ label: d.day, value: d.contacted }))} />
+              </MetricCard>
               <div className="col-span-2 grid md:col-span-1">
                 <MetricCard icon={MailOpen} label="Reply rate" value="18%" delta={12.2} suffix="vs last month">
                   <ReplyBreakdown />
