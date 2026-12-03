@@ -83,7 +83,7 @@ export function AppSidebar({ onNavigate, onToggle }: { onNavigate?: () => void; 
       </div>
 
 
-      <div className="mt-3 space-y-1.5">
+      <div className="mt-5 space-y-1.5">
         {nav.map(({ match, ...n }) => (
           <Item key={n.href} {...n} big active={n.href === "/" ? pathname === "/" || match.some((m) => pathname.startsWith(m)) : match.some((m) => pathname.startsWith(m))} />
         ))}
