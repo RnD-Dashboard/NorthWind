@@ -5,7 +5,7 @@ import Link from "next/link";
 import localFont from "next/font/local";
 import { useState } from "react";
 import { ArrowUpRight, Check, MailWarning, MessageSquareReply, PauseCircle, Plus, Sparkles, X } from "lucide-react";
-import { pipelineDays, searches, shortlistDaily, shortlisted, user, weeklySourced } from "@/lib/mock";
+import { collections, pipelineDays, searches, shortlistDaily, shortlisted, user, weeklySourced, type CandidateStatus } from "@/lib/mock";
 import { cn } from "@/lib/utils";
 
 /*
@@ -267,39 +267,43 @@ function ReplyRate() {
 
 /* ------------------------------------------------------ 3. two columns */
 
-const CRITERIA: Record<string, string[]> = { p1: ["Design systems", "B2B SaaS", "Figma"], p2: ["Research", "B2B SaaS", "Figma"], p3: ["Leadership", "Figma"], p4: ["Go", "Distributed systems"] };
+/* Recently shortlisted (same information as the v1 dashboard): candidate, collection, status and match. */
+const STATUS: Record<CandidateStatus, { label: string; c: string }> = {
+  replied: { label: "Replied", c: "bg-[#e5f74a] text-[#2b3000]" },
+  emailed: { label: "Emailed", c: "bg-[#1d1d1d] text-white" },
+  "no-email": { label: "No email yet", c: "bg-[#ffe6d6] text-[#a8480f]" },
+  new: { label: "Not contacted", c: "bg-white text-[#6a6a6a] shadow-sm" },
+};
+const TONE_DOT: Record<string, string> = { blue: "bg-[#ff7a3d]", violet: "bg-[#8b6cf0]", amber: "bg-[#f5a524]", green: "bg-[#3cae3f]", rose: "bg-[#e5484d]", slate: "bg-[#8a8a8a]" };
 
-function BestMatches() {
-  const [state, setState] = useState<Record<string, "kept" | "skipped">>({});
+function RecentlyShortlisted() {
   const people = shortlisted.slice(0, 4);
   return (
     <div className={cn(card, "p-6")}>
-      <CardHead title="Today's best matches" href="/collections" />
+      <CardHead title="Recently shortlisted" href="/collections" action="View all" />
       <div className="mt-4 space-y-2">
         {people.map((p) => {
-          const st = state[p.id];
+          const col = collections.find((x) => x.id === p.collection)!;
+          const st = STATUS[p.status];
           return (
-            <div key={p.id} className={cn("flex flex-wrap items-center gap-3 rounded-[20px] bg-white/80 p-3 transition-opacity sm:flex-nowrap", st === "skipped" && "opacity-40")}>
+            <Link key={p.id} href={`/candidates/${p.id}`} className="flex flex-wrap items-center gap-3 rounded-[20px] bg-white/80 p-3 transition-colors hover:bg-white sm:flex-nowrap">
               <img src={p.avatar} alt="" className="size-10 shrink-0 rounded-full object-cover" />
-              <Link href={`/candidates/${p.id}`} className="min-w-0 flex-1">
+              <div className="min-w-0 flex-1">
                 <div className="truncate text-[13px] text-[#2a2a2a]">{p.name}</div>
                 <div className="truncate text-[11px] text-[#9a9a9a]">{p.title} · {p.company}</div>
-              </Link>
-              <div className="hidden min-w-0 gap-1 lg:flex">
-                {(CRITERIA[p.id] ?? []).slice(0, 2).map((c) => <span key={c} className="whitespace-nowrap rounded-full bg-[#efefef] px-2 py-0.5 text-[10.5px] text-[#6a6a6a]">{c}</span>)}
               </div>
-              <span className={cn(num, "w-12 shrink-0 text-right text-[26px] leading-none text-[#3a3a3a]")}>{p.match}</span>
-              <div className="flex shrink-0 gap-1.5 max-sm:basis-full max-sm:pl-[52px]">
-                {st === "kept" ? (
-                  <Lime className="px-3 py-1.5 text-[11.5px]"><Check className="mr-1 size-3" />Shortlisted</Lime>
-                ) : (
-                  <>
-                    <button onClick={() => setState((s) => ({ ...s, [p.id]: "kept" }))} className="rounded-full bg-[#1d1d1d] px-3 py-1.5 text-[11.5px] text-white hover:bg-black">Shortlist</button>
-                    <button onClick={() => setState((s) => { const n = { ...s }; if (n[p.id] === "skipped") delete n[p.id]; else n[p.id] = "skipped"; return n; })} className="rounded-full bg-white px-3 py-1.5 text-[11.5px] text-[#6a6a6a] shadow-sm hover:text-[#2a2a2a]">{st === "skipped" ? "Undo" : "Skip"}</button>
-                  </>
-                )}
-              </div>
-            </div>
+              <span className="hidden min-w-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#efefef] px-2 py-0.5 text-[10.5px] text-[#6a6a6a] sm:inline-flex">
+                <span className={cn("size-1.5 shrink-0 rounded-full", TONE_DOT[col.tone])} />{col.name}
+              </span>
+              <span className={cn(num, "w-14 shrink-0 text-right text-[26px] leading-none text-[#3a3a3a]")}>{p.match}%</span>
+              <span className="flex shrink-0 items-center justify-end gap-2 sm:w-[104px] max-sm:basis-full max-sm:justify-start max-sm:pl-[52px]">
+                {/* collection shown here on smaller screens */}
+                <span className="inline-flex min-w-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#efefef] px-2 py-1 text-[10.5px] text-[#6a6a6a] sm:hidden">
+                  <span className={cn("size-1.5 shrink-0 rounded-full", TONE_DOT[col.tone])} />{col.name}
+                </span>
+                <span className={cn("whitespace-nowrap rounded-full px-3 py-1.5 text-[11.5px]", st.c)}>{st.label}</span>
+              </span>
+            </Link>
           );
         })}
       </div>
@@ -378,7 +382,7 @@ export function OverviewV2() {
           <div className="md:col-start-2 md:row-start-1 xl:col-span-3 xl:col-start-auto xl:row-start-auto"><ReplyRate /></div>
         </div>
         <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-12 [&>*]:min-w-0">
-          <div className="xl:col-span-7"><BestMatches /></div>
+          <div className="xl:col-span-7"><RecentlyShortlisted /></div>
           <div className="xl:col-span-5"><OpenRoles /></div>
         </div>
         <Activity />
