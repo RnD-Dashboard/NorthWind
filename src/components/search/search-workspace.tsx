@@ -75,7 +75,7 @@ export function SearchWorkspace({ title, description, progress }: { title: strin
       </div>
 
       {/* Panes */}
-      <div className="mt-3 grid min-h-0 grid-cols-1 gap-3 lg:h-[calc(100dvh-202px)] lg:min-h-[560px] lg:grid-rows-[minmax(0,1fr)] lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[288px_minmax(0,1fr)_340px]">
+      <div className="mt-3 grid min-h-0 grid-cols-1 gap-3 lg:h-[calc(100dvh-210px)] lg:min-h-[560px] lg:grid-rows-[minmax(0,1fr)] lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[288px_minmax(0,1fr)_340px]">
         <div className="hidden min-h-0 lg:flex lg:flex-col">
           <AssistantPane />
         </div>
