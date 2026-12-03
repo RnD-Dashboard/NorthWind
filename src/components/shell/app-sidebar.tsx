@@ -31,18 +31,20 @@ const nav = [
   { href: "/outreach", label: "Outreach", icon: Send, match: ["/outreach"] },
 ];
 
-function Item({ href, label, icon: Icon, active }: { href: string; label: string; icon: React.ElementType; active?: boolean }) {
+function Item({ href, label, icon: Icon, active, big }: { href: string; label: string; icon: React.ElementType; active?: boolean; big?: boolean }) {
   return (
     <Link
       href={href}
       title={label}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "side-center flex h-8 items-center gap-2.5 rounded-full px-3 text-[13px] transition-colors",
+        "side-center flex items-center rounded-full transition-colors",
+        // main menu (big): taller, roomier and slightly larger type and icons
+        big ? "h-10 gap-3 px-4 text-[14px]" : "h-8 gap-2.5 px-3 text-[13px]",
         active ? "bg-gradient-to-r from-brand-400 via-brand-500 to-brand-700 font-medium text-white shadow-[0_6px_14px_-6px_rgba(42,102,232,0.6)]" : "text-gray-600 hover:bg-black/[0.04] hover:text-foreground"
       )}
     >
-      <Icon className={cn("size-4 shrink-0", active ? "text-white" : "text-gray-500")} strokeWidth={1.75} />
+      <Icon className={cn("shrink-0", big ? "size-[18px]" : "size-4", active ? "text-white" : "text-gray-500")} strokeWidth={1.75} />
       <span className="side-hide truncate">{label}</span>
     </Link>
   );
@@ -81,9 +83,9 @@ export function AppSidebar({ onNavigate, onToggle }: { onNavigate?: () => void; 
       </div>
 
 
-      <div className="mt-3 space-y-px">
+      <div className="mt-3 space-y-1.5">
         {nav.map(({ match, ...n }) => (
-          <Item key={n.href} {...n} active={n.href === "/" ? pathname === "/" || match.some((m) => pathname.startsWith(m)) : match.some((m) => pathname.startsWith(m))} />
+          <Item key={n.href} {...n} big active={n.href === "/" ? pathname === "/" || match.some((m) => pathname.startsWith(m)) : match.some((m) => pathname.startsWith(m))} />
         ))}
       </div>
 
