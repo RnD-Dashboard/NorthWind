@@ -1,13 +1,71 @@
+import { Mail, MailOpen, UserCheck } from "lucide-react";
 import { TopBar } from "@/components/shell/page-header";
-import { OverviewV2 } from "@/components/home-v2/overview-v2";
+import { OverviewHeader } from "@/components/home/overview-header";
+import { SourcedCard } from "@/components/home/sourced-card";
+import { ActivityChart } from "@/components/home/activity-chart";
+import { MetricCard } from "@/components/home/metric-card";
+import { ReplyBreakdown } from "@/components/home/reply-breakdown";
+import { TopMatchesCard } from "@/components/home/top-matches-card";
+import { OpenRolesCard } from "@/components/home/open-roles-card";
+import { ShortlistList } from "@/components/home/shortlist-list";
 
-/* Dashboard v2 (reference-style overview). The original dashboard is kept on the
-   `dashboard-v1-backup` branch. */
+/*
+ * Layout
+ *  - phone: one column (the two small metrics share a row)
+ *  - md–lg: two columns, cards paired side by side
+ *  - xl:    left stack (sourced + chart) beside a 2-col metrics grid, shortlist full width
+ * The column wrappers use `contents` below xl so their cards join the outer 2-col grid.
+ */
 export default function HomePage() {
   return (
     <>
       <TopBar crumbs={["Dashboard"]} />
-      <OverviewV2 />
+      {/* v2: only the page background changes — a soft haze coming in from the left and right edges. */}
+      <div
+        className="flex-1"
+        style={{
+          background:
+            "radial-gradient(48% 75% at 0% 12%, #f1cfb4 0%, rgba(241,207,180,0.45) 40%, transparent 72%), radial-gradient(42% 65% at 0% 95%, #d3e2bf 0%, rgba(211,226,191,0.4) 40%, transparent 72%), radial-gradient(48% 75% at 100% 15%, #c6d8ee 0%, rgba(198,216,238,0.45) 40%, transparent 72%), radial-gradient(42% 65% at 100% 92%, #f0c9cf 0%, rgba(240,201,207,0.4) 40%, transparent 72%), #f6f5f3",
+          backgroundAttachment: "fixed",
+        }}
+      >
+      <div className="mx-auto w-full max-w-[1684px] px-4 pb-8 pt-4 lg:px-8">
+        <OverviewHeader />
+
+        <div className="mt-5">
+          <div className="grid grid-cols-2 gap-3 xl:grid-cols-12">
+            <div className="contents xl:col-span-5 xl:flex xl:flex-col xl:gap-3">
+              <div className="col-span-2 flex md:col-span-1 xl:block">
+                <SourcedCard />
+              </div>
+              <div className="col-span-2 flex md:col-span-1 xl:flex xl:flex-1">
+                <ActivityChart />
+              </div>
+            </div>
+
+            <div className="contents xl:col-span-7 xl:grid xl:grid-cols-2 xl:grid-rows-[auto_auto_1fr] xl:gap-3">
+              <MetricCard icon={UserCheck} label="Shortlisted" value="126" delta={8.2} suffix="vs last month" />
+              <MetricCard icon={Mail} label="Emails sent" value="84" delta={-5.3} suffix="vs last month" />
+              <div className="col-span-2 grid md:col-span-1">
+                <MetricCard icon={MailOpen} label="Reply rate" value="18%" delta={12.2} suffix="vs last month">
+                  <ReplyBreakdown />
+                </MetricCard>
+              </div>
+              <div className="col-span-2 grid md:col-span-1">
+                <TopMatchesCard />
+              </div>
+              <div className="col-span-2 grid md:col-span-1 xl:col-span-2">
+                <OpenRolesCard />
+              </div>
+            </div>
+
+            <div className="col-span-2 grid md:col-span-1 xl:col-span-12">
+              <ShortlistList />
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
     </>
   );
 }
