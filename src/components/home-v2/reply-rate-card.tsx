@@ -1,17 +1,17 @@
 import { ArrowUpRight, MailOpen } from "lucide-react";
 import { replyBreakdown } from "@/lib/mock";
 
-/* Reply rate (v2): same content as the v1 metric card, on a dark card with a blue glowing ring. */
+/* Reply rate (v2): same content as the v1 metric card, on a blue mesh-gradient image. */
 /* eslint-disable @next/next/no-img-element */
 const SHADE = ["bg-white", "bg-white/60", "bg-white/25"];
 
 export function ReplyRateCard() {
   return (
-    <section className="relative isolate flex flex-col overflow-hidden rounded-2xl bg-[#01030d] p-4 text-white">
-      {/* the glowing ring sits off to the right, partly cut by the card edges */}
-      <img src="/images/v2/reply-glow.webp" alt="" aria-hidden className="pointer-events-none absolute -right-[18%] top-1/2 -z-10 w-[92%] max-w-none -translate-y-1/2 select-none" />
-      {/* keeps the text side calm and readable */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#01030d]/80 via-[#01030d]/25 to-transparent" />
+    <section className="relative isolate flex flex-col overflow-hidden rounded-2xl bg-brand-500 p-4 text-white">
+      {/* blue mesh image fills the card */}
+      <img src="/images/v2/reply-mesh.webp" alt="" aria-hidden className="pointer-events-none absolute inset-0 -z-10 size-full select-none object-cover" />
+      {/* a light blue wash on the pale left corners keeps the white text readable */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(90%_80%_at_0%_0%,rgba(30,110,240,0.45),transparent_70%),radial-gradient(80%_70%_at_0%_100%,rgba(30,110,240,0.4),transparent_70%)]" />
 
       <div className="relative flex items-center gap-2 text-[13px] font-medium">
         <span className="grid size-7 place-items-center rounded-full bg-white/15"><MailOpen className="size-3.5" strokeWidth={1.75} /></span>
