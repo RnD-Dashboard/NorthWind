@@ -19,16 +19,16 @@ import { ShortlistList } from "@/components/home/shortlist-list";
 export default function HomePage() {
   return (
     <>
-      <TopBar crumbs={["Dashboard"]} />
       {/* v2: only the page background changes — a soft haze coming in from the left and right edges. */}
       <div
-        className="flex-1"
+        className="flex flex-1 flex-col"
         style={{
+          // Soft linear wash from both edges, clean in the middle (no circular blobs).
           background:
-            "radial-gradient(48% 75% at 0% 12%, #f1cfb4 0%, rgba(241,207,180,0.45) 40%, transparent 72%), radial-gradient(42% 65% at 0% 95%, #d3e2bf 0%, rgba(211,226,191,0.4) 40%, transparent 72%), radial-gradient(48% 75% at 100% 15%, #c6d8ee 0%, rgba(198,216,238,0.45) 40%, transparent 72%), radial-gradient(42% 65% at 100% 92%, #f0c9cf 0%, rgba(240,201,207,0.4) 40%, transparent 72%), #f6f5f3",
-          backgroundAttachment: "fixed",
+            "linear-gradient(90deg, #ecd3c1 0%, #f1ddd0 9%, #f4e9e1 18%, rgba(246,245,243,0) 34%, rgba(246,245,243,0) 66%, #e6ece0 82%, #dde6dc 91%, #d6e0e6 100%), linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(232,226,230,0.55) 100%), #f6f5f3",
         }}
       >
+      <TopBar crumbs={["Dashboard"]} flat />
       <div className="mx-auto w-full max-w-[1684px] px-4 pb-8 pt-4 lg:px-8">
         <OverviewHeader />
 
