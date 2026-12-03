@@ -7,10 +7,13 @@ const stack = shortlisted.slice(0, 3).reverse(); // best match ends up in front
 const tilt = ["-rotate-[8deg] translate-y-2", "-rotate-2", "rotate-[5deg] translate-y-1"];
 
 /** v2: white card; each fanned profile card has its own colour gradient (Taski scheduler style). */
+/* Mesh gradients: a few soft colour blobs layered over a base colour, one palette per card. */
+const mesh = (base: string, blobs: [string, string][]) =>
+  [...blobs.map(([at, c]) => `radial-gradient(at ${at}, ${c} 0px, transparent 60%)`), base].join(", ");
 const GRAD = [
-  "bg-gradient-to-br from-[#2fc6cf] to-[#5aa9f0]", // teal → sky
-  "bg-gradient-to-br from-[#8b6cf6] to-[#5b8cff]", // violet → blue
-  "bg-gradient-to-br from-[#4f8dff] to-[#2a66e8]", // blue
+  mesh("#3cc4d8", [["0% 0%", "#7ef0e0"], ["100% 0%", "#6aa8ff"], ["100% 100%", "#8b7bf7"], ["0% 100%", "#22b8cf"]]), // aqua
+  mesh("#8b6cf6", [["0% 0%", "#c4a8ff"], ["100% 0%", "#f4a6e6"], ["100% 100%", "#5b6cf6"], ["0% 100%", "#7c4dff"]]), // violet → pink
+  mesh("#3b7bf6", [["0% 0%", "#7cc0ff"], ["100% 0%", "#a8b8ff"], ["100% 100%", "#1f4fd8"], ["0% 100%", "#3d8bff"]]), // blue
 ];
 
 export function TopMatchesCardV2() {
@@ -35,11 +38,11 @@ export function TopMatchesCardV2() {
         {stack.map((c, i) => (
           <div
             key={c.id}
-            className={`absolute top-1 rounded-xl p-[clamp(8px,2.4cqw,12px)] text-white shadow-[0_10px_20px_-8px_rgba(42,102,232,0.45)] ring-1 ring-white/25 transition-transform duration-300 group-hover:-translate-y-1 ${GRAD[i]} ${tilt[i]}`}
-            style={{ zIndex: i, width: "var(--cw)", left: `calc((100% - var(--cw)) * ${i / 2})` }}
+            className={`absolute top-1 rounded-xl p-[clamp(8px,2.4cqw,12px)] text-white shadow-[0_10px_20px_-10px_rgba(42,102,232,0.35)] transition-transform duration-300 group-hover:-translate-y-1 ${tilt[i]}`}
+            style={{ zIndex: i, width: "var(--cw)", left: `calc((100% - var(--cw)) * ${i / 2})`, background: GRAD[i] }}
           >
             <div className="flex items-center gap-2">
-              <img src={c.avatar} alt="" className="size-[clamp(24px,7cqw,34px)] rounded-full object-cover ring-2 ring-white/40" />
+              <img src={c.avatar} alt="" className="size-[clamp(24px,7cqw,34px)] rounded-full object-cover ring-2 ring-white/50" />
               <div className="min-w-0 leading-tight">
                 <div className="truncate text-[clamp(11px,3.3cqw,14px)] font-medium">{c.name}</div>
                 <div className="truncate text-[clamp(9px,2.7cqw,11px)] text-white/75">{c.company}</div>
