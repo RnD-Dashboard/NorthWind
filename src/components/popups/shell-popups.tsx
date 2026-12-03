@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Bell, ChevronDown, ChevronsUpDown, CircleHelp, CirclePause, CreditCard, Folder, LogOut, MailSearch, MessageSquareReply, Plus, Radar, Search, Send, Settings, UserPlus, UserRound } from "lucide-react";
+import { Bell, ChevronsUpDown, CircleHelp, CirclePause, CreditCard, Folder, LogOut, MailSearch, MessageSquareReply, Plus, Radar, Search, Send, Settings, UserPlus, UserRound } from "lucide-react";
 import { Dialog, DialogAction, Field, PopHeading, PopItem, PopSeparator, Popover, inputCls, textareaCls, useClose } from "@/components/ui/pop";
 import { LogoMark } from "@/components/brand/logo";
 import { collections, user, workspace } from "@/lib/mock";
@@ -190,18 +190,14 @@ export function NewCollectionDialog({ triggerClassName, trigger, triggerLabel }:
 }
 
 /* ---------- Account menu (profile photo) ---------- */
-export function AccountMenu({ showName }: { showName?: boolean }) {
+export function AccountMenu() {
   return (
     <Popover
       align="end"
       width={260}
       triggerLabel="Account menu"
-      triggerClassName={showName
-        ? "flex h-9 items-center gap-2 rounded-full border border-black/[0.06] bg-white py-1 pl-1 pr-1 outline-none transition-colors hover:border-black/[0.12] focus-visible:ring-2 focus-visible:ring-ink-900 xl:pr-2.5"
-        : "rounded-full outline-none ring-offset-2 ring-offset-[var(--canvas)] transition-shadow hover:ring-2 hover:ring-black/10 focus-visible:ring-2 focus-visible:ring-ink-900"}
-      trigger={showName
-        ? <><img src={user.avatar} alt="" className="size-7 rounded-full object-cover ring-1 ring-black/5" /><span className="hidden whitespace-nowrap text-[13px] font-medium xl:inline">{user.name}</span><ChevronDown className="hidden size-3.5 text-gray-400 xl:block" /></>
-        : <img src={user.avatar} alt="" className="size-7 rounded-full object-cover ring-1 ring-black/5" />}
+      triggerClassName="rounded-full outline-none ring-offset-2 ring-offset-[var(--canvas)] transition-shadow hover:ring-2 hover:ring-black/10 focus-visible:ring-2 focus-visible:ring-ink-900"
+      trigger={<img src={user.avatar} alt="" className="size-7 rounded-full object-cover ring-1 ring-black/5" />}
     >
       <div className="flex items-center gap-3 px-2.5 pb-2.5 pt-2">
         <img src={user.avatar} alt="" className="size-10 rounded-full object-cover ring-1 ring-black/5" />

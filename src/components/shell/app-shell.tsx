@@ -3,13 +3,13 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { AppSidebar } from "./app-sidebar";
-import { AppRail } from "./app-rail";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/toaster";
 import { cn } from "@/lib/utils";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
 
   // Dialogs opened from inside the phone menu ask it to close first.
   useEffect(() => {
@@ -21,9 +21,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <TooltipProvider>
       <div className="flex min-h-dvh bg-canvas">
-        {/* v2: slim icon rail on desktop; phones and tablets keep the full menu in the drawer */}
-        <aside data-rail className="sticky top-0 z-40 hidden h-dvh w-16 shrink-0 overflow-y-auto overflow-x-hidden border-r border-black/[0.05] bg-white lg:block">
-          <AppRail />
+        <aside data-sidebar data-collapsed={collapsed} className="sticky top-0 z-40 hidden h-dvh w-[236px] shrink-0 overflow-y-auto overflow-x-hidden border-r border-black/[0.05] bg-white lg:block">
+          <AppSidebar onToggle={() => setCollapsed((c) => !c)} />
         </aside>
 
         <div className={cn("fixed inset-0 z-40 lg:hidden", open ? "pointer-events-auto" : "pointer-events-none")}>
