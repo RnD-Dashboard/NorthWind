@@ -1,10 +1,13 @@
 import Link from "next/link";
-import { BriefcaseBusiness, ChevronRight, Code, PenTool, Plus, TrendingUp } from "lucide-react";
-import { roles } from "@/lib/mock";
+import { BarChart3, BriefcaseBusiness, ChevronRight, Code, PenTool, Plus, TrendingUp } from "lucide-react";
+import { roles as baseRoles } from "@/lib/mock";
 import { AddRoleDialog } from "@/components/popups/page-popups";
 import { Roll } from "@/components/ui/fx";
 
-const icons = { pen: PenTool, code: Code, trend: TrendingUp } as const;
+const icons = { pen: PenTool, code: Code, trend: TrendingUp, chart: BarChart3 } as const;
+
+/* v2 shows a fourth role (the Data Scientist search) so the four rows fill the card evenly. */
+const roles = [...baseRoles, { id: "s3", title: "Data Scientist", icon: "chart", shortlisted: 0, target: 12 }];
 
 /** Dark card: each open role and how close its shortlist is to the target. */
 export function OpenRolesCard() {
@@ -31,25 +34,25 @@ export function OpenRolesCard() {
           const pct = Math.round((r.shortlisted / r.target) * 100);
           return (
             <li key={r.id} className="flex flex-1">
-              <Link href={`/search/${r.id}`} className="group grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-xl bg-gray-25 px-4 py-3 transition-colors hover:bg-gray-50 @md:grid-cols-[auto_minmax(0,1fr)_minmax(0,200px)_auto_auto]">
-                <span className="grid size-9 place-items-center rounded-full bg-white text-gray-600 ring-1 ring-black/[0.05]"><Icon className="size-[18px]" strokeWidth={1.75} /></span>
+              <Link href={`/search/${r.id}`} className="group grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl bg-gray-25 px-3 py-2 transition-colors hover:bg-gray-50 @md:grid-cols-[auto_minmax(0,1fr)_minmax(0,150px)_auto_auto]">
+                <Icon className="size-4 text-gray-500" strokeWidth={1.75} />
                 <span className="min-w-0">
-                  <span className="block truncate text-[16px] font-medium tracking-[-0.01em] text-foreground">{r.title}</span>
-                  <span className="mt-2.5 block h-1.5 rounded-full bg-gray-100 @md:hidden">
+                  <span className="block truncate text-[13px] text-foreground">{r.title}</span>
+                  <span className="mt-2 block h-1 rounded-full bg-gray-100 @md:hidden">
                     <span className="block h-full rounded-full bg-gradient-to-r from-brand-400 to-brand-500" style={{ width: `${pct}%` }} />
                   </span>
                 </span>
                 <span className="hidden items-center gap-2 @md:flex">
-                  <span className="w-10 text-right text-[14px] text-gray-500 tabular">{pct}%</span>
-                  <span className="h-2 flex-1 rounded-full bg-gray-100">
+                  <span className="w-8 text-right text-xs text-gray-500 tabular">{pct}%</span>
+                  <span className="h-1.5 flex-1 rounded-full bg-gray-100">
                     <span className="block h-full rounded-full bg-gradient-to-r from-brand-400 to-brand-500" style={{ width: `${pct}%` }} />
                   </span>
                 </span>
-                <span className="min-w-[72px] text-right text-[15px] text-gray-500 tabular">
-                  <span className="text-[20px] font-medium tracking-[-0.02em] text-foreground">{r.shortlisted}</span> / {r.target}
+                <span className="text-xs text-gray-500 tabular">
+                  <span className="font-medium text-foreground">{r.shortlisted}</span> / {r.target}
                 </span>
-                <span className="hidden size-8 place-items-center rounded-full bg-gray-100 text-gray-500 group-hover:text-foreground @md:grid">
-                  <ChevronRight className="size-4" />
+                <span className="hidden size-6 place-items-center rounded-full bg-gray-100 text-gray-500 group-hover:text-foreground @md:grid">
+                  <ChevronRight className="size-3.5" />
                 </span>
               </Link>
             </li>
