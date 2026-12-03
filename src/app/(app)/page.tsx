@@ -1,10 +1,10 @@
-import { Mail, MailOpen, UserCheck } from "lucide-react";
+import { Mail, UserCheck } from "lucide-react";
 import { TopBar } from "@/components/shell/page-header";
 import { OverviewHeader } from "@/components/home/overview-header";
 import { SourcedCard } from "@/components/home-v2/sourced-card";
 import { ActivityChart } from "@/components/home-v2/activity-chart";
 import { MetricCard } from "@/components/home/metric-card";
-import { ReplyBreakdown } from "@/components/home/reply-breakdown";
+import { ReplyRateCard } from "@/components/home-v2/reply-rate-card";
 import { TopMatchesCard } from "@/components/home/top-matches-card";
 import { OpenRolesCard } from "@/components/home-v2/open-roles-card";
 import { ShortlistList } from "@/components/home/shortlist-list";
@@ -79,9 +79,7 @@ export default function HomePage() {
                 <DotMatrix data={pipelineDays.map((d) => ({ label: d.day, value: d.contacted }))} />
               </MetricCard>
               <div className="col-span-2 grid md:col-span-1">
-                <MetricCard icon={MailOpen} label="Reply rate" value="18%" delta={12.2} suffix="vs last month">
-                  <ReplyBreakdown />
-                </MetricCard>
+                <ReplyRateCard />
               </div>
               <div className="col-span-2 grid md:col-span-1">
                 <TopMatchesCard />

@@ -32,7 +32,20 @@ export function LineChart({ data }: { data: Point[] }) {
           const x = (i / 6) * W;
           return <line key={i} x1={x} x2={x} y1="0" y2={H} stroke="#000" strokeOpacity="0.06" strokeDasharray="2 3" vectorEffect="non-scaling-stroke" />;
         })}
-        <path d={path} fill="none" stroke="var(--brand-500)" strokeWidth="1.8" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        <defs>
+          {/* multi-tone stroke: soft sky blue into the bright accent blue */}
+          <linearGradient id="v2-line-stroke" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0%" stopColor="#8ec5ff" />
+            <stop offset="55%" stopColor="#3b7bf6" />
+            <stop offset="100%" stopColor="#1d4fc4" />
+          </linearGradient>
+          <linearGradient id="v2-line-fill" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor="#3b7bf6" stopOpacity="0.14" />
+            <stop offset="100%" stopColor="#3b7bf6" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path d={`${path} L${W},${H} L0,${H} Z`} fill="url(#v2-line-fill)" />
+        <path d={path} fill="none" stroke="url(#v2-line-stroke)" strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
       </svg>
       {/* dots are HTML so they stay round when the chart stretches */}
       <div className="relative -mt-[72px] h-[72px]">
@@ -49,7 +62,10 @@ export function LineChart({ data }: { data: Point[] }) {
   );
 }
 
-/** One column of dots per day; filled dots are the day's count, the rest stay faint. */
+/* Teal tones for the dot matrix, darkest at the bottom of each column. */
+const TEAL = ["#0f9f9a", "#14b8b0", "#2cc9c0", "#5ad8cf", "#8ae5dd", "#b4efe9"];
+
+/** One column of dots per day; filled dots are the day's count (in teal tones), the rest stay faint. */
 export function DotMatrix({ data, rows = 6 }: { data: Point[]; rows?: number }) {
   return (
     <div className="mt-auto pt-4">
@@ -57,7 +73,7 @@ export function DotMatrix({ data, rows = 6 }: { data: Point[]; rows?: number }) 
         {data.map((d, i) => (
           <span key={d.label} className="flex flex-col-reverse gap-[5px]" title={`${d.label}: ${d.value}`}>
             {Array.from({ length: rows }).map((_, k) => (
-              <span key={k} className={cn("size-[6px] rounded-full", k < d.value ? (i === data.length - 1 ? "bg-brand-500" : "bg-ink-900") : "bg-gray-100")} />
+              <span key={k} className={cn("size-[6px] rounded-full", k >= d.value && "bg-gray-100")} style={k < d.value ? { backgroundColor: i === data.length - 1 ? "var(--brand-500)" : TEAL[k % TEAL.length] } : undefined} />
             ))}
           </span>
         ))}

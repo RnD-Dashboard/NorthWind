@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
  */
 const SEG = [
   { key: "replied", label: "Replied", dot: "bg-brand-500" },
-  { key: "contacted", label: "Contacted", dot: "bg-brand-200" },
+  { key: "contacted", label: "Contacted", dot: "bg-[#22c3c9]" },
   { key: "shortlisted", label: "Shortlisted", dot: "bg-ink-700" },
 ] as const;
 
@@ -32,6 +32,14 @@ const BARS = Array.from({ length: pipelineDays.length * PER_DAY }, (_, k) => {
   const cx = Math.max(0, x);
   return { x, up: Math.max(0.08, smooth(ups, cx) / UP_MAX), down: Math.max(0.08, smooth(downs, cx) / DOWN_MAX) };
 });
+
+/* Multi-tone outreach bars: teal on the left, through the accent blue, to violet on the right. */
+const STOPS = [[0x22, 0xc3, 0xc9], [0x3b, 0x7b, 0xf6], [0x8b, 0x5c, 0xf6]];
+const hue = (t: number) => {
+  const s = t * (STOPS.length - 1), i = Math.min(Math.floor(s), STOPS.length - 2), f = s - i;
+  return `rgb(${STOPS[i].map((c, n) => Math.round(c + (STOPS[i + 1][n] - c) * f)).join(",")})`;
+};
+const HUES = BARS.map((_, k) => hue(k / (BARS.length - 1)));
 
 export function ActivityChart() {
   const today = pipelineDays.length - 1;
@@ -55,7 +63,7 @@ export function ActivityChart() {
 
       {/* legend */}
       <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500">
-        <span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-brand-500" />Outreach (contacted + replied)</span>
+        <span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-gradient-to-r from-[#22c3c9] via-brand-500 to-[#8b5cf6]" />Outreach (contacted + replied)</span>
         <span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-ink-700" />Shortlisted</span>
       </div>
 
@@ -70,7 +78,7 @@ export function ActivityChart() {
               return (
                 <span key={k} className="flex w-[3px] flex-col sm:w-1">
                   <span className="flex flex-1 items-end pb-[3px]">
-                    <span className="w-full rounded-full transition-[background-color,opacity] duration-300" style={{ height: `${b.up * 96}%`, backgroundColor: w > 0 ? `color-mix(in srgb, var(--brand-500) ${Math.round(35 + w * 65)}%, #f3f3f3)` : "#e9e9e9" }} />
+                    <span className="w-full rounded-full transition-[background-color,opacity] duration-300" style={{ height: `${b.up * 96}%`, backgroundColor: `color-mix(in srgb, ${HUES[k]} ${Math.round(28 + w * 72)}%, #f3f3f3)` }} />
                   </span>
                   <span className="flex flex-1 items-start pt-[3px]">
                     <span className="w-full rounded-full transition-[background-color] duration-300" style={{ height: `${b.down * 80}%`, backgroundColor: w > 0 ? `color-mix(in srgb, #3a3a3a ${Math.round(25 + w * 65)}%, #f3f3f3)` : "#efefef" }} />
