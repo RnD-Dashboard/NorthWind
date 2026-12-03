@@ -183,7 +183,7 @@ function LiveSearch() {
   const s = searches[0];
   const pct = Math.round(s.progress * 100);
   return (
-    <Link href="/searches" className="group relative flex min-h-[270px] flex-col overflow-hidden rounded-[28px] p-6 transition-transform hover:-translate-y-0.5" style={{ background: "radial-gradient(90% 85% at 32% 78%, #ff5a2a 0%, #ff7d4a 24%, #f7ae94 50%, #ead9d6 76%, #e2e0e3 100%)" }}>
+    <Link href="/searches" className="group relative flex h-full min-h-[270px] flex-col overflow-hidden rounded-[28px] p-6 transition-transform hover:-translate-y-0.5" style={{ background: "radial-gradient(90% 85% at 32% 78%, #ff5a2a 0%, #ff7d4a 24%, #f7ae94 50%, #ead9d6 76%, #e2e0e3 100%)" }}>
       <div className="flex items-start justify-between">
         <div>
           <div className="text-[12px] text-[#5a3a32]">Searching now</div>
@@ -216,7 +216,7 @@ function Attention() {
   const [done, setDone] = useState<string[]>([]);
   const items = ATTENTION.filter((a) => !done.includes(a.id));
   return (
-    <div className={cn(card, "flex min-h-[270px] flex-col p-6")}>
+    <div className={cn(card, "flex h-full min-h-[270px] flex-col p-6")}>
       <div className="flex items-center gap-2">
         <h2 className="text-[14px] text-[#2a2a2a]">Needs your attention</h2>
         <span className={cn(num, "text-[14px] text-[#9a9a9a]")}>{items.length}</span>
@@ -250,7 +250,7 @@ const REPLIES = [0, 1, 0, 2, 1, 1, 3, 1, 2, 2, 1, 3, 2, 4];
 
 function ReplyRate() {
   return (
-    <div className="relative flex min-h-[270px] flex-col overflow-hidden rounded-[28px] p-6" style={{ background: "radial-gradient(110% 90% at 50% 110%, #1f8a2a 0%, #45a83f 30%, #9fcf7a 55%, #e2dcb6 80%, #ece7d8 100%)" }}>
+    <div className="relative flex h-full min-h-[270px] flex-col overflow-hidden rounded-[28px] p-6" style={{ background: "radial-gradient(110% 90% at 50% 110%, #1f8a2a 0%, #45a83f 30%, #9fcf7a 55%, #e2dcb6 80%, #ece7d8 100%)" }}>
       <div className="text-[12px] text-[#4f5a3a]">Reply rate</div>
       <div className={cn(num, "mt-auto text-[60px] leading-none text-white")}>18%</div>
       <div className="mt-1 text-[12px] text-white/90">+12.2% vs last month</div>
