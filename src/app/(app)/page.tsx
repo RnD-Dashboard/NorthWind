@@ -19,15 +19,22 @@ import { ShortlistList } from "@/components/home/shortlist-list";
 export default function HomePage() {
   return (
     <>
-      {/* v2: only the page background changes — a soft haze coming in from the left and right edges. */}
-      <div
-        className="flex flex-1 flex-col"
-        style={{
-          // Soft linear wash from both edges, clean in the middle (no circular blobs).
-          background:
-            "linear-gradient(90deg, #ede6df 0%, #f1ece7 14%, rgba(245,244,242,0) 32%, rgba(245,244,242,0) 68%, #edefeb 86%, #e7eaec 100%), #f5f4f2",
-        }}
-      >
+      {/* v2: only the page background changes. A very light glow in an arrow shape: it starts at the
+          top middle, sweeps out to the right and comes back down to the bottom middle. */}
+      <div className="relative isolate flex flex-1 flex-col bg-[#f5f4f2]">
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+          <div className="sticky top-0 h-dvh overflow-hidden">
+            <div className="absolute inset-0 opacity-90 [filter:blur(60px)]">
+              <div
+                className="absolute inset-[-6%]"
+                style={{
+                  clipPath: "polygon(38% 0%, 74% 0%, 100% 50%, 74% 100%, 38% 100%, 66% 50%)",
+                  background: "linear-gradient(180deg, #f2dccb 0%, #efe3d6 30%, #e4eadb 55%, #ece0e2 80%, #f1dcd4 100%)",
+                }}
+              />
+            </div>
+          </div>
+        </div>
       <TopBar crumbs={["Dashboard"]} flat />
       <div className="mx-auto w-full max-w-[1684px] px-4 pb-8 pt-4 lg:px-8">
         <OverviewHeader />
