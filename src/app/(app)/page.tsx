@@ -25,7 +25,7 @@ export default function HomePage() {
         style={{
           // Soft linear wash from both edges, clean in the middle (no circular blobs).
           background:
-            "linear-gradient(90deg, #ecd3c1 0%, #f1ddd0 9%, #f4e9e1 18%, rgba(246,245,243,0) 34%, rgba(246,245,243,0) 66%, #e6ece0 82%, #dde6dc 91%, #d6e0e6 100%), linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(232,226,230,0.55) 100%), #f6f5f3",
+            "linear-gradient(90deg, #ede6df 0%, #f1ece7 14%, rgba(245,244,242,0) 32%, rgba(245,244,242,0) 68%, #edefeb 86%, #e7eaec 100%), #f5f4f2",
         }}
       >
       <TopBar crumbs={["Dashboard"]} flat />
