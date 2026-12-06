@@ -144,7 +144,7 @@ export default function Home() {
 
         {/* ------------------------------------------- Features (dark) */}
         <section className="bg-ink-900 text-white">
-          <div className="mx-auto max-w-[1360px] border-x border-white/[0.08] p-6 pt-20 sm:p-10 sm:pt-24 lg:px-10 lg:pb-14 lg:pt-[140px]">
+          <div className="mx-auto max-w-[1360px] border-x border-white/[0.08] p-6 py-20 sm:p-10 sm:py-24 lg:px-10 lg:pb-[140px] lg:pt-[140px]">
             <FeatureStack />
           </div>
         </section>
