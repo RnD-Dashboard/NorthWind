@@ -27,7 +27,7 @@ const TABS = [
     points: [[Layers, "Many roles at once"], [Repeat, "Reusable talent pools"], [Share2, "Shortlists you can share"], [Clock, "More time closing, less searching"]],
   },
   {
-    key: "Hiring managers", href: "/sourcing", title: "Hiring managers", img: "/images/lake.jpg", kit: ProfileKit,
+    key: "Hiring managers", href: "/sourcing", title: "Hiring managers", img: "/images/home-aud-managers.jpg", kit: ProfileKit,
     d: "Get a scored shortlist for your role without waiting on recruiting, then reach out with a message that sounds like you.",
     points: [[Briefcase, "Hire for your own team"], [Search, "Clear match scores"], [MailCheck, "Personal first messages"], [Clock, "Replies in your inbox"]],
   },
