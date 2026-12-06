@@ -29,10 +29,15 @@ function Painting({ img, className, children }: { img: string; className?: strin
   );
 }
 
-const FLOW_ICONS = [WandSparkles, ListChecks, Send, MessageSquareReply];
+export type Flow = {
+  /** The search the workflow is running, e.g. "Senior Product Designer". */
+  role: string;
+  /** Four steps: title and one line of detail. The first two are done, the third is running. */
+  steps: [string, string][];
+};
 
-/** Split hero: title at the top and the pitch at the bottom on the left; the four-step workflow on a tall painting on the right. */
-export function SolutionHero({ eyebrow, title, sub, img, steps }: { eyebrow: string; title: string; sub: string; img: string; steps: string[] }) {
+/** Split hero: title at the top and the pitch at the bottom on the left; the workflow as one product card on a tall painting on the right. */
+export function SolutionHero({ eyebrow, title, sub, img, flow }: { eyebrow: string; title: string; sub: string; img: string; flow: Flow }) {
   return (
     <section className="mx-auto max-w-[1360px] border-x border-black/[0.06] bg-white">
       <div className={cn(pad, "grid grid-cols-[minmax(0,1fr)] gap-10 pb-6 pt-36 sm:pb-10 sm:pt-40 lg:grid-cols-2 lg:gap-14")}>
@@ -51,22 +56,8 @@ export function SolutionHero({ eyebrow, title, sub, img, steps }: { eyebrow: str
         </div>
         <FadeIn delay={300}>
           <Painting img={img}>
-            <div className="grid min-h-[420px] place-items-center p-6 lg:min-h-[560px]">
-              <ol className="relative w-full max-w-[320px] space-y-3">
-                <span aria-hidden className="absolute bottom-6 left-[27px] top-6 w-px bg-white/80" />
-                {steps.map((s, i) => {
-                  const I = FLOW_ICONS[i % FLOW_ICONS.length];
-                  return (
-                    <FadeIn key={s} delay={700 + i * 160}>
-                      <li className={cn(card, "relative flex items-center gap-3 rounded-full py-2.5 pl-3 pr-5")}>
-                        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-ink-900 text-white"><I className="size-3.5" strokeWidth={1.75} /></span>
-                        <span className="text-[14px] font-medium">{s}</span>
-                        <span className="ml-auto font-mono text-[10px] text-gray-400">{String(i + 1).padStart(2, "0")}</span>
-                      </li>
-                    </FadeIn>
-                  );
-                })}
-              </ol>
+            <div className="grid min-h-[460px] grid-cols-[minmax(0,1fr)] place-items-center p-4 sm:p-8 lg:min-h-[560px]">
+              <FlowCard flow={flow} />
             </div>
           </Painting>
         </FadeIn>
@@ -75,42 +66,98 @@ export function SolutionHero({ eyebrow, title, sub, img, steps }: { eyebrow: str
   );
 }
 
+/** The workflow card: the role being filled, four steps (two done, one running, one next) and the shortlist so far. */
+function FlowCard({ flow }: { flow: Flow }) {
+  return (
+    <div className={cn(card, "w-full max-w-[440px] overflow-hidden rounded-[24px]")}>
+      <div className="flex items-center justify-between border-b border-black/[0.06] px-5 py-4">
+        <span className="min-w-0">
+          <span className={cn(label, "block")}>Workflow</span>
+          <span className="mt-1 block truncate text-[15px] font-medium">{flow.role}</span>
+        </span>
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand-50 px-2.5 py-1 text-[11px] font-medium text-brand-700"><span className="size-1.5 animate-pulse rounded-full bg-brand-500" />Running</span>
+      </div>
+      <ol className="relative px-5 py-4">
+        <span aria-hidden className="absolute bottom-9 left-[35px] top-9 w-px bg-black/[0.08]" />
+        {flow.steps.map(([t, d], i) => {
+          const I = FLOW_ICONS[i % FLOW_ICONS.length];
+          const state = i < 2 ? "done" : i === 2 ? "now" : "next";
+          return (
+            <FadeIn key={t} delay={700 + i * 160}>
+              <li className="relative flex items-center gap-3 py-2.5">
+                <span className={cn("grid size-8 shrink-0 place-items-center rounded-full",
+                  state === "done" && "bg-ink-900 text-white",
+                  state === "now" && "bg-brand-500 text-white ring-4 ring-brand-50",
+                  state === "next" && "bg-white text-gray-400 ring-1 ring-black/[0.08]")}>
+                  {state === "done" ? <Check className="size-3.5" strokeWidth={2.5} /> : <I className="size-3.5" strokeWidth={1.75} />}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className={cn("block text-[14px] font-medium", state === "next" && "text-gray-400")}>{t}</span>
+                  <span className="block truncate text-[12px] text-gray-500">{d}</span>
+                </span>
+                <span className={cn("font-mono text-[10px] uppercase tracking-[0.08em]", state === "now" ? "text-brand-600" : "text-gray-400")}>{state === "done" ? "Done" : state === "now" ? "Now" : "Next"}</span>
+              </li>
+            </FadeIn>
+          );
+        })}
+      </ol>
+      <div className="flex items-center gap-3 border-t border-black/[0.06] bg-gray-25 px-5 py-3.5">
+        <span className="flex -space-x-1.5">
+          {[5, 2, 11, 8].map((a) => <img key={a} src={`/avatars/a${a}.jpg`} alt="" className="size-7 rounded-full object-cover ring-2 ring-white" />)}
+        </span>
+        <span className="min-w-0 flex-1 truncate text-[12px] text-gray-600"><span className="font-medium text-foreground">38 strong matches</span><span className="hidden sm:inline"> so far</span></span>
+        <span className="inline-flex h-8 items-center rounded-full bg-ink-900 px-3.5 text-[12px] font-medium text-white">Review</span>
+      </div>
+    </div>
+  );
+}
+
+const FLOW_ICONS = [WandSparkles, ListChecks, Send, MessageSquareReply];
+
 /** "The hard parts are the same": three paintings, each with one small piece of the product, over a title and a line. */
 export function PlatformColumns({ eyebrow, title }: { eyebrow: string; title: string }) {
+  // Every card is the same size, header and position, so the three read as a set.
   const cols = [
     {
       img: "/images/valley.jpg", t: "Finds people job posts miss", d: "Lasso searches public profiles, not just the people applying, so you see the whole market.",
+      head: "Searching", meta: "417 profiles",
       ui: (
-        <div className="grid w-full max-w-[280px] grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-2">
           {[["Profiles", 260], ["GitHub", 84], ["Portfolios", 41], ["Imported", 32]].map(([t, n]) => (
-            <div key={t} className={cn(card, "flex items-center justify-between rounded-xl px-3 py-2 text-[12px]")}><span>{t}</span><span className="text-gray-400 tabular-nums">{n}</span></div>
+            <div key={t} className="flex items-center justify-between rounded-xl bg-gray-25 px-3 py-2 text-[12px]"><span>{t}</span><span className="text-gray-400 tabular-nums">{n}</span></div>
           ))}
         </div>
       ),
     },
     {
       img: "/images/lake.jpg", t: "Every match explained", d: "Each person shows the criteria they meet and what Lasso found, so you can decide in seconds.",
+      head: "Match", meta: "5 of 6 criteria",
       ui: (
-        <div className={cn(card, "w-full max-w-[280px] p-3")}>
+        <div>
           <div className="flex items-center gap-2.5">
             <img src="/avatars/a5.jpg" alt="" className="size-8 rounded-full object-cover" />
-            <span className="flex-1"><span className="block text-[13px] font-medium">Maya Chen</span><span className="block text-[11px] text-gray-500">Meets 5 of 6 criteria</span></span>
+            <span className="min-w-0 flex-1"><span className="block text-[13px] font-medium">Maya Chen</span><span className="block truncate text-[11px] text-gray-500">Senior Product Designer · Loom</span></span>
             <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-medium text-brand-700">97%</span>
           </div>
-          <div className="mt-2.5 flex flex-wrap gap-1.5">
-            {["5+ yrs design", "B2B SaaS", "Figma"].map((x) => <span key={x} className="inline-flex items-center gap-1 rounded-full bg-gray-25 px-2 py-0.5 text-[11px]"><Check className="size-3" />{x}</span>)}
+          <div className="mt-3 flex flex-nowrap gap-1.5 overflow-hidden">
+            {["5+ yrs design", "B2B SaaS", "Figma"].map((x) => <span key={x} className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gray-25 px-2 py-1 text-[11px]"><Check className="size-3" />{x}</span>)}
           </div>
         </div>
       ),
     },
     {
       img: "/images/forest.jpg", t: "Sent from your own inbox", d: "Outreach goes out from your Gmail and stops when someone replies, so it always comes from you.",
+      head: "Inbox", meta: "alex@northwind.com",
       ui: (
-        <div className={cn(card, "flex w-full max-w-[280px] items-center gap-2.5 rounded-xl px-3 py-2.5")}>
-          <span className="grid size-7 place-items-center rounded-full bg-green-50 text-green-600"><MessageSquareReply className="size-3.5" /></span>
-          <span className="flex-1 text-[12px]"><span className="font-medium">Maya replied</span> <span className="text-gray-500">· follow-ups stopped</span></span>
-          <span className="text-[11px] text-gray-400">9:41</span>
-        </div>
+        <ul className="space-y-2">
+          {[["Maya Chen", "Replied · follow-ups stopped", 5, "9:41", true], ["Daniel Reyes", "Opened your first email", 2, "9:12", false]].map(([n, d, a, t, r]) => (
+            <li key={n as string} className="flex items-center gap-2.5 rounded-xl bg-gray-25 px-2.5 py-2">
+              <img src={`/avatars/a${a}.jpg`} alt="" className="size-6 rounded-full object-cover" />
+              <span className="min-w-0 flex-1 truncate text-[12px]"><span className="font-medium">{n as string}</span> <span className={r ? "text-green-700" : "text-gray-500"}>{d as string}</span></span>
+              <span className="text-[11px] text-gray-400">{t as string}</span>
+            </li>
+          ))}
+        </ul>
       ),
     },
   ];
@@ -122,7 +169,12 @@ export function PlatformColumns({ eyebrow, title }: { eyebrow: string; title: st
         {cols.map((c, i) => (
           <FadeIn key={c.t} delay={i * 120}>
             <Painting img={c.img} className="rounded-[24px]">
-              <div className="grid h-[300px] grid-cols-[minmax(0,1fr)] place-items-end justify-items-center px-5 pb-5">{c.ui}</div>
+              <div className="flex h-[320px] items-end p-5">
+                <div className={cn(card, "flex h-[150px] w-full flex-col rounded-[20px] p-4")}>
+                  <div className={cn(label, "flex items-center justify-between pb-3")}><span>{c.head}</span><span className="normal-case tracking-normal">{c.meta}</span></div>
+                  <div className="flex flex-1 flex-col justify-center">{c.ui}</div>
+                </div>
+              </div>
             </Painting>
             <div className="mt-5">
               <span className="block text-[16px] font-medium">{c.t}</span>

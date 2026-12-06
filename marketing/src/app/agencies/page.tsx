@@ -62,7 +62,7 @@ export default function AgenciesPage() {
           title="Source faster. Place more."
           sub="Work many client roles at once, reuse your talent pools and send shortlists clients can act on."
           img="/images/hills.jpg"
-          steps={["Paste the client brief", "Score every profile", "Share the shortlist", "Hear back from candidates"]}
+          flow={{ role: "Acme · Senior Product Designer", steps: [["Paste the client brief", "Acme: senior product designer, remote EU"], ["Score every profile", "260 reviewed against 6 criteria"], ["Share the shortlist", "View-only link sent to Acme"], ["Hear back from candidates", "Replies land in your own inbox"]] }}
         />
         <Band />
 

@@ -62,7 +62,7 @@ export default function StartupsPage() {
           title="Hire without an agency"
           sub="Run your own searches, review scored candidates and reach out from your own inbox. No recruiter needed."
           img="/images/hero.jpg"
-          steps={["Describe the role", "Review the shortlist", "Reach out from Gmail", "Get replies"]}
+          flow={{ role: "Senior Product Designer", steps: [["Describe the role", "Senior product designer, SF, B2B SaaS"], ["Score every profile", "260 reviewed against 6 criteria"], ["Reach out from Gmail", "First emails going out to 12 people"], ["Get replies", "Follow-ups stop when someone replies"]] }}
         />
         <Band />
 
