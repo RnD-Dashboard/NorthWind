@@ -3,7 +3,7 @@ export type Post = { slug: string; img: string; tag: string; t: string; d: strin
 
 export const POSTS: Post[] = [
   {
-    slug: "write-a-hiring-brief", img: "/images/forest.jpg", tag: "Sourcing", m: "6 min read", date: "12 Nov 2026",
+    slug: "write-a-hiring-brief", img: "/images/post-hiring-brief.jpg", tag: "Sourcing", m: "6 min read", date: "12 Nov 2026",
     t: "How to write a hiring brief an AI can actually use",
     d: "Five things to put in every brief so your shortlist starts strong.",
     body: [
