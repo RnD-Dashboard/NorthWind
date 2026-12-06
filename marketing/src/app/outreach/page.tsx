@@ -15,25 +15,25 @@ export const metadata: Metadata = {
 
 const FEATURES: ProductFeature[] = [
   {
-    tab: "Personal first messages", img: "/images/valley.jpg", kit: <ComposerKit className="w-full max-w-[440px]" />,
+    tab: "Personal first messages", img: "/images/home-tab-outreach.jpg", kit: <ComposerKit className="w-full max-w-[440px]" />,
     title: "Emails that read like you wrote each one",
     text: "Start from a template and Lasso fills in what it found on each profile, so every first message feels personal without the busywork.",
     points: ["First name, company and role variables", "Drafts from what Lasso found", "Edit any email before it sends"],
   },
   {
-    tab: "Follow-ups on autopilot", img: "/images/lake.jpg", kit: <SequenceKit className="w-full max-w-[440px]" />,
+    tab: "Follow-ups on autopilot", img: "/images/home-outreach.jpg", kit: <SequenceKit className="w-full max-w-[440px]" />,
     title: "Follow-ups that send themselves",
     text: "Set up an email, a wait and a follow-up once. Lasso sends each step on time and stops the moment someone replies.",
     points: ["Email, wait, follow up", "Stops automatically on reply", "Sends only in your send window"],
   },
   {
-    tab: "Sent from your Gmail", img: "/images/forest.jpg", kit: <ReplyKit className="w-full max-w-[440px]" />,
+    tab: "Sent from your Gmail", img: "/images/home-aud-startups.jpg", kit: <ReplyKit className="w-full max-w-[440px]" />,
     title: "Replies land in your own inbox",
     text: "Emails go out from your Gmail or Google Workspace, so they come from you, and replies come straight back to you.",
     points: ["Sent from your own address", "Replies in your normal inbox", "Follow-ups in the same thread"],
   },
   {
-    tab: "See what's working", img: "/images/meadow.jpg", kit: <OutreachStatsKit className="w-full max-w-[440px]" />,
+    tab: "See what's working", img: "/images/home-tab-library.jpg", kit: <OutreachStatsKit className="w-full max-w-[440px]" />,
     title: "Know which emails get replies",
     text: "Sent, opened and replied for every sequence and every step, so you can see what's landing and fix what isn't.",
     points: ["Open and reply rate per sequence", "Numbers for every step", "Paused and draft sequences at a glance"],
@@ -66,7 +66,7 @@ export default function OutreachPage() {
           sub="Write a personal first message, add follow-ups and let Lasso send them from your own Gmail."
           shot="/images/app-outreach.webp"
           alt="Lasso outreach: a three-step email sequence with sent, opened and replied counts, an email preview and delivery settings"
-          bg="/images/lake.jpg"
+          bg="/images/home-hero.jpg"
         />
         <LogoStrip />
         <Band />
@@ -77,7 +77,7 @@ export default function OutreachPage() {
         <Band />
 
         <Shell>
-          <StepsAccordion eyebrow="How it works" title="From first email to first reply in three steps" img="/images/hills.jpg" steps={STEPS} />
+          <StepsAccordion eyebrow="How it works" title="From first email to first reply in three steps" img="/images/home-strip.jpg" steps={STEPS} />
         </Shell>
         <Band />
 

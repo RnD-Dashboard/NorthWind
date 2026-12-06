@@ -23,31 +23,31 @@ const BENEFITS: Benefit[] = [
 
 const CAPABILITIES: Capability[] = [
   {
-    title: "A collection for every role", img: "/images/hills.jpg", kit: <CollectionKit className="w-full max-w-[460px]" />,
+    title: "A collection for every role", img: "/images/home-aud-startups.jpg", kit: <CollectionKit className="w-full max-w-[460px]" />,
     text: "Save people from any search into a collection. Find their work emails in one click and see who you've already contacted.",
     points: ["One collection per role or client", "Find work emails in one click", "Shared with your whole team"],
   },
   {
-    title: "Status at a glance", img: "/images/lake.jpg", kit: <PipelineKit className="w-full max-w-[440px]" />,
+    title: "Status at a glance", img: "/images/home-problem.jpg", kit: <PipelineKit className="w-full max-w-[440px]" />,
     text: "Every candidate moves from shortlisted to contacted to replied, so you always know where each role stands.",
     points: ["Not contacted, emailed, opened, replied", "A live pipeline for every role", "Nobody gets emailed twice"],
   },
   {
-    title: "Everything about a candidate on one page", img: "/images/forest.jpg", kit: <ProfileKit className="w-full max-w-[460px]" />,
+    title: "Everything about a candidate on one page", img: "/images/home-tab-sourcing.jpg", kit: <ProfileKit className="w-full max-w-[460px]" />,
     text: "Open any profile to see why they match, every email you've sent them and the notes your team has left.",
     points: ["Match score and criteria", "Full activity timeline", "Team notes on every profile"],
   },
   {
-    title: "Share a shortlist with one link", img: "/images/meadow.jpg", kit: <ShareKit className="w-full max-w-[440px]" />,
+    title: "Share a shortlist with one link", img: "/images/home-tab-outreach.jpg", kit: <ShareKit className="w-full max-w-[440px]" />,
     text: "Send a collection to a hiring manager or client. They see the candidates and why they match, without needing an account.",
     points: ["A read-only link per collection", "See when it's been viewed", "Turn the link off any time"],
   },
 ];
 
 const HOW: HowStep[] = [
-  { title: "Save from any search", text: "Pick the people you like from your results and save them to a collection for the role.", img: "/images/valley.jpg", visual: <SaveMini /> },
-  { title: "Find their work emails", text: "Select a few people and click Find emails. Lasso looks up a work address for each one.", img: "/images/lake.jpg", visual: <EmailMini /> },
-  { title: "Track every reply", text: "Statuses update as you reach out, so the collection always shows who to follow up with.", img: "/images/hills.jpg", visual: <StatusMini /> },
+  { title: "Save from any search", text: "Pick the people you like from your results and save them to a collection for the role.", img: "/images/home-ai-sourcer.jpg", visual: <SaveMini /> },
+  { title: "Find their work emails", text: "Select a few people and click Find emails. Lasso looks up a work address for each one.", img: "/images/home-aud-managers.jpg", visual: <EmailMini /> },
+  { title: "Track every reply", text: "Statuses update as you reach out, so the collection always shows who to follow up with.", img: "/images/home-aud-inhouse.jpg", visual: <StatusMini /> },
 ];
 
 /** Draft answers; check before launch. */
@@ -68,7 +68,7 @@ export default function LibraryPage() {
           eyebrow="Library"
           title="Every shortlisted candidate in one shared place"
           sub="A collection for every role, the status of every person and the notes your team adds, all in one view."
-          img="/images/hero.jpg"
+          img="/images/home-aud-agencies.jpg"
         >
           <LibraryCollage />
         </CollageHero>

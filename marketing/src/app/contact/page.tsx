@@ -51,7 +51,7 @@ export default function ContactPage() {
             </div>
 
             <div className="relative overflow-hidden rounded-[28px]">
-              <img src="/images/meadow.jpg" alt="" className="absolute inset-0 size-full object-cover" />
+              <img src="/images/home-aud-startups.jpg" alt="" className="absolute inset-0 size-full object-cover" />
               <div className="absolute inset-0 bg-white/10" />
               <div className="relative grid place-items-center px-5 py-10 sm:px-10 sm:py-14">
                 <ContactForm className="w-full max-w-[460px]" />

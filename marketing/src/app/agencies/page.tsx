@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const SEGMENTS: Segment[] = [
   {
-    eyebrow: "Tech recruiting", img: "/images/forest.jpg",
+    eyebrow: "Tech recruiting", img: "/images/home-ai-sourcer.jpg",
     title: "Fill hard engineering briefs faster.",
     text: "Paste the client's brief and get engineers ranked against it in minutes, with a clear reason for every match you put forward.",
     points: ["Brief to shortlist in minutes", "Criteria for stack, level and location", "More time for calls, less searching"],
@@ -19,7 +19,7 @@ const SEGMENTS: Segment[] = [
     people: [["Marcus Lee", "Staff Engineer · Monzo", 4, 96], ["Tomas Novak", "Platform Lead · Wise", 6, 93], ["Kwame Mensah", "SRE Lead · Revolut", 12, 90]],
   },
   {
-    eyebrow: "Executive search", img: "/images/hills.jpg",
+    eyebrow: "Executive search", img: "/images/home-tab-outreach.jpg",
     title: "Map the whole market, not just who's looking.",
     text: "Lasso searches everyone who fits, not only active candidates, so your longlist covers the people a client would expect to see.",
     points: ["Passive candidates included", "Every match explained for the client", "Notes shared across your team"],
@@ -27,7 +27,7 @@ const SEGMENTS: Segment[] = [
     people: [["Peter Walsh", "VP Engineering · Personio", 10, 95], ["Amara Okafor", "Head of Engineering · Pitch", 9, 92], ["Richard Hale", "CTO · Paddle", 1, 89]],
   },
   {
-    eyebrow: "Contract & staffing", img: "/images/meadow.jpg",
+    eyebrow: "Contract & staffing", img: "/images/home-strip.jpg",
     title: "Shortlists for high-volume roles in minutes.",
     text: "Run a search for every open requisition, reuse past talent pools and send follow-ups that run themselves while you place.",
     points: ["A search for every requisition", "Reuse past shortlists", "Follow-ups that stop on reply"],
@@ -35,7 +35,7 @@ const SEGMENTS: Segment[] = [
     people: [["Sofia Alvarez", "Contract Designer · Freelance", 3, 94], ["Emma Larsen", "Senior Designer · Contract", 11, 91], ["Jonah Park", "Product Designer · Freelance", 8, 88]],
   },
   {
-    eyebrow: "Multi-client desks", img: "/images/valley.jpg",
+    eyebrow: "Multi-client desks", img: "/images/home-aud-startups.jpg",
     title: "Every client in its own collection.",
     text: "Keep each client and role separate, see who your team has already contacted and share a shortlist the client can open in one click.",
     points: ["A collection per client or role", "View-only links for clients", "See when a client opens it"],
@@ -61,7 +61,7 @@ export default function AgenciesPage() {
           eyebrow="Recruiting agencies"
           title="Source faster. Place more."
           sub="Work many client roles at once, reuse your talent pools and send shortlists clients can act on."
-          img="/images/hills.jpg"
+          img="/images/home-tab-sourcing.jpg"
           flow={{ role: "Acme · Senior Product Designer", steps: [["Paste the client brief", "Acme: senior product designer, remote EU"], ["Score every profile", "260 reviewed against 6 criteria"], ["Share the shortlist", "View-only link sent to Acme"], ["Hear back from candidates", "Replies land in your own inbox"]] }}
         />
         <Band />

@@ -119,7 +119,7 @@ export function PlatformColumns({ eyebrow, title }: { eyebrow: string; title: st
   // Every card is the same size, header and position, so the three read as a set.
   const cols = [
     {
-      img: "/images/valley.jpg", t: "Finds people job posts miss", d: "Lasso searches public profiles, not just the people applying, so you see the whole market.",
+      img: "/images/home-tab-library.jpg", t: "Finds people job posts miss", d: "Lasso searches public profiles, not just the people applying, so you see the whole market.",
       head: "Searching", meta: "417 profiles",
       ui: (
         <div className="grid grid-cols-2 gap-2">
@@ -130,7 +130,7 @@ export function PlatformColumns({ eyebrow, title }: { eyebrow: string; title: st
       ),
     },
     {
-      img: "/images/lake.jpg", t: "Every match explained", d: "Each person shows the criteria they meet and what Lasso found, so you can decide in seconds.",
+      img: "/images/home-outreach.jpg", t: "Every match explained", d: "Each person shows the criteria they meet and what Lasso found, so you can decide in seconds.",
       head: "Match", meta: "5 of 6 criteria",
       ui: (
         <div>
@@ -146,7 +146,7 @@ export function PlatformColumns({ eyebrow, title }: { eyebrow: string; title: st
       ),
     },
     {
-      img: "/images/forest.jpg", t: "Sent from your own inbox", d: "Outreach goes out from your Gmail and stops when someone replies, so it always comes from you.",
+      img: "/images/home-aud-inhouse.jpg", t: "Sent from your own inbox", d: "Outreach goes out from your Gmail and stops when someone replies, so it always comes from you.",
       head: "Inbox", meta: "alex@northwind.com",
       ui: (
         <ul className="space-y-2">

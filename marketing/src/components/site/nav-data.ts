@@ -10,15 +10,15 @@ export type NavGroup = { label: string; items: NavItem[]; preview?: boolean };
 export const MENU: NavGroup[] = [
   {
     label: "Product", preview: true, items: [
-      { label: "AI Sourcing", text: "Describe the hire, get a scored shortlist.", icon: Sparkles, href: "/sourcing", preview: "sourcing", img: "/images/valley.jpg" },
-      { label: "Library", text: "Every shortlisted candidate in one place.", icon: FolderKanban, href: "/library", preview: "library", img: "/images/hills.jpg" },
-      { label: "Outreach", text: "Follow-ups sent from your own Gmail.", icon: Send, href: "/outreach", preview: "outreach", img: "/images/lake.jpg" },
+      { label: "AI Sourcing", text: "Describe the hire, get a scored shortlist.", icon: Sparkles, href: "/sourcing", preview: "sourcing", img: "/images/home-tab-sourcing.jpg" },
+      { label: "Library", text: "Every shortlisted candidate in one place.", icon: FolderKanban, href: "/library", preview: "library", img: "/images/home-tab-library.jpg" },
+      { label: "Outreach", text: "Follow-ups sent from your own Gmail.", icon: Send, href: "/outreach", preview: "outreach", img: "/images/home-outreach.jpg" },
     ],
   },
   {
     label: "Solutions", preview: true, items: [
-      { label: "Startups & in-house", text: "Hire without paying agency fees.", icon: Rocket, href: "/startups", preview: "startups", img: "/images/startups.jpg" },
-      { label: "Recruiting agencies", text: "Work many client roles at once.", icon: Building2, href: "/agencies", preview: "agencies", img: "/images/agencies.jpg" },
+      { label: "Startups & in-house", text: "Hire without paying agency fees.", icon: Rocket, href: "/startups", preview: "startups", img: "/images/home-strip.jpg" },
+      { label: "Recruiting agencies", text: "Work many client roles at once.", icon: Building2, href: "/agencies", preview: "agencies", img: "/images/home-ai-sourcer.jpg" },
     ],
   },
 ];

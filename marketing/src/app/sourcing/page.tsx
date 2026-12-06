@@ -14,25 +14,25 @@ export const metadata: Metadata = {
 
 const FEATURES: ProductFeature[] = [
   {
-    tab: "Describe the hire", img: "/images/valley.jpg", kit: <ChatKit className="w-full max-w-[440px]" />,
+    tab: "Describe the hire", img: "/images/home-tab-sourcing.jpg", kit: <ChatKit className="w-full max-w-[440px]" />,
     title: "Write the brief like you'd say it",
     text: "Type what you need, attach a job description or start from a role. No boolean strings, no filters to learn.",
     points: ["Plain-language briefs", "Attach a job description", "Ready-made role starters"],
   },
   {
-    tab: "Criteria you control", img: "/images/lake.jpg", kit: <CriteriaCard className="w-full max-w-[420px]" />,
+    tab: "Criteria you control", img: "/images/home-ai-sourcer.jpg", kit: <CriteriaCard className="w-full max-w-[420px]" />,
     title: "Your brief becomes clear criteria",
     text: "Lasso splits it into must-haves and nice-to-haves. Switch any of them on or off, or just tell Lasso what to change.",
     points: ["Must have, high or nice to have", "Refine by chatting", "One quick follow-up question"],
   },
   {
-    tab: "Scored shortlist", img: "/images/forest.jpg", kit: <MatchKit className="w-full max-w-[440px]" />,
+    tab: "Scored shortlist", img: "/images/home-problem.jpg", kit: <MatchKit className="w-full max-w-[440px]" />,
     title: "Every profile gets a match score",
     text: "Lasso searches and scores every profile against your criteria, so the strongest people are at the top of the list.",
     points: ["Match score for every profile", "About four minutes per search", "Shortlist in one click"],
   },
   {
-    tab: "Every match explained", img: "/images/meadow.jpg", kit: <ProfileKit className="w-full max-w-[460px]" />,
+    tab: "Every match explained", img: "/images/home-strip.jpg", kit: <ProfileKit className="w-full max-w-[460px]" />,
     title: "See exactly why someone is on the list",
     text: "Each person shows which criteria they meet and what Lasso found, so you can decide in seconds and explain it to your team.",
     points: ["A check for every criterion", "What Lasso found on their profile", "Shared with your hiring team"],
@@ -83,7 +83,7 @@ export default function SourcingPage() {
         <Band />
 
         <Shell>
-          <StepsAccordion eyebrow="How it works" title="From brief to shortlist in three steps" img="/images/hills.jpg" steps={STEPS} />
+          <StepsAccordion eyebrow="How it works" title="From brief to shortlist in three steps" img="/images/home-tab-library.jpg" steps={STEPS} />
         </Shell>
         <Band />
 

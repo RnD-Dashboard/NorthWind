@@ -21,7 +21,7 @@ const pad = "px-6 sm:px-10";
 const sec = "p-6 sm:p-10 lg:px-10 lg:py-14";
 
 /** Split hero: eyebrow + serif title on the left, one line and two buttons on the right, product shot on a painting below. */
-export function ProductHero({ eyebrow, title, sub, shot, alt, bg = "/images/hero.jpg" }: { eyebrow: string; title: string; sub: string; shot: string; alt: string; bg?: string }) {
+export function ProductHero({ eyebrow, title, sub, shot, alt, bg = "/images/home-aud-inhouse.jpg" }: { eyebrow: string; title: string; sub: string; shot: string; alt: string; bg?: string }) {
   return (
     <section className="mx-auto max-w-[1360px] border-x border-black/[0.06] bg-white">
       <div className={cn(pad, "grid gap-8 pb-14 pt-36 sm:pt-40 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16 lg:pb-16")}>

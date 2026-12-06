@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const SEGMENTS: Segment[] = [
   {
-    eyebrow: "Founders", img: "/images/meadow.jpg",
+    eyebrow: "Founders", img: "/images/home-strip.jpg",
     title: "Make your first hires without a recruiter.",
     text: "Describe the person you need the way you'd tell a friend. Lasso finds them, scores them and explains every match, without a 20% agency fee.",
     points: ["No recruiting experience needed", "A shortlist in about four minutes", "Messages that come from you"],
@@ -19,7 +19,7 @@ const SEGMENTS: Segment[] = [
     people: [["Jonah Park", "Founding Engineer · ex-Linear", 8, 96], ["Marcus Lee", "Staff Engineer · Notion", 4, 94], ["Daniel Reyes", "Full-stack Engineer · Intercom", 2, 91]],
   },
   {
-    eyebrow: "Engineering leads", img: "/images/lake.jpg",
+    eyebrow: "Engineering leads", img: "/images/home-problem.jpg",
     title: "Find engineers who've shipped what you're building.",
     text: "Search by the stack, the scale and the kind of product, then see exactly which of your criteria each engineer meets.",
     points: ["Criteria for stack, seniority and location", "Every match explained", "Shared with your hiring team"],
@@ -27,7 +27,7 @@ const SEGMENTS: Segment[] = [
     people: [["Marcus Lee", "Senior Backend Engineer · Stripe", 4, 97], ["Tomas Novak", "Backend Engineer · Contentful", 6, 93], ["Kwame Mensah", "Platform Engineer · N26", 12, 90]],
   },
   {
-    eyebrow: "Design teams", img: "/images/valley.jpg",
+    eyebrow: "Design teams", img: "/images/home-tab-outreach.jpg",
     title: "Hire designers with the work to prove it.",
     text: "Lasso looks at what people have shipped, from design systems to dashboards, so your shortlist is people who've done the job.",
     points: ["Looks at what they've shipped", "Portfolio and profile in one place", "Reach out from your own Gmail"],
@@ -35,7 +35,7 @@ const SEGMENTS: Segment[] = [
     people: [["Maya Chen", "Senior Product Designer · Loom", 5, 97], ["Emma Larsen", "Design Lead · Mixpanel", 11, 93], ["Sofia Alvarez", "Senior Designer · Figma", 3, 88]],
   },
   {
-    eyebrow: "Go-to-market", img: "/images/hills.jpg",
+    eyebrow: "Go-to-market", img: "/images/home-ai-sourcer.jpg",
     title: "Fill sales and marketing roles in days.",
     text: "From your first account executive to a growth lead, get a scored shortlist and a follow-up sequence that runs itself.",
     points: ["Shortlists for every open role", "Follow-ups that stop on reply", "Every role tracked in one view"],
@@ -61,7 +61,7 @@ export default function StartupsPage() {
           eyebrow="Startups & in-house teams"
           title="Hire without an agency"
           sub="Run your own searches, review scored candidates and reach out from your own inbox. No recruiter needed."
-          img="/images/hero.jpg"
+          img="/images/home-aud-startups.jpg"
           flow={{ role: "Senior Product Designer", steps: [["Describe the role", "Senior product designer, SF, B2B SaaS"], ["Score every profile", "260 reviewed against 6 criteria"], ["Reach out from Gmail", "First emails going out to 12 people"], ["Get replies", "Follow-ups stop when someone replies"]] }}
         />
         <Band />
