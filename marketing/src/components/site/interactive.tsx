@@ -28,7 +28,7 @@ export function Pricing() {
           const inv = !!(p.hot || p.dark);
           return (
             <div key={p.name} className={cn("relative flex flex-col overflow-hidden rounded-3xl p-6", p.hot ? "text-white" : p.dark ? "bg-ink-900 text-white" : "bg-white ring-1 ring-black/[0.06]")}>
-              {p.hot && <><img src="/images/hero.jpg" alt="" className="absolute inset-0 size-full object-cover" /><div className="absolute inset-0 bg-gradient-to-b from-ink-900/30 via-ink-900/60 to-ink-900/90" /></>}
+              {p.hot && <><img src="/images/pricing-card.jpg" alt="" className="absolute inset-0 size-full object-cover" /><div className="absolute inset-0 bg-gradient-to-b from-ink-900/50 via-ink-900/60 to-ink-900/90" /></>}
               <div className="relative flex items-start justify-between">
                 <div><div className="text-[16px] font-medium">{p.name}</div><div className={cn("text-[13px]", inv ? "text-white/70" : "text-gray-500")}>{p.for}</div></div>
                 {p.hot && <span className="rounded-full bg-white/15 px-2.5 py-1 text-[11px] backdrop-blur">Most popular</span>}
