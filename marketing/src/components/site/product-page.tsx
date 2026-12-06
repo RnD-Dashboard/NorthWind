@@ -13,15 +13,15 @@ import { cn } from "@/lib/utils";
  * Building blocks for the product pages (AI Sourcing first).
  * Layout follows a split-hero product page: title left / pitch right, a big product shot,
  * a logo strip, a sticky tab list beside feature rows, a steps accordion and the FAQ.
- * No painting behind the hero: the product shot uses the same tilting window as the home page.
+ * The product shot uses the same tilting window as the home page, set on a painting.
  */
 
 const pad = "px-6 sm:px-10";
 /** Section padding, same as the home page's white sections. */
 const sec = "p-6 sm:p-10 lg:px-10 lg:py-14";
 
-/** Split hero: eyebrow + serif title on the left, one line and two buttons on the right, product shot below. */
-export function ProductHero({ eyebrow, title, sub, shot, alt }: { eyebrow: string; title: string; sub: string; shot: string; alt: string }) {
+/** Split hero: eyebrow + serif title on the left, one line and two buttons on the right, product shot on a painting below. */
+export function ProductHero({ eyebrow, title, sub, shot, alt, bg = "/images/hero.jpg" }: { eyebrow: string; title: string; sub: string; shot: string; alt: string; bg?: string }) {
   return (
     <section className="mx-auto max-w-[1360px] border-x border-black/[0.06] bg-white">
       <div className={cn(pad, "grid gap-8 pb-14 pt-36 sm:pt-40 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16 lg:pb-16")}>
@@ -37,8 +37,15 @@ export function ProductHero({ eyebrow, title, sub, shot, alt }: { eyebrow: strin
           </FadeIn>
         </div>
       </div>
-      <div className="pb-6 sm:pb-10">
-        <HeroProduct src={shot} alt={alt} />
+      {/* The product window sits on a painting, its bottom running off the frame. */}
+      <div className={cn(pad, "pb-6 sm:pb-10")}>
+        <FadeIn className="relative overflow-hidden rounded-[28px]">
+          <img src={bg} alt="" className="absolute inset-0 size-full object-cover object-[50%_60%]" />
+          <div className="absolute inset-0 bg-white/10" />
+          <div className="relative -mb-16 pt-10 sm:-mb-28 sm:pt-16 lg:pt-20">
+            <HeroProduct src={shot} alt={alt} />
+          </div>
+        </FadeIn>
       </div>
     </section>
   );
@@ -99,7 +106,7 @@ export function FeatureTabs({ eyebrow, title, items }: { eyebrow: string; title:
         <ol className="hidden lg:sticky lg:top-28 lg:block lg:self-start">
           {items.map((f, i) => (
             <li key={f.tab}>
-              <button onClick={() => go(i)} className={cn("relative flex w-full items-center gap-2.5 border-b border-black/[0.06] py-3 text-left text-[13px] transition-colors duration-300", i === active ? "text-foreground" : "text-gray-400 hover:text-gray-600")}>
+              <button onClick={() => go(i)} className={cn("relative flex w-full items-center gap-2.5 border-b border-black/[0.06] py-3 text-left text-[14px] font-medium transition-colors duration-300", i === active ? "text-foreground" : "text-gray-400 hover:text-gray-600")}>
                 <span className={cn("size-1.5 rounded-[2px] transition-colors duration-300", i === active ? "bg-brand-500" : "bg-gray-200")} />
                 {f.tab}
                 <span className={cn("absolute -bottom-px left-0 h-px bg-ink-900 transition-[width] duration-500", i === active ? "w-full" : "w-0")} />
