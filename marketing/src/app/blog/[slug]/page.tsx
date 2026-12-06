@@ -36,7 +36,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             </div>
             <h1 className="mt-4 text-[38px] leading-[1.08] sm:text-[52px]">{p.t}</h1>
             <p className="mt-4 text-[18px] leading-relaxed text-gray-500">{p.d}</p>
-            <div className="mt-10 overflow-hidden rounded-[24px]"><img src={p.img} alt="" className="aspect-[16/9] w-full object-cover" /></div>
+            <div className="mt-10 overflow-hidden rounded-[24px]"><img src={p.img} alt="" className="no-dim aspect-[16/9] w-full object-cover" /></div>
             <div className="mt-12 space-y-10">
               {p.body.map((s) => (
                 <section key={s.h}>

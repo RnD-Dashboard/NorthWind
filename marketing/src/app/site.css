@@ -101,3 +101,7 @@ p, li, blockquote { text-wrap: pretty; }
 /* Kit previews in the nav menu: a still picture, no motion. */
 .kit-still *, .kit-still *::before, .kit-still *::after { animation: none !important; transition: none !important; }
 .kit-still .fx-travel { display: none; }
+
+/* Paintings behind UI kits: a ~13% dark veil so the white cards stand out.
+   Left out: the home hero and footer (dark text over a white fade) and blog images (nothing on top). */
+img[src^="/images/"][src$=".jpg"]:not([src$="/home-hero.jpg"]):not([src$="/footer.jpg"]):not(.no-dim) { filter: brightness(0.87); }
