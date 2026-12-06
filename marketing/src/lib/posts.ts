@@ -53,7 +53,7 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: "build-a-reusable-talent-pool", img: "/images/hero.jpg", tag: "Hiring", m: "6 min read", date: "8 Oct 2026",
+    slug: "build-a-reusable-talent-pool", img: "/images/post-talent-pool.jpg", tag: "Hiring", m: "6 min read", date: "8 Oct 2026",
     t: "Build a talent pool you can reuse",
     d: "Turn every past search into a head start on the next one.",
     body: [
