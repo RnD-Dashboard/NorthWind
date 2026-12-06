@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 const FEATURES = [
   { n: "1.0", t: "AI sourcing", href: "/sourcing", img: "/images/home-tab-sourcing.jpg", kit: ChatKit, title: "Describe the person. Get a scored shortlist.", d: "Write the brief the way you'd say it. Lasso turns it into criteria and explains every match." },
   { n: "1.1", t: "Library & pipeline", img: "/images/home-tab-library.jpg", kit: PipelineKit, title: "Every shortlisted candidate in one view.", d: "Collections per role, status at a glance and a live pipeline your whole team works from." },
-  { n: "1.2", t: "Outreach", img: "/images/lake.jpg", kit: SequenceKit, title: "Follow-ups that send themselves.", d: "Sequences from your own Gmail that stop the moment someone replies." },
+  { n: "1.2", t: "Outreach", img: "/images/home-tab-outreach.jpg", kit: SequenceKit, title: "Follow-ups that send themselves.", d: "Sequences from your own Gmail that stop the moment someone replies." },
 ];
 
 /**
