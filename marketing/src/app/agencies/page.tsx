@@ -1,20 +1,47 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/site/chrome";
-import { MatchKit } from "@/components/site/kit";
-import { CollectionKit, ShareKit } from "@/components/site/kits2";
-import { Band, Faq, FeatureRow, HeroCtas, PageHero, Shell, SiteFooter, pad } from "@/components/site/layout";
-import { FadeIn } from "@/components/site/motion";
+import { Band, Shell, SiteFooter } from "@/components/site/layout";
+import { ProductFaq } from "@/components/site/product-page";
+import { PlatformColumns, SegmentRows, SolutionHero, type Segment } from "@/components/site/solutions-blocks";
 
 export const metadata: Metadata = {
   title: "Recruiting agencies · Lasso",
   description: "Source faster and place more. Work many client roles at once, reuse talent pools and send shortlists clients can act on.",
 };
 
-/** Plan numbers from Pricing; the search time is an example to confirm before launch. */
-const STATS = [
-  ["~4 min", "from a client brief to a scored shortlist"],
-  ["500", "matches per search on the Growth plan"],
-  ["10", "recruiter seats included in Growth"],
+const SEGMENTS: Segment[] = [
+  {
+    eyebrow: "Tech recruiting", img: "/images/forest.jpg",
+    title: "Fill hard engineering briefs faster.",
+    text: "Paste the client's brief and get engineers ranked against it in minutes, with a clear reason for every match you put forward.",
+    points: ["Brief to shortlist in minutes", "Criteria for stack, level and location", "More time for calls, less searching"],
+    prompt: "Staff engineers in London with Kubernetes and fintech experience",
+    people: [["Marcus Lee", "Staff Engineer · Monzo", 4, 96], ["Tomas Novak", "Platform Lead · Wise", 6, 93], ["Kwame Mensah", "SRE Lead · Revolut", 12, 90]],
+  },
+  {
+    eyebrow: "Executive search", img: "/images/hills.jpg",
+    title: "Map the whole market, not just who's looking.",
+    text: "Lasso searches everyone who fits, not only active candidates, so your longlist covers the people a client would expect to see.",
+    points: ["Passive candidates included", "Every match explained for the client", "Notes shared across your team"],
+    prompt: "VP Engineering candidates who have scaled a team past 100",
+    people: [["Peter Walsh", "VP Engineering · Personio", 10, 95], ["Amara Okafor", "Head of Engineering · Pitch", 9, 92], ["Richard Hale", "CTO · Paddle", 1, 89]],
+  },
+  {
+    eyebrow: "Contract & staffing", img: "/images/meadow.jpg",
+    title: "Shortlists for high-volume roles in minutes.",
+    text: "Run a search for every open requisition, reuse past talent pools and send follow-ups that run themselves while you place.",
+    points: ["A search for every requisition", "Reuse past shortlists", "Follow-ups that stop on reply"],
+    prompt: "Contract product designers available in the next two weeks",
+    people: [["Sofia Alvarez", "Contract Designer · Freelance", 3, 94], ["Emma Larsen", "Senior Designer · Contract", 11, 91], ["Jonah Park", "Product Designer · Freelance", 8, 88]],
+  },
+  {
+    eyebrow: "Multi-client desks", img: "/images/valley.jpg",
+    title: "Every client in its own collection.",
+    text: "Keep each client and role separate, see who your team has already contacted and share a shortlist the client can open in one click.",
+    points: ["A collection per client or role", "View-only links for clients", "See when a client opens it"],
+    prompt: "Senior product designers for Acme, remote in Europe",
+    people: [["Maya Chen", "Senior Product Designer · Loom", 5, 97], ["Leila Haddad", "UX Lead · Airtable", 7, 92], ["Daniel Reyes", "Senior UX Designer · Intercom", 2, 90]],
+  },
 ];
 
 /** Draft answers; check before launch. */
@@ -30,44 +57,22 @@ export default function AgenciesPage() {
     <>
       <Header />
       <main>
-        <PageHero eyebrow="Recruiting agencies" title="Source faster. Place more." sub="Work many client roles at once, reuse your talent pools and send shortlists clients can act on." img="/images/hills.jpg">
-          <HeroCtas />
-        </PageHero>
-
-        <Shell>
-          <div className={`${pad} grid gap-8 sm:grid-cols-3`}>
-            {STATS.map(([n, l], k) => (
-              <FadeIn key={n} delay={k * 90} className="border-l border-black/[0.08] pl-5">
-                <div className="font-display text-[44px] leading-none sm:text-[52px]">{n}</div>
-                <p className="mt-3 max-w-[240px] text-[14px] leading-relaxed text-gray-500">{l}</p>
-              </FadeIn>
-            ))}
-          </div>
-        </Shell>
+        <SolutionHero
+          eyebrow="Recruiting agencies"
+          title="Source faster. Place more."
+          sub="Work many client roles at once, reuse your talent pools and send shortlists clients can act on."
+          img="/images/hills.jpg"
+          steps={["Paste the client brief", "Score every profile", "Share the shortlist", "Hear back from candidates"]}
+        />
         <Band />
 
-        <Shell>
-          <FeatureRow eyebrow="1. Source" title="A scored shortlist for every brief" text="Paste the client's brief and get ranked candidates in minutes, with a clear reason for every match." points={["Brief to shortlist in minutes", "Every match explained", "More time for calls, less searching"]} img="/images/forest.jpg">
-            <MatchKit className="w-full max-w-[440px]" />
-          </FeatureRow>
-        </Shell>
+        <Shell><PlatformColumns eyebrow="Built for every desk" title="Whatever the client, the hard parts are the same" /></Shell>
         <Band />
 
-        <Shell>
-          <FeatureRow flip eyebrow="2. Organise" title="Every client in its own collection" text="Keep each client and role separate, find work emails and see who your team has already contacted." points={["A collection per client or role", "Shared notes and status", "Reuse past shortlists for new roles"]} img="/images/hero.jpg">
-            <CollectionKit className="w-full max-w-[460px]" />
-          </FeatureRow>
-        </Shell>
+        <Shell><SegmentRows items={SEGMENTS} /></Shell>
         <Band />
 
-        <Shell>
-          <FeatureRow eyebrow="3. Share" title="Shortlists clients can act on" text="Send a client a link to their shortlist and see when they've viewed it. No exports, no attachments." points={["View-only share links", "See when the client opens it", "Match details for every candidate"]} img="/images/meadow.jpg">
-            <ShareKit className="w-full max-w-[460px]" />
-          </FeatureRow>
-        </Shell>
-        <Band />
-
-        <Shell><Faq items={FAQ} /></Shell>
+        <Shell><ProductFaq items={FAQ} /></Shell>
       </main>
       <SiteFooter />
     </>

@@ -1,20 +1,47 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/site/chrome";
-import { ComposerKit, MatchKit } from "@/components/site/kit";
-import { OpenRolesKit } from "@/components/site/kits2";
-import { Band, Faq, FeatureRow, HeroCtas, PageHero, Shell, SiteFooter, pad } from "@/components/site/layout";
-import { FadeIn } from "@/components/site/motion";
+import { Band, Shell, SiteFooter } from "@/components/site/layout";
+import { ProductFaq } from "@/components/site/product-page";
+import { PlatformColumns, SegmentRows, SolutionHero, type Segment } from "@/components/site/solutions-blocks";
 
 export const metadata: Metadata = {
   title: "Startups & in-house teams · Lasso",
   description: "Hire without an agency. Describe the role, review a scored shortlist and reach out from your own inbox.",
 };
 
-/** Example numbers for the design; confirm before launch. */
-const STATS = [
-  ["~20%", "of first-year salary is a typical agency fee"],
-  ["~4 min", "from a written brief to a scored shortlist"],
-  ["$119", "a month for the Growth plan, billed yearly"],
+const SEGMENTS: Segment[] = [
+  {
+    eyebrow: "Founders", img: "/images/meadow.jpg",
+    title: "Make your first hires without a recruiter.",
+    text: "Describe the person you need the way you'd tell a friend. Lasso finds them, scores them and explains every match, without a 20% agency fee.",
+    points: ["No recruiting experience needed", "A shortlist in about four minutes", "Messages that come from you"],
+    prompt: "A founding engineer who has taken a product from zero to launch",
+    people: [["Jonah Park", "Founding Engineer · ex-Linear", 8, 96], ["Marcus Lee", "Staff Engineer · Notion", 4, 94], ["Daniel Reyes", "Full-stack Engineer · Intercom", 2, 91]],
+  },
+  {
+    eyebrow: "Engineering leads", img: "/images/lake.jpg",
+    title: "Find engineers who've shipped what you're building.",
+    text: "Search by the stack, the scale and the kind of product, then see exactly which of your criteria each engineer meets.",
+    points: ["Criteria for stack, seniority and location", "Every match explained", "Shared with your hiring team"],
+    prompt: "Senior backend engineers in Berlin who know Go and Postgres",
+    people: [["Marcus Lee", "Senior Backend Engineer · Stripe", 4, 97], ["Tomas Novak", "Backend Engineer · Contentful", 6, 93], ["Kwame Mensah", "Platform Engineer · N26", 12, 90]],
+  },
+  {
+    eyebrow: "Design teams", img: "/images/valley.jpg",
+    title: "Hire designers with the work to prove it.",
+    text: "Lasso looks at what people have shipped, from design systems to dashboards, so your shortlist is people who've done the job.",
+    points: ["Looks at what they've shipped", "Portfolio and profile in one place", "Reach out from your own Gmail"],
+    prompt: "Senior product designers in SF who have shipped a design system",
+    people: [["Maya Chen", "Senior Product Designer · Loom", 5, 97], ["Emma Larsen", "Design Lead · Mixpanel", 11, 93], ["Sofia Alvarez", "Senior Designer · Figma", 3, 88]],
+  },
+  {
+    eyebrow: "Go-to-market", img: "/images/hills.jpg",
+    title: "Fill sales and marketing roles in days.",
+    text: "From your first account executive to a growth lead, get a scored shortlist and a follow-up sequence that runs itself.",
+    points: ["Shortlists for every open role", "Follow-ups that stop on reply", "Every role tracked in one view"],
+    prompt: "A growth marketing lead who has scaled a B2B SaaS product",
+    people: [["Amara Okafor", "Growth Lead · Pitch", 9, 95], ["Leila Haddad", "Head of Demand Gen · Airtable", 7, 92], ["Peter Walsh", "Marketing Director · Hotjar", 10, 89]],
+  },
 ];
 
 /** Draft answers; check before launch. */
@@ -30,45 +57,22 @@ export default function StartupsPage() {
     <>
       <Header />
       <main>
-        <PageHero eyebrow="Startups & in-house teams" title="Hire without an agency" sub="Run your own searches, review scored candidates and reach out from your own inbox. No recruiter needed." img="/images/hero.jpg">
-          <HeroCtas />
-        </PageHero>
-
-        {/* The math: three numbers */}
-        <Shell>
-          <div className={`${pad} grid gap-8 sm:grid-cols-3`}>
-            {STATS.map(([n, l], k) => (
-              <FadeIn key={n} delay={k * 90} className="border-l border-black/[0.08] pl-5">
-                <div className="font-display text-[44px] leading-none sm:text-[52px]">{n}</div>
-                <p className="mt-3 max-w-[240px] text-[14px] leading-relaxed text-gray-500">{l}</p>
-              </FadeIn>
-            ))}
-          </div>
-        </Shell>
+        <SolutionHero
+          eyebrow="Startups & in-house teams"
+          title="Hire without an agency"
+          sub="Run your own searches, review scored candidates and reach out from your own inbox. No recruiter needed."
+          img="/images/hero.jpg"
+          steps={["Describe the role", "Review the shortlist", "Reach out from Gmail", "Get replies"]}
+        />
         <Band />
 
-        <Shell>
-          <FeatureRow eyebrow="1. Search" title="Run the whole search yourself" text="Describe the role and get a scored shortlist in minutes, with a clear reason for every person on it." points={["Brief to shortlist in minutes", "Every match explained", "No boolean searches to learn"]} img="/images/meadow.jpg">
-            <MatchKit className="w-full max-w-[440px]" />
-          </FeatureRow>
-        </Shell>
+        <Shell><PlatformColumns eyebrow="Built for every team" title="Whatever the role, the hard parts are the same" /></Shell>
         <Band />
 
-        <Shell>
-          <FeatureRow flip eyebrow="2. Reach out" title="Messages from you, not a recruiter" text="Send personal first messages and follow-ups from your own Gmail. Candidates hear from the person they'd work with." points={["Sent from your own address", "Follow-ups that stop on reply", "Templates for every role"]} img="/images/lake.jpg">
-            <ComposerKit className="w-full max-w-[460px]" />
-          </FeatureRow>
-        </Shell>
+        <Shell><SegmentRows items={SEGMENTS} /></Shell>
         <Band />
 
-        <Shell>
-          <FeatureRow eyebrow="3. Track" title="Every open role at a glance" text="See how many people are shortlisted for each role and add a new search whenever you open one." points={["One view for all open roles", "Shortlist progress per role", "Add a role in one click"]} img="/images/valley.jpg">
-            <OpenRolesKit className="w-full max-w-[460px]" />
-          </FeatureRow>
-        </Shell>
-        <Band />
-
-        <Shell><Faq items={FAQ} /></Shell>
+        <Shell><ProductFaq items={FAQ} /></Shell>
       </main>
       <SiteFooter />
     </>
