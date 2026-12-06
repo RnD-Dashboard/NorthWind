@@ -17,6 +17,8 @@ import { cn } from "@/lib/utils";
  */
 
 const pad = "px-6 sm:px-10";
+/** Section padding, same as the home page's white sections. */
+const sec = "p-6 sm:p-10 lg:px-10 lg:py-14";
 
 /** Split hero: eyebrow + serif title on the left, one line and two buttons on the right, product shot below. */
 export function ProductHero({ eyebrow, title, sub, shot, alt }: { eyebrow: string; title: string; sub: string; shot: string; alt: string }) {
@@ -47,7 +49,7 @@ const LOGOS = ["boltshift", "capsule", "catalog", "cloudwatch", "codecraft", "co
 /** Customer logos drifting sideways. */
 export function LogoStrip() {
   return (
-    <div className="mx-auto max-w-[1360px] border-x border-black/[0.06] bg-white py-12">
+    <div className="mx-auto max-w-[1360px] border-x border-black/[0.06] bg-white pb-14 pt-12">
       <p className="text-center text-[13px] text-gray-500">Trusted by talent teams that hire every week</p>
       <div className="relative mt-7 overflow-hidden [-webkit-mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)] [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
         <div className="fx-marquee items-center gap-12">
@@ -89,11 +91,11 @@ export function FeatureTabs({ eyebrow, title, items }: { eyebrow: string; title:
   const go = (i: number) => refs.current[i]?.scrollIntoView({ behavior: "smooth", block: "center" });
 
   return (
-    <div className={cn(pad, "py-20 lg:py-[140px]")}>
+    <div className={sec}>
       <Eyebrow>{eyebrow}</Eyebrow>
-      <BlurText text={title} className="mt-4 max-w-[680px] text-[32px] leading-[1.1] sm:text-[44px] [text-wrap:balance]" />
+      <BlurText text={title} className="mt-4 max-w-[680px] text-[32px] leading-[1.1] sm:text-[40px] [text-wrap:balance]" />
 
-      <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-14">
+      <div className="mt-10 grid gap-12 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-14">
         <ol className="hidden lg:sticky lg:top-28 lg:block lg:self-start">
           {items.map((f, i) => (
             <li key={f.tab}>
@@ -106,7 +108,7 @@ export function FeatureTabs({ eyebrow, title, items }: { eyebrow: string; title:
           ))}
         </ol>
 
-        <div className="space-y-16 lg:space-y-24">
+        <div className="space-y-14">
           {items.map((f, i) => (
             <div key={f.tab} ref={(el) => { refs.current[i] = el; }} data-i={i} className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-14">
               <FadeIn className="relative overflow-hidden rounded-[28px]">
@@ -148,8 +150,8 @@ export function StepsAccordion({ eyebrow, title, img, steps }: { eyebrow: string
   }, [open, auto, steps.length]);
 
   return (
-    <div className={cn(pad, "grid gap-10 py-20 lg:grid-cols-2 lg:gap-16 lg:py-[140px]")}>
-      <FadeIn className="relative order-2 min-h-[420px] overflow-hidden rounded-[28px] lg:order-1 lg:min-h-[520px]">
+    <div className={cn(sec, "grid gap-10 lg:grid-cols-2 lg:gap-14")}>
+      <FadeIn className="relative order-2 min-h-[420px] overflow-hidden rounded-[28px] lg:order-1 lg:min-h-[460px]">
         <img src={img} alt="" className="absolute inset-0 size-full object-cover" />
         <div className="absolute inset-0 bg-white/10" />
         <div className="relative grid size-full min-h-[inherit] grid-cols-[minmax(0,1fr)] place-items-center p-4 sm:p-10">
@@ -158,7 +160,7 @@ export function StepsAccordion({ eyebrow, title, img, steps }: { eyebrow: string
       </FadeIn>
       <div className="order-1 flex flex-col lg:order-2">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <BlurText text={title} className="mt-4 max-w-[460px] text-[32px] leading-[1.1] sm:text-[44px]" />
+        <BlurText text={title} className="mt-4 max-w-[460px] text-[32px] leading-[1.1] sm:text-[40px]" />
         <ol className="mt-10 border-t border-black/[0.08] lg:mt-auto">
           {steps.map((s, i) => (
             <li key={s.title} className="border-b border-black/[0.08]">
@@ -185,10 +187,10 @@ export function StepsAccordion({ eyebrow, title, img, steps }: { eyebrow: string
 /** FAQ: heading and a contact button on the left, questions that open and close on the right. */
 export function ProductFaq({ items }: { items: [string, string][] }) {
   return (
-    <div className={cn(pad, "grid gap-10 py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:py-[140px]")}>
+    <div className={cn(sec, "grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14")}>
       <div>
         <Eyebrow>FAQ</Eyebrow>
-        <BlurText text={"Have questions? \n Find answers."} className="mt-4 text-[32px] leading-[1.1] sm:text-[44px]" />
+        <BlurText text={"Have questions? \n Find answers."} className="mt-4 text-[32px] leading-[1.1] sm:text-[40px]" />
         <p className="mt-8 text-[14px] font-medium">Have more questions?</p>
         <p className="mt-1 text-[14px] text-gray-500">Our team usually replies within a day.</p>
         <Link href="/contact" className="fx-btn mt-5 inline-flex h-10 items-center rounded-full bg-ink-900 px-4 text-[13px] font-medium text-white hover:bg-ink-800">Contact us</Link>

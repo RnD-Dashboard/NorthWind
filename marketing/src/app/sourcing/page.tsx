@@ -88,10 +88,10 @@ export default function SourcingPage() {
         <Band />
 
         <Shell>
-          <div className="px-6 py-20 sm:px-10 lg:py-[140px]">
+          <div className="p-6 sm:p-10 lg:px-10 lg:py-14">
             <div className="text-center">
               <Eyebrow>Customer stories</Eyebrow>
-              <BlurText text="What teams are saying" className="mx-auto mt-4 max-w-[520px] text-[32px] leading-[1.1] sm:text-[44px]" />
+              <BlurText text="What teams are saying" className="mx-auto mt-4 max-w-[520px] text-[32px] leading-[1.1] sm:text-[40px]" />
             </div>
             <div className="mt-10"><Testimonials /></div>
           </div>
