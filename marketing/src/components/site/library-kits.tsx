@@ -18,13 +18,13 @@ const COLLECTIONS = [
 ];
 
 const PEOPLE = [
-  { n: "Maya Chen", r: "Senior Product Designer · Loom", e: "maya@loom.com", s: "Replied", c: "bg-green-50 text-green-700", a: 1 },
+  { n: "Maya Chen", r: "Senior Product Designer · Loom", e: "maya@loom.com", s: "Replied", c: "bg-green-50 text-green-700", a: 5 },
   { n: "Daniel Reyes", r: "Senior UX Designer · Intercom", e: "daniel@intercom.io", s: "Opened", c: "bg-violet-50 text-violet-700", a: 2 },
-  { n: "Emma Larsen", r: "Design Lead · Mixpanel", e: "emma@mixpanel.com", s: "Emailed", c: "bg-brand-50 text-brand-700", a: 3 },
-  { n: "Jonah Park", r: "Product Designer · Notion", e: "jonah@notion.so", s: "Emailed", c: "bg-brand-50 text-brand-700", a: 4 },
-  { n: "Sofia Alvarez", r: "Senior Designer · Figma", e: "Finding…", s: "Not contacted", c: "bg-gray-100 text-gray-600", a: 5 },
-  { n: "Marcus Lee", r: "Product Designer · Linear", e: "Finding…", s: "Not contacted", c: "bg-gray-100 text-gray-600", a: 6 },
-  { n: "Ava Thompson", r: "UX Lead · Airtable", e: "—", s: "Not contacted", c: "bg-gray-100 text-gray-600", a: 7 },
+  { n: "Emma Larsen", r: "Design Lead · Mixpanel", e: "emma@mixpanel.com", s: "Emailed", c: "bg-brand-50 text-brand-700", a: 11 },
+  { n: "Jonah Park", r: "Product Designer · Notion", e: "jonah@notion.so", s: "Emailed", c: "bg-brand-50 text-brand-700", a: 8 },
+  { n: "Sofia Alvarez", r: "Senior Designer · Figma", e: "Finding…", s: "Not contacted", c: "bg-gray-100 text-gray-600", a: 3 },
+  { n: "Marcus Lee", r: "Product Designer · Linear", e: "Finding…", s: "Not contacted", c: "bg-gray-100 text-gray-600", a: 4 },
+  { n: "Leila Haddad", r: "UX Lead · Airtable", e: "—", s: "Not contacted", c: "bg-gray-100 text-gray-600", a: 7 },
 ];
 
 /**
@@ -106,7 +106,7 @@ export function LibraryCollage() {
 export function SaveMini() {
   return (
     <div className={cn(card, "w-full max-w-[300px] p-3")}>
-      {[["Maya Chen", "Senior Product Designer · Loom", 1, true], ["Daniel Reyes", "Senior UX Designer · Intercom", 2, false]].map(([n, r, a, saved]) => (
+      {[["Maya Chen", "Senior Product Designer · Loom", 5, true], ["Daniel Reyes", "Senior UX Designer · Intercom", 2, false]].map(([n, r, a, saved]) => (
         <div key={n as string} className="flex items-center gap-2.5 rounded-xl px-2 py-2 [&+&]:border-t [&+&]:border-black/[0.04]">
           <img src={`/avatars/a${a}.jpg`} alt="" className="size-8 rounded-full object-cover" />
           <span className="min-w-0 flex-1">
@@ -127,7 +127,7 @@ export function EmailMini() {
   return (
     <div className={cn(card, "w-full max-w-[300px] p-3")}>
       <div className={cn(label, "px-2 pb-2 pt-1")}>Find emails</div>
-      {[["maya@loom.com", 1], ["daniel@intercom.io", 2], ["emma@mixpanel.com", 3]].map(([e, a]) => (
+      {[["maya@loom.com", 5], ["daniel@intercom.io", 2], ["emma@mixpanel.com", 11]].map(([e, a]) => (
         <div key={e} className="flex items-center gap-2.5 px-2 py-1.5">
           <img src={`/avatars/a${a}.jpg`} alt="" className="size-6 rounded-full object-cover" />
           <span className="min-w-0 flex-1 truncate text-[12px] text-gray-700">{e}</span>
