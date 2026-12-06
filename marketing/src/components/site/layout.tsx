@@ -20,21 +20,28 @@ export const Band = () => <div className="mx-auto max-w-[1360px] border-x border
 /** Section padding: 40px sides on desktop, so content is 1280px wide. */
 export const pad = "p-6 sm:p-10 lg:px-10 lg:py-14";
 
-/** Short page hero for inner pages: painting fading into white, eyebrow, serif title and one line. */
-export function PageHero({ eyebrow, title, sub, img = "/images/hero.jpg", children }: { eyebrow: string; title: string; sub: string; img?: string; children?: ReactNode }) {
+/**
+ * Inner page hero, white like the product and solution pages: eyebrow and serif title on the left,
+ * one line (and any buttons) on the right, then the hatched band. No painting.
+ * `img` is kept so older calls still compile; it is no longer shown.
+ */
+export function PageHero({ eyebrow, title, sub, children }: { eyebrow: string; title: string; sub: string; img?: string; children?: ReactNode }) {
   return (
-    <section className="relative isolate overflow-hidden">
-      <div aria-hidden className="absolute inset-0 -z-20 fade-hero">
-        <img src={img} alt="" className="size-full object-cover object-[50%_62%]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/85 via-white/55 to-white/20" />
-      </div>
-      <div className="mx-auto flex max-w-[860px] flex-col items-center px-5 pb-20 pt-36 text-center sm:pb-24 sm:pt-40">
-        <FadeIn><Eyebrow>{eyebrow}</Eyebrow></FadeIn>
-        <BlurText as="h1" text={title} className="mt-5 text-[40px] leading-[1.05] sm:text-[56px] lg:text-[64px]" step={20} />
-        <BlurText as="p" by="word" delay={600} step={24} text={sub} className="mt-5 max-w-[560px] text-[16px] leading-relaxed text-gray-700 sm:text-[18px]" />
-        {children}
-      </div>
-    </section>
+    <>
+      <section className="mx-auto max-w-[1360px] border-x border-black/[0.06] bg-white">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 px-6 pb-14 pt-36 sm:px-10 sm:pt-40 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16 lg:pb-16">
+          <div>
+            <FadeIn><Eyebrow>{eyebrow}</Eyebrow></FadeIn>
+            <BlurText as="h1" text={title} className="mt-5 max-w-[640px] text-[40px] leading-[1.04] sm:text-[56px] lg:text-[64px] [text-wrap:balance]" step={20} />
+          </div>
+          <div className="lg:pb-2">
+            <BlurText as="p" by="word" delay={500} step={24} text={sub} className="max-w-[440px] text-[16px] leading-relaxed text-gray-600 sm:text-[17px]" />
+            {children}
+          </div>
+        </div>
+      </section>
+      <Band />
+    </>
   );
 }
 
