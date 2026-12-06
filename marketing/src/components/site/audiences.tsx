@@ -22,7 +22,7 @@ const TABS = [
     points: [[FolderKanban, "A collection per role"], [Users, "Shared notes and status"], [Gauge, "Live pipeline view"], [Repeat, "Sequences that stop on reply"]],
   },
   {
-    key: "Agencies", href: "/agencies", title: "Recruiting agencies", img: "/images/agencies.jpg", kit: ShareKit,
+    key: "Agencies", href: "/agencies", title: "Recruiting agencies", img: "/images/home-aud-agencies.jpg", kit: ShareKit,
     d: "Work many client mandates at once, reuse talent pools and send shortlists clients can act on.",
     points: [[Layers, "Many roles at once"], [Repeat, "Reusable talent pools"], [Share2, "Shortlists you can share"], [Clock, "More time closing, less searching"]],
   },
