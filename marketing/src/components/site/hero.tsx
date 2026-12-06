@@ -52,7 +52,7 @@ export function HeroBackdrop() {
   const p = useScrollProgress(900);
   return (
     <div aria-hidden className="absolute inset-x-0 top-0 -z-20 h-[82%] overflow-hidden fade-hero">
-      <img src="/images/hero.jpg" alt="" className="size-full origin-top object-cover object-[50%_62%] will-change-transform" style={{ transform: `scale(${1 + 0.12 * p})` }} />
+      <img src="/images/home-hero.jpg" alt="" className="size-full origin-top object-cover object-[50%_62%] will-change-transform" style={{ transform: `scale(${1 + 0.12 * p})` }} />
       <div className="absolute inset-x-0 top-0 h-[60%] bg-gradient-to-b from-white/75 via-white/35 to-transparent" />
     </div>
   );
