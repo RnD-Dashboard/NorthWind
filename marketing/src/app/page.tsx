@@ -62,7 +62,7 @@ export default function Home() {
               <FadeIn className="mt-6"><p className="font-display text-[28px] leading-tight">The candidates are there.<br /><span className="text-gray-400">The time isn&apos;t.</span></p></FadeIn>
             </div>
             <FadeIn className="relative min-h-[460px] overflow-hidden rounded-3xl">
-              <img src="/images/forest.jpg" alt="" className="absolute inset-0 size-full object-cover" />
+              <img src="/images/home-problem.jpg" alt="" className="absolute inset-0 size-full object-cover object-[50%_40%]" />
               <div className="absolute inset-0 bg-gradient-to-t from-ink-900/15 to-transparent" />
               <div className="absolute inset-0 grid place-items-center p-5"><NotifyCard /></div>
             </FadeIn>
