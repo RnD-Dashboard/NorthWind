@@ -1,0 +1,210 @@
+/* eslint-disable @next/next/no-img-element */
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Plus } from "lucide-react";
+import { PrimaryCta } from "@/components/site/chrome";
+import { BlurText, Eyebrow, FadeIn } from "@/components/site/motion";
+import { cn } from "@/lib/utils";
+
+/*
+ * Building blocks for the product pages (AI Sourcing first).
+ * Layout follows a split-hero product page: title left / pitch right, a big product shot,
+ * a logo strip, a sticky tab list beside feature rows, a steps accordion and the FAQ.
+ * No painting behind the hero: the product shot sits on the flat dashboard canvas.
+ */
+
+const pad = "px-6 sm:px-10";
+
+/** Split hero: eyebrow + serif title on the left, one line and two buttons on the right, product shot below. */
+export function ProductHero({ eyebrow, title, sub, shot, alt }: { eyebrow: string; title: string; sub: string; shot: string; alt: string }) {
+  return (
+    <section className="mx-auto max-w-[1360px] border-x border-black/[0.06] bg-white">
+      <div className={cn(pad, "grid gap-8 pb-14 pt-36 sm:pt-40 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16 lg:pb-16")}>
+        <div>
+          <FadeIn><Eyebrow>{eyebrow}</Eyebrow></FadeIn>
+          <BlurText as="h1" text={title} className="mt-5 max-w-[640px] text-[40px] leading-[1.04] sm:text-[56px] lg:text-[64px] [text-wrap:balance]" step={20} />
+        </div>
+        <div className="lg:pb-2">
+          <BlurText as="p" by="word" delay={500} step={24} text={sub} className="max-w-[440px] text-[16px] leading-relaxed text-gray-600 sm:text-[17px]" />
+          <FadeIn delay={800} className="mt-7 flex flex-wrap gap-2">
+            <PrimaryCta>Start free trial</PrimaryCta>
+            <Link href="/contact" className="fx-btn inline-flex h-11 items-center rounded-full px-5 text-[14px] font-medium ring-1 ring-black/[0.08] hover:bg-gray-25">Book a demo</Link>
+          </FadeIn>
+        </div>
+      </div>
+      <div className={cn(pad, "pb-6 sm:pb-10")}>
+        <FadeIn delay={300} className="overflow-hidden rounded-[28px] bg-canvas p-2 sm:p-4 lg:p-6">
+          <img src={shot} alt={alt} width={2880} height={1800} className="block w-full rounded-[14px] border border-black/[0.06] sm:rounded-[18px]" />
+        </FadeIn>
+      </div>
+    </section>
+  );
+}
+
+const LOGOS = ["boltshift", "capsule", "catalog", "cloudwatch", "codecraft", "coreos", "cubekit", "featherdev", "galileo", "hexsmith", "interlock", "layers", "lightbox", "quotient"];
+
+/** Customer logos drifting sideways. */
+export function LogoStrip() {
+  return (
+    <div className="mx-auto max-w-[1360px] border-x border-black/[0.06] bg-white py-12">
+      <p className="text-center text-[13px] text-gray-500">Trusted by talent teams that hire every week</p>
+      <div className="relative mt-7 overflow-hidden [-webkit-mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)] [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+        <div className="fx-marquee items-center gap-12">
+          {[...LOGOS, ...LOGOS].map((l, i) => (
+            <img key={i} src={`/logos/${l}.svg`} alt={i < LOGOS.length ? l : ""} aria-hidden={i >= LOGOS.length} className="h-8 w-auto shrink-0 opacity-40 grayscale" />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export type ProductFeature = { tab: string; title: string; text: string; points: string[]; img: string; kit: ReactNode };
+
+/**
+ * Section heading, then a sticky tab list on the left and one row per feature:
+ * the product window on a painting in the middle, the title and copy on the right.
+ * The tab of the row in the middle of the screen is highlighted; clicking a tab scrolls to it.
+ */
+export function FeatureTabs({ eyebrow, title, items }: { eyebrow: string; title: string; items: ProductFeature[] }) {
+  const [active, setActive] = useState(0);
+  const refs = useRef<(HTMLDivElement | null)[]>([]);
+  useEffect(() => {
+    // Active row: the last one whose top has passed the middle of the screen.
+    let raf = 0;
+    const pick = () => {
+      raf = 0;
+      const mid = innerHeight / 2;
+      let i = 0;
+      refs.current.forEach((el, k) => { if (el && el.getBoundingClientRect().top < mid) i = k; });
+      setActive(i);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(pick); };
+    pick();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    return () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+  }, []);
+  const go = (i: number) => refs.current[i]?.scrollIntoView({ behavior: "smooth", block: "center" });
+
+  return (
+    <div className={cn(pad, "py-20 lg:py-[140px]")}>
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <BlurText text={title} className="mt-4 max-w-[680px] text-[32px] leading-[1.1] sm:text-[44px] [text-wrap:balance]" />
+
+      <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-14">
+        <ol className="hidden lg:sticky lg:top-28 lg:block lg:self-start">
+          {items.map((f, i) => (
+            <li key={f.tab}>
+              <button onClick={() => go(i)} className={cn("relative flex w-full items-center gap-2.5 border-b border-black/[0.06] py-3 text-left text-[13px] transition-colors duration-300", i === active ? "text-foreground" : "text-gray-400 hover:text-gray-600")}>
+                <span className={cn("size-1.5 rounded-[2px] transition-colors duration-300", i === active ? "bg-brand-500" : "bg-gray-200")} />
+                {f.tab}
+                <span className={cn("absolute -bottom-px left-0 h-px bg-ink-900 transition-[width] duration-500", i === active ? "w-full" : "w-0")} />
+              </button>
+            </li>
+          ))}
+        </ol>
+
+        <div className="space-y-16 lg:space-y-24">
+          {items.map((f, i) => (
+            <div key={f.tab} ref={(el) => { refs.current[i] = el; }} data-i={i} className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-14">
+              <FadeIn className="relative overflow-hidden rounded-[28px]">
+                <img src={f.img} alt="" className="absolute inset-0 size-full object-cover" />
+                <div className="absolute inset-0 bg-white/10" />
+                <div className="relative grid min-h-[420px] grid-cols-[minmax(0,1fr)] place-items-center px-4 py-10 sm:px-10">{f.kit}</div>
+              </FadeIn>
+              <div className="lg:pt-2">
+                <span className="font-mono text-[11px] text-gray-400 lg:hidden">{String(i + 1).padStart(2, "0")} · {f.tab}</span>
+                <BlurText text={f.title} className="mt-2 max-w-[400px] text-[26px] leading-[1.15] sm:text-[30px] lg:mt-0" />
+                <p className="mt-4 max-w-[380px] text-[15px] leading-relaxed text-gray-500">{f.text}</p>
+                <ul className="mt-6 space-y-2.5">
+                  {f.points.map((x, k) => (
+                    <FadeIn key={x} delay={k * 80}><li className="flex items-center gap-3 text-[14px] text-gray-700"><span className="size-1.5 rounded-[2px] bg-brand-500" />{x}</li></FadeIn>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export type ProductStep = { title: string; text: string; visual: ReactNode };
+
+/**
+ * How it works: a painting with the live step on the left, the numbered steps on the right.
+ * One step is open at a time; it moves on by itself every few seconds until someone picks one.
+ */
+export function StepsAccordion({ eyebrow, title, img, steps }: { eyebrow: string; title: string; img: string; steps: ProductStep[] }) {
+  const [open, setOpen] = useState(0);
+  const [auto, setAuto] = useState(true);
+  useEffect(() => {
+    if (!auto) return;
+    const t = setTimeout(() => setOpen((o) => (o + 1) % steps.length), 6000);
+    return () => clearTimeout(t);
+  }, [open, auto, steps.length]);
+
+  return (
+    <div className={cn(pad, "grid gap-10 py-20 lg:grid-cols-2 lg:gap-16 lg:py-[140px]")}>
+      <FadeIn className="relative order-2 min-h-[420px] overflow-hidden rounded-[28px] lg:order-1 lg:min-h-[520px]">
+        <img src={img} alt="" className="absolute inset-0 size-full object-cover" />
+        <div className="absolute inset-0 bg-white/10" />
+        <div className="relative grid size-full min-h-[inherit] grid-cols-[minmax(0,1fr)] place-items-center p-4 sm:p-10">
+          <div key={open} className="fx-pop w-full max-w-[420px]">{steps[open].visual}</div>
+        </div>
+      </FadeIn>
+      <div className="order-1 flex flex-col lg:order-2">
+        <Eyebrow>{eyebrow}</Eyebrow>
+        <BlurText text={title} className="mt-4 max-w-[460px] text-[32px] leading-[1.1] sm:text-[44px]" />
+        <ol className="mt-10 border-t border-black/[0.08] lg:mt-auto">
+          {steps.map((s, i) => (
+            <li key={s.title} className="border-b border-black/[0.08]">
+              <button onClick={() => { setOpen(i); setAuto(false); }} className="flex w-full items-center justify-between gap-4 py-5 text-left">
+                <span className={cn("font-display text-[20px] leading-tight transition-colors sm:text-[22px]", i === open ? "text-foreground" : "text-gray-400")}>{s.title}</span>
+                <span className="font-mono text-[11px] text-gray-400">{String(i + 1).padStart(2, "0")}</span>
+              </button>
+              <div className={cn("grid transition-[grid-template-rows] duration-500", i === open ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+                <div className="overflow-hidden">
+                  <p className="max-w-[440px] pb-5 text-[14px] leading-relaxed text-gray-500">{s.text}</p>
+                  <div className="mb-5 h-px w-full bg-black/[0.06]">
+                    {i === open && auto && <div key={open} className="fx-progress h-px bg-ink-900" />}
+                  </div>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  );
+}
+
+/** FAQ: heading and a contact button on the left, questions that open and close on the right. */
+export function ProductFaq({ items }: { items: [string, string][] }) {
+  return (
+    <div className={cn(pad, "grid gap-10 py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:py-[140px]")}>
+      <div>
+        <Eyebrow>FAQ</Eyebrow>
+        <BlurText text={"Have questions? \n Find answers."} className="mt-4 text-[32px] leading-[1.1] sm:text-[44px]" />
+        <p className="mt-8 text-[14px] font-medium">Have more questions?</p>
+        <p className="mt-1 text-[14px] text-gray-500">Our team usually replies within a day.</p>
+        <Link href="/contact" className="fx-btn mt-5 inline-flex h-10 items-center rounded-full bg-ink-900 px-4 text-[13px] font-medium text-white hover:bg-ink-800">Contact us</Link>
+      </div>
+      <div className="border-t border-black/[0.08]">
+        {items.map(([q, a], i) => (
+          <details key={q} open={i === 0} className="group border-b border-black/[0.08]">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-[16px] [&::-webkit-details-marker]:hidden">
+              {q}
+              <Plus className="size-4 shrink-0 text-gray-500 transition-transform duration-300 group-open:rotate-45" />
+            </summary>
+            <p className="-mt-1 pb-5 pr-8 text-[15px] leading-relaxed text-gray-500">{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  );
+}

@@ -55,6 +55,8 @@ p, li, blockquote { text-wrap: pretty; }
 /* Logo / audience marquee */
 .fx-marquee { display: flex; width: max-content; animation: fx-marquee 38s linear infinite; }
 @keyframes fx-marquee { to { transform: translateX(-50%); } }
+.fx-progress { width: 0; animation: fx-progress 6s linear forwards; }
+@keyframes fx-progress { to { width: 100%; } }
 
 /* Hatched separator band between sections */
 .band {
@@ -64,7 +66,7 @@ p, li, blockquote { text-wrap: pretty; }
 
 @media (prefers-reduced-motion: reduce) {
   .fx-blur, .fx-rise { opacity: 1; filter: none; transform: none; animation: none !important; }
-  .fx-orbit, .fx-orbit-rev, .fx-marquee, .fx-travel { animation: none; }
+  .fx-orbit, .fx-orbit-rev, .fx-marquee, .fx-travel, .fx-progress { animation: none; }
 }
 
 @keyframes fx-progress { from { width: 0%; } to { width: 100%; } }
