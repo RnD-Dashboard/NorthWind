@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Plus } from "lucide-react";
 import { PrimaryCta } from "@/components/site/chrome";
+import { HeroProduct } from "@/components/site/hero";
 import { BlurText, Eyebrow, FadeIn } from "@/components/site/motion";
 import { cn } from "@/lib/utils";
 
@@ -12,7 +13,7 @@ import { cn } from "@/lib/utils";
  * Building blocks for the product pages (AI Sourcing first).
  * Layout follows a split-hero product page: title left / pitch right, a big product shot,
  * a logo strip, a sticky tab list beside feature rows, a steps accordion and the FAQ.
- * No painting behind the hero: the product shot sits on the flat dashboard canvas.
+ * No painting behind the hero: the product shot uses the same tilting window as the home page.
  */
 
 const pad = "px-6 sm:px-10";
@@ -34,10 +35,8 @@ export function ProductHero({ eyebrow, title, sub, shot, alt }: { eyebrow: strin
           </FadeIn>
         </div>
       </div>
-      <div className={cn(pad, "pb-6 sm:pb-10")}>
-        <FadeIn delay={300} className="overflow-hidden rounded-[28px] bg-canvas p-2 sm:p-4 lg:p-6">
-          <img src={shot} alt={alt} width={2880} height={1800} className="block w-full rounded-[14px] border border-black/[0.06] sm:rounded-[18px]" />
-        </FadeIn>
+      <div className="pb-6 sm:pb-10">
+        <HeroProduct src={shot} alt={alt} />
       </div>
     </section>
   );

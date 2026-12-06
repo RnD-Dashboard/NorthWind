@@ -63,7 +63,10 @@ export function HeroBackdrop() {
  * It starts tilted back 16 degrees at 93% size and straightens to 100% over the
  * first 600px of scroll and rests at exactly 100% so the screenshot stays sharp. Its bottom fades into the page.
  */
-export function HeroProduct() {
+export function HeroProduct({
+  src = "/images/app-dashboard.webp",
+  alt = "The Lasso dashboard: candidates sourced, pipeline activity, reply rate, top matches and open roles",
+}: { src?: string; alt?: string }) {
   const p = useScrollProgress(600);
   const e = p * p * (3 - 2 * p);
   return (
@@ -77,7 +80,7 @@ export function HeroProduct() {
           <span className="mx-auto hidden rounded-md bg-white/70 px-3 py-0.5 text-[11px] text-gray-500 ring-1 ring-black/[0.04] sm:block">app.lasso.ai</span>
         </div>
         <div className="relative overflow-hidden rounded-[12px] ring-1 ring-black/[0.06] sm:rounded-[14px]">
-          <img src="/images/app-dashboard.webp" width={2880} height={1800} decoding="async" alt="The Lasso dashboard: candidates sourced, pipeline activity, reply rate, top matches and open roles" className="block w-full" />
+          <img src={src} width={2880} height={1800} decoding="async" alt={alt} className="block w-full" />
         </div>
       </div>
     </div>
