@@ -86,7 +86,7 @@ export function OpenRolesKit({ className }: { className?: string }) {
 /* ------------------------------------------ In-house teams: shared collection (Library) */
 
 const PEOPLE = [
-  { n: "Ava Thompson", a: "/avatars/a1.jpg", e: "ava.t@…", by: "/avatars/a6.jpg" },
+  { n: "Richard Hale", a: "/avatars/a1.jpg", e: "richard@…", by: "/avatars/a6.jpg" },
   { n: "Marcus Lee", a: "/avatars/a4.jpg", e: "marcus@…", by: "/avatars/a11.jpg" },
   { n: "Sofia Alvarez", a: "/avatars/a3.jpg", e: "sofia.a@…", by: "/avatars/a6.jpg" },
   { n: "Jonah Park", a: "/avatars/a8.jpg", e: "jonah.p@…", by: "/avatars/a12.jpg" },

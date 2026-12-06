@@ -17,7 +17,7 @@ const TABS = [
     points: [[BadgeDollarSign, "No agency fees"], [Sparkles, "Brief to shortlist in minutes"], [Search, "Every match explained"], [MailCheck, "Outreach from your own Gmail"]],
   },
   {
-    key: "In-house teams", href: "/startups", title: "In-house talent teams", img: "/images/hills.jpg", kit: CollectionKit,
+    key: "In-house teams", href: "/startups", title: "In-house talent teams", img: "/images/home-aud-inhouse.jpg", kit: CollectionKit,
     d: "One shared place for every open role, so the whole team sees the same pipeline and nobody emails a candidate twice.",
     points: [[FolderKanban, "A collection per role"], [Users, "Shared notes and status"], [Gauge, "Live pipeline view"], [Repeat, "Sequences that stop on reply"]],
   },
