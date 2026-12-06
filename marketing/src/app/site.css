@@ -67,6 +67,7 @@ p, li, blockquote { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   .fx-blur, .fx-rise { opacity: 1; filter: none; transform: none; animation: none !important; }
   .fx-orbit, .fx-orbit-rev, .fx-marquee, .fx-travel, .fx-progress { animation: none; }
+  .fx-travel { display: none; }
 }
 
 @keyframes fx-progress { from { width: 0%; } to { width: 100%; } }

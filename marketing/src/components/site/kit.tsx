@@ -311,9 +311,9 @@ export function SequenceKit({ className, dark }: { className?: string; dark?: bo
       <KitFrame label="Sequence · Product designers" status="Running" dark={dark}>
         <div className="relative px-4 py-6">
           <div className="relative grid grid-cols-4 gap-3">
-            <div aria-hidden className={cn("absolute left-[12%] right-[12%] top-[22px] h-px", dark ? "bg-white/15" : "bg-black/[0.08]")}>
+            <div aria-hidden className={cn("absolute left-[12%] right-[12%] top-[22px] z-10 h-px", dark ? "bg-white/15" : "bg-black/[0.08]")}>
               {inView && [0, 1, 2].map((k) => (
-                <span key={k} className="fx-travel absolute -top-[9px] rounded-full bg-ink-900 px-1.5 py-0.5 text-[9px] font-medium text-white ring-2 ring-white" style={{ animationDelay: `${k * 1.1}s`, ...(k === 2 ? { background: "var(--brand-500)" } : {}) } as CSSProperties}>
+                <span key={k} className="fx-travel absolute -top-[9px] whitespace-nowrap rounded-full bg-ink-900 px-1.5 py-0.5 text-[9px] font-medium text-white ring-2 ring-white" style={{ animationDelay: `${k * 1.1}s`, ...(k === 2 ? { background: "var(--brand-500)" } : {}) } as CSSProperties}>
                   {["Sent", "Opened", "Reply"][k]}
                 </span>
               ))}
