@@ -80,7 +80,13 @@ export function HeroProduct({
           <span className="mx-auto hidden rounded-md bg-white/70 px-3 py-0.5 text-[11px] text-gray-500 ring-1 ring-black/[0.04] sm:block">app.lasso.ai</span>
         </div>
         <div className="relative overflow-hidden rounded-[12px] ring-1 ring-black/[0.06] sm:rounded-[14px]">
-          <img src={src} width={2880} height={1800} decoding="async" alt={alt} className="block w-full" />
+          {/* Sized exactly to the window (1120px wide at rest) for 1x, 2x and 3x screens, so the browser never has to blur it down. */}
+          <img
+            src={src}
+            srcSet={["1x", "2x", "3x"].map((d, i) => `${src.replace(/\.webp$/, `-${d}.webp`)} ${1120 * (i + 1)}w`).join(", ")}
+            sizes="(min-width: 1264px) 1120px, calc(100vw - 48px)"
+            width={2880} height={1800} decoding="async" alt={alt} className="block w-full"
+          />
         </div>
       </div>
     </div>
