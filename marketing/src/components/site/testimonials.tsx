@@ -32,8 +32,8 @@ function Story({ s, open, onOpen }: { s: (typeof STORIES)[number]; open: boolean
       onMouseEnter={onOpen}
       onClick={onOpen}
       className={cn(
-        "relative flex min-h-[340px] cursor-pointer flex-col overflow-hidden rounded-xl bg-white p-6 ring-1 ring-black/[0.06] transition-[flex-grow,box-shadow] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] max-md:min-h-0",
-        open ? "flex-[4] shadow-[0_18px_40px_-24px_rgba(16,24,40,0.25)]" : "flex-[1] hover:bg-gray-25",
+        "relative flex min-h-[340px] cursor-pointer flex-col overflow-hidden rounded-[24px] bg-white p-6 ring-1 ring-black/[0.06] transition-[flex-grow,background-color] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] max-md:min-h-0",
+        open ? "flex-[4]" : "flex-[1] hover:bg-gray-25",
       )}
     >
       <img src={s.logo} alt={s.company} className={cn("h-7 w-auto self-start transition-all duration-500", open ? "opacity-100" : "opacity-40 grayscale")} />

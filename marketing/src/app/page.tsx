@@ -91,7 +91,7 @@ export default function Home() {
               <Eyebrow>Meet your AI sourcer</Eyebrow>
               <BlurText text="One brief in. A shortlist you can act on, out." className="mt-4 max-w-[480px] text-[32px] font-medium leading-[1.1] tracking-[-0.03em] sm:text-[40px]" />
               <p className="mt-4 max-w-[460px] text-[14px] leading-relaxed text-gray-600">Lasso reads your brief like a recruiter would, then does the slow parts for you. It keeps track of:</p>
-              <div className="mt-8 grid grid-cols-1 overflow-hidden rounded-2xl ring-1 ring-black/[0.06] sm:grid-cols-2">
+              <div className="mt-8 grid grid-cols-1 overflow-hidden rounded-[24px] ring-1 ring-black/[0.06] sm:grid-cols-2">
                 {[
                   [Target, "Criteria", "Must-haves and nice-to-haves from your brief."],
                   [Gauge, "Match scores", "Every profile scored, with the reasons shown."],
@@ -124,7 +124,7 @@ export default function Home() {
           <div className="p-6 sm:p-10 lg:px-10 lg:py-14">
             <Eyebrow>How it works</Eyebrow>
             <BlurText text="From brief to booked call in four steps" className="mt-4 max-w-[560px] text-[32px] font-medium leading-[1.1] tracking-[-0.03em] sm:text-[40px]" />
-            <div className="mt-10 grid overflow-hidden rounded-2xl ring-1 ring-black/[0.06] sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-10 grid overflow-hidden rounded-[24px] ring-1 ring-black/[0.06] sm:grid-cols-2 lg:grid-cols-4">
               {[
                 ["01", "Describe", "Type the brief or attach a job description. Lasso turns it into criteria."],
                 ["02", "Review", "Get a scored shortlist in minutes, each match explained."],

@@ -6,14 +6,14 @@
 
 :root {
   /* brand */
-  /* warm orange — the brand accent */
-  --brand-50: #fff4ec;
-  --brand-100: #ffe4d1;
-  --brand-200: #ffc8a5;
-  --brand-400: #fb8b4b;
-  --brand-500: #f26b1d;
-  --brand-600: #e05a0f;
-  --brand-700: #b8470a;
+  /* bright blue — the brand accent (matches dashboard v2) */
+  --brand-50: #eef4ff;
+  --brand-100: #dce8ff;
+  --brand-200: #bcd2ff;
+  --brand-400: #6a9cff;
+  --brand-500: #3b7bf6;
+  --brand-600: #2a66e8;
+  --brand-700: #1d4fc4;
 
   /* orange — warnings, drops, counts */
   --orange-50: #fff2e9;
@@ -52,7 +52,7 @@
   --red-500: #e5484d;
 
   /* semantic — shadcn naming */
-  --canvas: #efefef;
+  --canvas: #eceef3;
   --background: var(--gray-0);
   --foreground: var(--gray-900);
   --card: var(--gray-0);
