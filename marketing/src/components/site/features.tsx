@@ -21,6 +21,15 @@ const FEATURES = [
 export function FeatureStack() {
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLDivElement | null)[]>([]);
+  // The pinned left column matches the height of a feature card, so the index and the card text end on the same line.
+  const [colH, setColH] = useState<number>();
+  useEffect(() => {
+    const last = refs.current[refs.current.length - 1];
+    if (!last) return;
+    const ro = new ResizeObserver(() => setColH(last.offsetHeight));
+    ro.observe(last);
+    return () => ro.disconnect();
+  }, []);
   useEffect(() => {
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => { if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i)); }),
@@ -33,10 +42,10 @@ export function FeatureStack() {
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
-      <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
+      <div className="min-w-0 lg:sticky lg:top-24 lg:flex lg:min-h-[var(--col-h)] lg:flex-col lg:self-start" style={{ ["--col-h" as string]: colH ? `${colH}px` : "auto" }}>
         <Eyebrow light>Features</Eyebrow>
         <BlurText text="Everything a search needs, in one place" className="mt-4 max-w-[440px] text-[32px] leading-[1.1] sm:text-[40px]" />
-        <ol className="mt-10 hidden space-y-3 lg:block">
+        <ol className="mt-10 hidden space-y-3 lg:mt-auto lg:block lg:pt-10">
           {FEATURES.map((f, i) => (
             <li key={f.n}>
               <button onClick={() => go(i)} className={cn("flex items-baseline gap-4 text-[15px] transition-colors duration-300", i === active ? "text-white" : "text-white/35 hover:text-white/60")}>
@@ -51,7 +60,7 @@ export function FeatureStack() {
         {FEATURES.map((f, i) => {
           const Kit = f.kit;
           return (
-            <div key={f.n} ref={(el) => { refs.current[i] = el; }} data-i={i} className="bg-ink-900 lg:sticky lg:top-24 lg:pb-24" style={{ zIndex: i + 1 }}>
+            <div key={f.n} ref={(el) => { refs.current[i] = el; }} data-i={i} className="bg-ink-900 lg:sticky lg:top-24 lg:pb-24 lg:last:pb-0" style={{ zIndex: i + 1 }}>
               <div className="relative overflow-hidden rounded-2xl">
                 <img src={f.img} alt="" className="absolute inset-0 size-full object-cover" />
                 <div className="absolute inset-0 bg-ink-900/10" />
