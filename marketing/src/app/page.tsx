@@ -73,7 +73,7 @@ export default function Home() {
         <Shell>
           <div className="px-6 pb-6 sm:px-10 sm:pb-10 lg:px-10 lg:pb-14">
             <FadeIn className="relative overflow-hidden rounded-3xl">
-              <img src="/images/hills.jpg" alt="" className="absolute inset-0 size-full object-cover object-[50%_60%]" />
+              <img src="/images/home-strip.jpg" alt="" className="absolute inset-0 size-full object-cover object-[50%_42%]" />
               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-ink-900/15" />
               <div className="relative grid items-stretch gap-6 p-5 sm:p-10 md:grid-cols-2 lg:px-10 lg:py-14">
                 <CriteriaCard className="h-full" />
