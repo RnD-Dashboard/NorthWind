@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 
 const TABS = [
   {
-    key: "Startups", href: "/startups", title: "Startups & founders", img: "/images/startups.jpg", kit: OpenRolesKit,
+    key: "Startups", href: "/startups", title: "Startups & founders", img: "/images/home-aud-startups.jpg", kit: OpenRolesKit,
     d: "Run your own searches instead of paying agency fees. Describe the role and start reviewing people today.",
     points: [[BadgeDollarSign, "No agency fees"], [Sparkles, "Brief to shortlist in minutes"], [Search, "Every match explained"], [MailCheck, "Outreach from your own Gmail"]],
   },
