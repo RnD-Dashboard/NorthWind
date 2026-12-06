@@ -75,9 +75,9 @@ export default function Home() {
             <FadeIn className="relative overflow-hidden rounded-3xl">
               <img src="/images/hills.jpg" alt="" className="absolute inset-0 size-full object-cover object-[50%_60%]" />
               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-ink-900/15" />
-              <div className="relative grid items-center gap-6 p-5 sm:p-10 md:grid-cols-2 lg:px-10 lg:py-14">
-                <CriteriaCard />
-                <MatchKit />
+              <div className="relative grid items-stretch gap-6 p-5 sm:p-10 md:grid-cols-2 lg:px-10 lg:py-14">
+                <CriteriaCard className="h-full" />
+                <MatchKit className="h-full" />
               </div>
             </FadeIn>
           </div>

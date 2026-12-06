@@ -186,7 +186,7 @@ export function MatchKit({ className }: { className?: string; dark?: boolean }) 
   const on = s >= 1;
   return (
     <div ref={ref} className={className}>
-      <div className="@container relative flex min-h-[220px] flex-col overflow-hidden rounded-[24px] border border-black/[0.06] bg-white p-4 text-left text-foreground">
+      <div className="@container relative flex h-full min-h-[220px] flex-col overflow-hidden rounded-[24px] border border-black/[0.06] bg-white p-4 text-left text-foreground">
         <div className="flex items-start justify-between">
           <div>
             <div className="text-[15px] font-medium">Top matches</div>
@@ -443,12 +443,12 @@ export function CriteriaCard({ className }: { className?: string }) {
     ["Nice to have", "Based in the US"],
   ];
   return (
-    <div ref={ref} className={cn("rounded-[24px] border border-black/[0.06] bg-white p-4 text-foreground", className)}>
+    <div ref={ref} className={cn("flex flex-col rounded-[24px] border border-black/[0.06] bg-white p-4 text-foreground", className)}>
       <div className="flex items-center justify-between">
         <span className={cn(mono, "text-gray-400")}>Your brief, as criteria</span>
         <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-medium text-brand-700"><Sparkles className="size-3" />AI</span>
       </div>
-      <ul className="mt-3 space-y-1.5">
+      <ul className="mb-3 mt-3 space-y-1.5">
         {rows.map(([lvl, t], i) => (
           <li key={t} className={cn("flex items-center gap-2.5 rounded-2xl bg-gray-25 px-3 py-2 text-[12px] ring-1 ring-black/[0.04] transition-all duration-500", inView ? "translate-x-0 opacity-100" : "translate-x-3 opacity-0")} style={{ transitionDelay: `${200 + i * 140}ms` }}>
             <span className={cn("size-2 rounded-full", lvl === "Must have" ? "bg-ink-900" : "bg-gray-300")} />
@@ -457,7 +457,7 @@ export function CriteriaCard({ className }: { className?: string }) {
           </li>
         ))}
       </ul>
-      <div className="mt-3 flex items-center justify-between rounded-full bg-ink-900 px-3 py-2 text-[12px] text-white">
+      <div className="mt-auto flex items-center justify-between rounded-full bg-ink-900 px-3 py-2 text-[12px] text-white">
         <span className="inline-flex items-center gap-1.5"><MapPin className="size-3.5 text-white/60" />About 260 profiles match</span>
         <span className="inline-flex items-center gap-1 font-medium">Find candidates<ArrowUp className="size-3 rotate-45" /></span>
       </div>
