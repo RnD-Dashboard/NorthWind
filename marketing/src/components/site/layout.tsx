@@ -21,23 +21,19 @@ export const Band = () => <div className="mx-auto max-w-[1360px] border-x border
 export const pad = "p-6 sm:p-10 lg:px-10 lg:py-14";
 
 /**
- * Inner page hero, white like the product and solution pages: eyebrow and serif title on the left,
- * one line (and any buttons) on the right, then the hatched band. No painting.
+ * Inner page hero, white like the product and solution pages: eyebrow, serif title and one line,
+ * centred, then the hatched band. No painting.
  * `img` is kept so older calls still compile; it is no longer shown.
  */
 export function PageHero({ eyebrow, title, sub, children }: { eyebrow: string; title: string; sub: string; img?: string; children?: ReactNode }) {
   return (
     <>
       <section className="mx-auto max-w-[1360px] border-x border-black/[0.06] bg-white">
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 px-6 pb-14 pt-36 sm:px-10 sm:pt-40 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16 lg:pb-16">
-          <div>
-            <FadeIn><Eyebrow>{eyebrow}</Eyebrow></FadeIn>
-            <BlurText as="h1" text={title} className="mt-5 max-w-[640px] text-[40px] leading-[1.04] sm:text-[56px] lg:text-[64px] [text-wrap:balance]" step={20} />
-          </div>
-          <div className="lg:pb-2">
-            <BlurText as="p" by="word" delay={500} step={24} text={sub} className="max-w-[440px] text-[16px] leading-relaxed text-gray-600 sm:text-[17px]" />
-            {children}
-          </div>
+        <div className="flex flex-col items-center px-6 pb-14 pt-36 text-center sm:px-10 sm:pt-40 lg:pb-16">
+          <FadeIn><Eyebrow>{eyebrow}</Eyebrow></FadeIn>
+          <BlurText as="h1" text={title} className="mt-5 max-w-[760px] text-[40px] leading-[1.04] sm:text-[56px] lg:text-[64px] [text-wrap:balance]" step={20} />
+          <BlurText as="p" by="word" delay={500} step={24} text={sub} className="mt-5 max-w-[520px] text-[16px] leading-relaxed text-gray-600 sm:text-[17px]" />
+          {children}
         </div>
       </section>
       <Band />
