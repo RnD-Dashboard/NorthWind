@@ -13,7 +13,7 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: "follow-up-sequence", img: "/images/hills.jpg", tag: "Outreach", m: "5 min read", date: "5 Nov 2026",
+    slug: "follow-up-sequence", img: "/images/post-follow-up.jpg", tag: "Outreach", m: "5 min read", date: "5 Nov 2026",
     t: "The follow-up sequence that tripled our reply rate",
     d: "Timing, tone and the one line that gets candidates to answer.",
     body: [
@@ -23,7 +23,7 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: "first-designer-without-an-agency", img: "/images/meadow.jpg", tag: "Hiring", m: "8 min read", date: "29 Oct 2026",
+    slug: "first-designer-without-an-agency", img: "/images/post-first-designer.jpg", tag: "Hiring", m: "8 min read", date: "29 Oct 2026",
     t: "Hiring your first designer without an agency",
     d: "A step-by-step plan for founders running their own search.",
     body: [
@@ -33,7 +33,7 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: "read-a-match-score", img: "/images/valley.jpg", tag: "Sourcing", m: "4 min read", date: "22 Oct 2026",
+    slug: "read-a-match-score", img: "/images/post-match-score.jpg", tag: "Sourcing", m: "4 min read", date: "22 Oct 2026",
     t: "How to read a match score",
     d: "What the number means, and when to look past it.",
     body: [
