@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { Check, Code, FolderKanban, Mail, MessageSquareReply, PenTool, Share2, TrendingUp, Users } from "lucide-react";
+import { Check, Code, Mail, MessageSquareReply, PenTool, Share2, TrendingUp, Users } from "lucide-react";
 import { FadeIn } from "@/components/site/motion";
 import { cn } from "@/lib/utils";
 
@@ -17,21 +17,55 @@ const COLLECTIONS = [
   { t: "Design leadership", n: 5, I: Users, c: "bg-green-50 text-green-600" },
 ];
 
-function Avatars({ n, size = 24, from = 1 }: { n: number; size?: number; from?: number }) {
-  return (
-    <span className="flex -space-x-1.5">
-      {Array.from({ length: n }, (_, i) => (
-        <img key={i} src={`/avatars/a${from + i}.jpg`} alt="" className="rounded-full object-cover ring-2 ring-white" style={{ width: size, height: size }} />
-      ))}
-    </span>
-  );
-}
+const PEOPLE = [
+  { n: "Maya Chen", r: "Senior Product Designer · Loom", e: "maya@loom.com", s: "Replied", c: "bg-green-50 text-green-700", a: 1 },
+  { n: "Daniel Reyes", r: "Senior UX Designer · Intercom", e: "daniel@intercom.io", s: "Opened", c: "bg-violet-50 text-violet-700", a: 2 },
+  { n: "Emma Larsen", r: "Design Lead · Mixpanel", e: "emma@mixpanel.com", s: "Emailed", c: "bg-brand-50 text-brand-700", a: 3 },
+  { n: "Jonah Park", r: "Product Designer · Notion", e: "jonah@notion.so", s: "Emailed", c: "bg-brand-50 text-brand-700", a: 4 },
+  { n: "Sofia Alvarez", r: "Senior Designer · Figma", e: "Finding…", s: "Not contacted", c: "bg-gray-100 text-gray-600", a: 5 },
+  { n: "Marcus Lee", r: "Product Designer · Linear", e: "Finding…", s: "Not contacted", c: "bg-gray-100 text-gray-600", a: 6 },
+  { n: "Ava Thompson", r: "UX Lead · Airtable", e: "—", s: "Not contacted", c: "bg-gray-100 text-gray-600", a: 7 },
+];
 
-/** Hero collage: collections on the left, a save action in the middle, what happened next on the right. */
+/**
+ * Hero collage, built as one group in the middle of the painting: the collection window in the centre
+ * (running off the bottom edge like the product shots), collections on its left and what happened
+ * next on its right, each 24px away so the group reads as one block.
+ */
 export function LibraryCollage() {
   return (
-    <div className="flex flex-col gap-3 p-4 sm:p-8 lg:block lg:h-full lg:p-0">
-      <FadeIn delay={500} className="lg:absolute lg:left-10 lg:top-1/2 lg:w-[270px] lg:-translate-y-1/2">
+    <div className="relative flex flex-col gap-3 p-4 sm:p-8 lg:block lg:h-full lg:p-0">
+      {/* Centre: the collection */}
+      <FadeIn delay={400} className="order-2 lg:absolute lg:left-1/2 lg:top-14 lg:w-[560px] lg:-translate-x-1/2">
+        <div className={cn(card, "overflow-hidden lg:rounded-b-none")}>
+          <div className="flex items-center justify-between border-b border-black/[0.06] px-5 py-4">
+            <span>
+              <span className="block text-[15px] font-medium">Product Designers — SF</span>
+              <span className="mt-0.5 block text-[12px] text-gray-500">12 candidates · shared with your team</span>
+            </span>
+            <span className="inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-ink-900 px-3 text-[12px] font-medium text-white"><Mail className="size-3.5" />Find emails</span>
+          </div>
+          <div className={cn(label, "hidden grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto] gap-4 px-5 pb-1 pt-3 sm:grid")}><span>Candidate</span><span>Email</span><span className="w-[92px]">Status</span></div>
+          <ul className="px-2 pb-2">
+            {PEOPLE.map((p, i) => (
+              <li key={p.n} className={cn("fx-pop grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-xl px-3 py-2.5 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto] [&+&]:border-t [&+&]:border-black/[0.04]", i > 4 && "max-lg:hidden")} style={{ animationDelay: `${600 + i * 90}ms` }}>
+                <span className="flex min-w-0 items-center gap-2.5">
+                  <img src={`/avatars/a${p.a}.jpg`} alt="" className="size-8 shrink-0 rounded-full object-cover" />
+                  <span className="min-w-0">
+                    <span className="block truncate text-[13px] font-medium">{p.n}</span>
+                    <span className="block truncate text-[11px] text-gray-500">{p.r}</span>
+                  </span>
+                </span>
+                <span className="hidden truncate text-[12px] text-gray-600 sm:block">{p.e}</span>
+                <span className={cn("inline-flex h-6 w-[92px] items-center justify-center rounded-full text-[11px] font-medium", p.c)}>{p.s}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </FadeIn>
+
+      {/* Left: collections */}
+      <FadeIn delay={700} className="order-1 lg:absolute lg:left-[calc(50%-554px)] lg:top-[150px] lg:w-[250px]">
         <div className={cn(card, "p-3")}>
           <div className={cn(label, "px-2 pb-2 pt-1")}>Collections</div>
           <ul className="space-y-1">
@@ -46,26 +80,8 @@ export function LibraryCollage() {
         </div>
       </FadeIn>
 
-      <FadeIn delay={700} className="lg:absolute lg:bottom-10 lg:left-1/2 lg:w-[400px] lg:-translate-x-1/2">
-        <div className={cn(card, "p-4")}>
-          <div className="flex items-center justify-between">
-            <span className="text-[13px] font-medium">Senior Product Designer</span>
-            <span className="rounded-full bg-gray-25 px-2 py-0.5 text-[11px] text-gray-500">12 selected</span>
-          </div>
-          <div className="mt-3 flex items-center gap-3">
-            <Avatars n={6} size={28} />
-            <span className="text-[12px] text-gray-500">+6 more</span>
-          </div>
-          <div className="mt-4 flex items-center gap-2">
-            <span className="flex h-9 flex-1 items-center gap-2 rounded-full bg-gray-25 px-3 text-[12px] text-gray-600 ring-1 ring-black/[0.04]">
-              <FolderKanban className="size-3.5 text-gray-400" />Product Designers — SF
-            </span>
-            <span className="inline-flex h-9 items-center rounded-full bg-ink-900 px-4 text-[12px] font-medium text-white">Save</span>
-          </div>
-        </div>
-      </FadeIn>
-
-      <div className="flex flex-col gap-3 lg:absolute lg:right-10 lg:top-10 lg:w-[280px]">
+      {/* Right: what happened next */}
+      <div className="order-3 flex flex-col gap-3 lg:absolute lg:left-[calc(50%+304px)] lg:top-[100px] lg:w-[260px]">
         {[
           { I: Mail, t: "Work emails found", s: "9 of 12 in one click", c: "bg-brand-50 text-brand-600" },
           { I: MessageSquareReply, t: "3 replied this week", s: "Straight to your Gmail", c: "bg-green-50 text-green-600" },
