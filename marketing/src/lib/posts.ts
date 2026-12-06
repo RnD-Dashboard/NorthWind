@@ -43,7 +43,7 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: "share-shortlists-with-clients", img: "/images/lake.jpg", tag: "Agencies", m: "5 min read", date: "15 Oct 2026",
+    slug: "share-shortlists-with-clients", img: "/images/post-share-shortlists.jpg", tag: "Agencies", m: "5 min read", date: "15 Oct 2026",
     t: "Shortlists clients actually open",
     d: "How agencies can send fewer attachments and get faster feedback.",
     body: [
