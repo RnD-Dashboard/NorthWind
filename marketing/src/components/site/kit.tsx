@@ -15,8 +15,8 @@ import { cn } from "@/lib/utils";
 /** Inside this context kits show their finished state with no animation (used in the nav menu previews). */
 export const StillContext = createContext(false);
 
-/** Steps through a looping timeline while `active`; returns the current step index. */
-export function useTimeline(durations: number[], active: boolean) {
+/** Steps through a timeline while `active`; returns the current step index. Loops unless `loop` is false, in which case it stops on the last step. */
+export function useTimeline(durations: number[], active: boolean, loop = true) {
   const still = useContext(StillContext);
   const run = active && !still;
   const [i, setI] = useState(0);
@@ -24,9 +24,10 @@ export function useTimeline(durations: number[], active: boolean) {
   useEffect(() => {
     if (!run) return;
     const d = key.split(",").map(Number);
+    if (!loop && i === d.length - 1) return;
     const t = setTimeout(() => setI((n) => (n + 1) % d.length), d[i]);
     return () => clearTimeout(t);
-  }, [i, run, key]);
+  }, [i, run, key, loop]);
   return still ? durations.length - 1 : i;
 }
 
@@ -99,12 +100,12 @@ export function Ring({ value, size = 34, dark }: { value: number; size?: number;
 
 const BRIEF = "Senior product designer, B2B SaaS, strong in Figma, based in the US";
 const ANSWER = "41 strong matches from 260 profiles. 12 have shipped a design system.";
-const CHAT_T = [900, 2600, 700, 1300, 3200, 1800];
+const CHAT_T = [500, 2600, 700, 1300, 3200, 1800];
 
-/** Sourcing assistant: the brief types itself, sends, Lasso thinks, then streams the answer and criteria. */
+/** Sourcing assistant: the brief types itself, sends, Lasso thinks, then streams the answer and criteria. Plays once, then keeps the finished conversation. */
 export function ChatKit({ className, dark }: { className?: string; dark?: boolean }) {
   const [ref, inView] = useInView<HTMLDivElement>();
-  const s = useTimeline(CHAT_T, inView);
+  const s = useTimeline(CHAT_T, inView, false);
   const typed = useTyped(BRIEF, s === 1, 30);
   const answer = useTyped(ANSWER, s >= 4, 18);
   const status = ["Ready", "Typing", "Sent", "Thinking", "Answering", "Ready"][s];
@@ -112,7 +113,15 @@ export function ChatKit({ className, dark }: { className?: string; dark?: boolea
   return (
     <div ref={ref} className={className}>
       <KitFrame label="Sourcing assistant" status={status} dark={dark}>
-        <div className={cn("flex h-[268px] flex-col justify-end gap-3 p-4", dark ? "bg-white/[0.02]" : "bg-gray-25")}>
+        <div className={cn("relative flex h-[268px] flex-col justify-end gap-3 p-4", dark ? "bg-white/[0.02]" : "bg-gray-25")}>
+          {/* Empty state until the first message is sent, so the card never reads as blank. */}
+          <div aria-hidden={s >= 2} className={cn("absolute inset-0 grid place-items-center p-6 text-center transition-opacity duration-300", s >= 2 && "pointer-events-none opacity-0")}>
+            <div className="flex flex-col items-center gap-2.5">
+              <span className="grid size-9 place-items-center rounded-xl bg-ink-900"><LogoMark className="size-6" /></span>
+              <p className={cn("text-[13px] font-medium", dark ? "text-white" : "text-foreground")}>Who are you hiring?</p>
+              <p className={cn("max-w-[240px] text-[11px] leading-snug", dark ? "text-white/45" : "text-gray-500")}>Describe the person. Lasso turns it into criteria and finds the matches.</p>
+            </div>
+          </div>
           {s >= 2 && (
             <div className="fx-pop ml-auto max-w-[82%] rounded-2xl rounded-br-md bg-ink-900 px-3.5 py-2 text-[12px] leading-snug text-white ring-1 ring-white/10">{BRIEF}</div>
           )}
@@ -248,10 +257,10 @@ const hue = (t: number) => {
 };
 const HUES = BARS.map((_, k) => hue(k / (BARS.length - 1)));
 
-/** Pipeline activity: the waveform grows in left to right, the highlight sweeps to today and the totals tick up. */
+/** Pipeline activity: the waveform grows in left to right, the highlight sweeps to today and the totals tick up. Plays once, then holds. */
 export function PipelineKit({ className }: { className?: string; dark?: boolean }) {
   const [ref, inView] = useInView<HTMLDivElement>();
-  const s = useTimeline([400, 4200, 1200], inView);
+  const s = useTimeline([400, 4200, 1200], inView, false);
   const on = s >= 1;
   const contacted = useCount(45, on, 1600);
   const active = on ? DAYS.length - 1 : 0;
@@ -297,7 +306,7 @@ export function PipelineKit({ className }: { className?: string; dark?: boolean 
 
 /* ---------------------------------------------------------- 4. Sequence flow */
 
-/** Outreach sequence: badges travel along the steps as emails go out, open and get replies. */
+/** Outreach sequence: Sent, Opened and Reply each travel along the line once and settle between two steps. */
 export function SequenceKit({ className, dark }: { className?: string; dark?: boolean }) {
   const [ref, inView] = useInView<HTMLDivElement>();
   const nodes = [
@@ -313,7 +322,7 @@ export function SequenceKit({ className, dark }: { className?: string; dark?: bo
           <div className="relative grid grid-cols-4 gap-3">
             <div aria-hidden className={cn("absolute left-[12%] right-[12%] top-[22px] z-10 h-px", dark ? "bg-white/15" : "bg-black/[0.08]")}>
               {inView && [0, 1, 2].map((k) => (
-                <span key={k} className="fx-travel absolute -top-[9px] whitespace-nowrap rounded-full bg-ink-900 px-1.5 py-0.5 text-[9px] font-medium text-white ring-2 ring-white" style={{ animationDelay: `${k * 1.1}s`, ...(k === 2 ? { background: "var(--brand-500)" } : {}) } as CSSProperties}>
+                <span key={k} className="fx-settle absolute -top-[9px] whitespace-nowrap rounded-full bg-ink-900 px-1.5 py-0.5 text-[9px] font-medium text-white ring-2 ring-white" style={{ animationDelay: `${0.3 + k * 0.8}s`, ["--to" as string]: `${(k * 2 + 1) * (100 / 6)}%`, ...(k === 2 ? { background: "var(--brand-500)" } : {}) } as CSSProperties}>
                   {["Sent", "Opened", "Reply"][k]}
                 </span>
               ))}

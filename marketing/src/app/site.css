@@ -47,6 +47,14 @@ p, li, blockquote { text-wrap: pretty; }
   100% { left: 100%; opacity: 0; transform: translateX(-50%) scale(0.8); }
 }
 
+/* Sequence badges: travel once from the start of the line and settle at --to */
+.fx-settle { left: var(--to); opacity: 1; transform: translateX(-50%); animation: fx-settle 1.3s cubic-bezier(0.65, 0, 0.35, 1) both; }
+@keyframes fx-settle {
+  0% { left: 0%; opacity: 0; transform: translateX(-50%) scale(0.8); }
+  15% { opacity: 1; transform: translateX(-50%) scale(1); }
+  100% { left: var(--to); opacity: 1; transform: translateX(-50%) scale(1); }
+}
+
 /* Orbit */
 .fx-orbit { animation: fx-spin 48s linear infinite; }
 .fx-orbit-rev { display: inline-flex; animation: fx-spin 48s linear infinite reverse; }
@@ -66,7 +74,7 @@ p, li, blockquote { text-wrap: pretty; }
 
 @media (prefers-reduced-motion: reduce) {
   .fx-blur, .fx-rise { opacity: 1; filter: none; transform: none; animation: none !important; }
-  .fx-orbit, .fx-orbit-rev, .fx-marquee, .fx-travel, .fx-progress { animation: none; }
+  .fx-orbit, .fx-orbit-rev, .fx-marquee, .fx-travel, .fx-progress, .fx-settle { animation: none; }
   .fx-travel { display: none; }
 }
 
