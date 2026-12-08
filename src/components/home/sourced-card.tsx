@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Eye, Plus, Radar, Share2, Upload } from "lucide-react";
+import { Plus, Radar, Share2, Upload } from "lucide-react";
 import { Card, CardTitle, Delta } from "@/components/ui/delta";
 import { ImportDialog } from "@/components/popups/page-popups";
 import { ShareDialog } from "@/components/popups/common-popups";
@@ -34,7 +34,6 @@ export function SourcedCard() {
         <div>
           <div className="flex items-center gap-2">
             <span className="text-[36px] font-medium leading-none tracking-[-0.03em] tabular">{sourced.total.toLocaleString("en-US")}</span>
-            <Eye className="size-4 text-gray-300" />
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <Delta value={sourced.delta} className="rounded-full bg-gray-50 py-0.5 pl-0.5 pr-2" />
