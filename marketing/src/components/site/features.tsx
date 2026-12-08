@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { ChatKit, PipelineKit, SequenceKit } from "@/components/site/kit";
 import { BlurText, Eyebrow } from "@/components/site/motion";
@@ -16,33 +16,44 @@ const FEATURES = [
 
 /**
  * Sticky-scroll features: the heading and numbered index stay pinned on the left while
- * feature cards stack up on the right. The index highlights the card in the middle of the screen.
+ * feature cards stack up on the right. The index highlights the card that has reached the middle of the screen. All cards share one
+ * height, so the last card covers the others, holds briefly, then the section scrolls up as one block.
  */
 export function FeatureStack() {
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLDivElement | null)[]>([]);
-  // The pinned left column matches the height of a feature card, so the index and the card text end on the same line.
-  const [colH, setColH] = useState<number>();
+  // Every pinned card (and the left column) gets the height of the tallest card, so they all
+  // release on the same scroll position and the whole section leaves as one block.
+  const [cardH, setCardH] = useState<number>();
   useEffect(() => {
-    const last = refs.current[refs.current.length - 1];
-    if (!last) return;
-    const ro = new ResizeObserver(() => setColH(last.offsetHeight));
-    ro.observe(last);
+    // Measure each card's natural size (widget + caption), not the stretched painting, so this never feeds back on itself.
+    const parts = refs.current.map((el) => [el?.querySelector<HTMLElement>("[data-kit]"), el?.querySelector<HTMLElement>("[data-caption]")] as const);
+    const measure = () => setCardH(Math.max(...parts.map(([k, c]) => (k?.offsetHeight ?? 0) + (c ? c.offsetHeight + 20 : 0))));
+    const ro = new ResizeObserver(measure);
+    parts.flat().forEach((el) => el && ro.observe(el));
     return () => ro.disconnect();
   }, []);
+  // Highlight the last card that has slid up past the middle of the screen (works in both scroll directions).
   useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i)); }),
-      { rootMargin: "-40% 0px -55% 0px" },
-    );
-    refs.current.forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const mid = window.innerHeight * 0.5;
+      let a = 0;
+      refs.current.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= mid) a = i; });
+      setActive(a);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
   }, []);
   const go = (i: number) => refs.current[i]?.scrollIntoView({ behavior: "smooth", block: "center" });
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
-      <div className="min-w-0 lg:sticky lg:top-24 lg:flex lg:min-h-[var(--col-h)] lg:flex-col lg:self-start" style={{ ["--col-h" as string]: colH ? `${colH}px` : "auto" }}>
+    <div className="grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16" style={{ ["--card-h" as string]: cardH ? `${cardH}px` : "auto" }}>
+      <div className="min-w-0 lg:sticky lg:top-24 lg:flex lg:min-h-[var(--card-h)] lg:flex-col lg:self-start">
         <Eyebrow light>Features</Eyebrow>
         <BlurText text="Everything a search needs, in one place" className="mt-4 max-w-[440px] text-[32px] leading-[1.1] sm:text-[40px]" />
         <ol className="mt-10 hidden space-y-3 lg:mt-auto lg:block lg:pt-10">
@@ -56,26 +67,34 @@ export function FeatureStack() {
         </ol>
       </div>
 
-      <div className="min-w-0 space-y-16 lg:space-y-0">
+      <div className="flex min-w-0 flex-col gap-16 lg:gap-0">
         {FEATURES.map((f, i) => {
           const Kit = f.kit;
           return (
-            <div key={f.n} ref={(el) => { refs.current[i] = el; }} data-i={i} className="bg-ink-900 lg:sticky lg:top-24 lg:pb-24 lg:last:pb-0" style={{ zIndex: i + 1 }}>
-              <div className="relative overflow-hidden rounded-2xl">
+            <Fragment key={f.n}>
+            {/* Plain gap between cards while they scroll in; not sticky, so it never holds a card back. */}
+            {i > 0 && <div aria-hidden className="hidden h-24 lg:block" />}
+            <div ref={(el) => { refs.current[i] = el; }} data-i={i} className="bg-ink-900 lg:sticky lg:top-24 lg:min-h-[var(--card-h)]" style={{ zIndex: i + 1 }}>
+              <div className="lg:flex lg:min-h-[var(--card-h)] lg:flex-col">
+              <div className="relative overflow-hidden rounded-2xl lg:flex lg:flex-1 lg:items-center">
                 <img src={f.img} alt="" className="absolute inset-0 size-full object-cover" />
                 <div className="absolute inset-0 bg-ink-900/10" />
-                <div className="relative px-5 py-10 sm:px-10 sm:py-12"><Kit className="mx-auto max-w-[460px]" /></div>
+                <div data-kit className="relative w-full px-5 py-10 sm:px-10 sm:py-12"><Kit className="mx-auto max-w-[460px]" /></div>
               </div>
-              <div className="mt-5 grid gap-3 sm:grid-cols-[1.1fr_1fr] sm:gap-8">
+              <div data-caption className="mt-5 grid gap-3 sm:grid-cols-[1.1fr_1fr] sm:gap-8">
                 <h3 className="font-display text-[24px] leading-[1.15] text-white">{f.title}</h3>
                 <div>
                   <p className="text-[14px] leading-relaxed text-white/50">{f.d}</p>
                   {"href" in f && f.href && <Link href={f.href} className="mt-3 inline-flex items-center gap-1 text-[13px] text-white/85 hover:text-white">Learn more<ArrowRight className="size-3.5" /></Link>}
                 </div>
               </div>
+              </div>
             </div>
+            </Fragment>
           );
         })}
+        {/* Hold the last card in place for a moment before the whole section scrolls away. */}
+        <div aria-hidden className="hidden h-[200px] lg:block" />
       </div>
     </div>
   );
