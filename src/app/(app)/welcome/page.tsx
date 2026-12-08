@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import { DotBar } from "@/components/ui/dot-bar";
 import Link from "next/link";
 import { ArrowRight, Check, FolderPlus, Mail, Radar, Send, Sparkles, UserCheck } from "lucide-react";
@@ -49,11 +50,12 @@ export default function WelcomePage() {
             </ol>
           </section>
 
-          <section className="relative overflow-hidden rounded-[24px] bg-ink-900 p-6 text-white xl:col-span-5">
-            <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-brand-500/25 blur-3xl" />
-            <span className="relative inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-xs"><Sparkles className="size-3.5 text-brand-400" />Takes about 4 minutes</span>
+          <section className="relative isolate overflow-hidden rounded-[24px] bg-brand-500 p-6 text-white xl:col-span-5">
+            {/* Same blue mesh as the Reply rate card, flipped both ways so the darker blue sits behind the text */}
+            <img src="/images/v2/reply-mesh.webp" alt="" aria-hidden className="pointer-events-none absolute inset-0 -z-10 size-full -scale-x-100 -scale-y-100 select-none object-cover" />
+            <span className="relative inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-xs"><Sparkles className="size-3.5" />Takes about 4 minutes</span>
             <h2 className="relative mt-4 text-[22px] font-medium leading-tight tracking-[-0.02em]">Start with one role you&apos;re hiring for right now.</h2>
-            <p className="relative mt-2 text-[13px] text-ink-300">Describe it like you&apos;d brief a recruiter. Lasso reads the brief, sets the criteria and scores every profile it finds.</p>
+            <p className="relative mt-2 text-[13px] text-white/80">Describe it like you&apos;d brief a recruiter. Lasso reads the brief, sets the criteria and scores every profile it finds.</p>
             <Link href="/search/new" className="relative mt-6 inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-[13px] font-medium text-ink-900 hover:bg-white/90">
               <Radar className="size-4" />Start your first search
             </Link>
