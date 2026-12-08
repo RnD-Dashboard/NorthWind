@@ -121,7 +121,7 @@ export default function Home() {
 
         {/* --------------------------------------------------- How it works */}
         <Shell id="how">
-          <div className="p-6 sm:p-10 lg:px-10 lg:py-14">
+          <div className="p-6 sm:p-10 lg:px-10 lg:pb-[120px] lg:pt-14">
             <Eyebrow>How it works</Eyebrow>
             <BlurText text="From brief to booked call in four steps" className="mt-4 max-w-[560px] text-[32px] font-medium leading-[1.1] tracking-[-0.03em] sm:text-[40px]" />
             <div className="mt-10 grid overflow-hidden rounded-[24px] ring-1 ring-black/[0.06] sm:grid-cols-2 lg:grid-cols-4">
@@ -151,7 +151,7 @@ export default function Home() {
 
         {/* ----------------------------------------------------- Pricing */}
         <Shell id="pricing">
-          <div className="p-6 sm:p-10 lg:px-10 lg:py-14">
+          <div className="p-6 sm:p-10 lg:px-10 lg:pb-14 lg:pt-[120px]">
             <div className="text-center"><Eyebrow>Pricing</Eyebrow></div>
             <BlurText text="Start free. Upgrade when you're hiring more." className="mx-auto mb-8 mt-4 max-w-[560px] text-center text-[32px] font-medium leading-[1.1] tracking-[-0.03em] sm:text-[40px] [text-wrap:balance]" />
             <Pricing />

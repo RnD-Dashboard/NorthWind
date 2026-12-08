@@ -42,17 +42,15 @@ export function Header() {
   }, []);
   return (
     <header className={cn("fixed inset-x-0 top-0 z-50 transition-all duration-300", scrolled ? "fx-glass-bar border-b border-black/[0.05]" : "bg-transparent")}>
-      <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between px-5 lg:px-10">
-        <Link href="/" aria-label="Lasso home"><Logo /></Link>
+      <div className="mx-auto flex h-16 max-w-[1360px] items-center gap-12 px-5 lg:px-10">
+        <Link href="/" aria-label="Lasso home" className="shrink-0"><Logo /></Link>
         <MegaNav />
-        <div className="hidden items-center gap-1 md:flex">
-          <Link href="/contact" className="fx-btn rounded-full px-3.5 py-2 text-[13px] text-gray-700 hover:text-foreground"><Roll>Contact sales</Roll></Link>
-          <Link href={`${APP_URL}/login`} className="fx-btn rounded-full px-3.5 py-2 text-[13px] text-gray-700 hover:text-foreground"><Roll>Sign in</Roll></Link>
-          <Link href={`${APP_URL}/signup`} className="fx-btn inline-flex h-9 items-center gap-2 rounded-full bg-ink-900 pl-4 pr-1 text-[13px] font-medium text-white">
-            <Roll>Start free trial</Roll><span className="grid size-7 place-items-center rounded-full bg-white text-ink-900"><ArrowUpRight className="size-3.5" /></span>
-          </Link>
+        <div className="ml-auto hidden items-center gap-2 md:flex">
+          <Link href="/contact" className="rounded-md px-3 py-2 text-[14px] text-gray-800 transition-colors hover:text-foreground">Contact sales</Link>
+          <Link href={`${APP_URL}/login`} className="rounded-md px-3 py-2 text-[14px] text-gray-800 transition-colors hover:text-foreground">Sign in</Link>
+          <Link href={`${APP_URL}/signup`} className="inline-flex h-9 items-center rounded-lg bg-ink-900 px-3.5 text-[14px] font-medium text-white shadow-[0_1px_2px_rgba(16,24,40,0.2)] transition-colors hover:bg-ink-800">Start free trial</Link>
         </div>
-        <button className="grid size-9 place-items-center rounded-full bg-white/80 md:hidden" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((o) => !o)}>
+        <button className="ml-auto grid size-9 place-items-center rounded-full bg-white/80 md:hidden" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((o) => !o)}>
           {open ? <X className="size-4" /> : <Menu className="size-4" />}
         </button>
       </div>
@@ -61,7 +59,7 @@ export function Header() {
           <MobileNav onPick={() => setOpen(false)} />
           <div className="mt-1 grid grid-cols-2 gap-2 p-1">
             <Link href={`${APP_URL}/login`} className="grid h-10 place-items-center rounded-full bg-white text-[13px] ring-1 ring-black/[0.06]">Sign in</Link>
-            <Link href={`${APP_URL}/signup`} className="grid h-10 place-items-center rounded-full bg-ink-900 text-[13px] text-white">Start free trial</Link>
+            <Link href={`${APP_URL}/signup`} className="grid h-10 place-items-center rounded-lg bg-ink-900 text-[13px] text-white">Start free trial</Link>
           </div>
         </div>
       )}

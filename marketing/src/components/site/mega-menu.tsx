@@ -77,15 +77,15 @@ export function MegaNav() {
   const groupActive = (g: NavGroup) => g.items.some((it) => it.href && it.href === path);
 
   return (
-    <nav ref={ref} className="hidden items-center gap-1 md:flex">
+    <nav ref={ref} className="hidden items-center gap-2 md:flex">
       {MENU.map((g) => (
         <div key={g.label} className="relative" onMouseEnter={() => show(g.label)} onMouseLeave={hide}>
           <button
             aria-expanded={open === g.label}
             onClick={() => setOpen((o) => (o === g.label ? null : g.label))}
-            className={cn("inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[13px] transition-colors", open === g.label ? "bg-black/[0.05] text-foreground" : groupActive(g) ? "text-foreground" : "text-gray-700 hover:text-foreground")}
+            className={cn("inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-[14px] transition-colors", open === g.label ? "bg-black/[0.05] text-foreground" : groupActive(g) ? "text-foreground" : "text-gray-800 hover:text-foreground")}
           >
-            {g.label}<ChevronDown className={cn("size-3.5 transition-transform duration-200", open === g.label && "rotate-180")} />
+            {g.label}<ChevronDown className={cn("size-3 text-gray-500 transition-transform duration-200", open === g.label && "rotate-180")} strokeWidth={2.25} />
           </button>
           {open === g.label && (
             <div className="absolute left-0 top-full pt-2">
@@ -95,7 +95,7 @@ export function MegaNav() {
         </div>
       ))}
       {LINKS.map((l) => (
-        <Link key={l.href} href={l.href} className={cn("rounded-full px-3.5 py-2 text-[13px] transition-colors hover:text-foreground", path.startsWith(l.match) ? "text-foreground" : "text-gray-700")}>{l.label}</Link>
+        <Link key={l.href} href={l.href} className={cn("rounded-md px-3 py-2 text-[14px] transition-colors hover:text-foreground", path.startsWith(l.match) ? "text-foreground" : "text-gray-800")}>{l.label}</Link>
       ))}
     </nav>
   );
