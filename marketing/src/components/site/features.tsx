@@ -52,8 +52,13 @@ export function FeatureStack() {
   const go = (i: number) => refs.current[i]?.scrollIntoView({ behavior: "smooth", block: "center" });
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16" style={{ ["--card-h" as string]: cardH ? `${cardH}px` : "auto" }}>
-      <div className="min-w-0 lg:sticky lg:top-24 lg:flex lg:min-h-[var(--card-h)] lg:flex-col lg:self-start">
+    <div className="grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16" style={{
+        ["--card-h" as string]: cardH ? `${cardH}px` : "auto",
+        // Pin where the content already sits when the dark section meets the nav (64px nav + 140px section padding),
+        // so nothing slides up under the nav first. Short screens pin higher so the whole card still fits.
+        ["--pin" as string]: cardH ? `max(96px, min(204px, calc(100vh - ${cardH}px - 32px)))` : "96px",
+      }}>
+      <div className="min-w-0 lg:sticky lg:top-[var(--pin)] lg:flex lg:min-h-[var(--card-h)] lg:flex-col lg:self-start">
         <Eyebrow light>Features</Eyebrow>
         <BlurText text="Everything a search needs, in one place" className="mt-4 max-w-[440px] text-[32px] leading-[1.1] sm:text-[40px]" />
         <ol className="mt-10 hidden space-y-3 lg:mt-auto lg:block lg:pt-10">
@@ -74,7 +79,7 @@ export function FeatureStack() {
             <Fragment key={f.n}>
             {/* Plain gap between cards while they scroll in; not sticky, so it never holds a card back. */}
             {i > 0 && <div aria-hidden className="hidden h-24 lg:block" />}
-            <div ref={(el) => { refs.current[i] = el; }} data-i={i} className="bg-ink-900 lg:sticky lg:top-24 lg:min-h-[var(--card-h)]" style={{ zIndex: i + 1 }}>
+            <div ref={(el) => { refs.current[i] = el; }} data-i={i} className="bg-ink-900 lg:sticky lg:top-[var(--pin)] lg:min-h-[var(--card-h)]" style={{ zIndex: i + 1 }}>
               <div className="lg:flex lg:min-h-[var(--card-h)] lg:flex-col">
               <div className="relative overflow-hidden rounded-2xl lg:flex lg:flex-1 lg:items-center">
                 <img src={f.img} alt="" className="absolute inset-0 size-full object-cover" />
