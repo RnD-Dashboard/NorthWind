@@ -40,7 +40,7 @@ export type Flow = {
 export function SolutionHero({ eyebrow, title, sub, img, flow }: { eyebrow: string; title: string; sub: string; img: string; flow: Flow }) {
   return (
     <section className="mx-auto max-w-[1360px] border-x border-black/[0.06] bg-white">
-      <div className={cn(pad, "grid grid-cols-[minmax(0,1fr)] gap-10 pb-6 pt-36 sm:pb-10 sm:pt-40 lg:grid-cols-2 lg:gap-14")}>
+      <div className={cn(pad, "grid grid-cols-[minmax(0,1fr)] gap-10 pb-6 pt-[141px] sm:pb-10 lg:grid-cols-2 lg:pt-[133px] lg:gap-14")}>
         <div className="flex flex-col justify-between gap-10 lg:py-2">
           <div>
             <FadeIn><Eyebrow>{eyebrow}</Eyebrow></FadeIn>

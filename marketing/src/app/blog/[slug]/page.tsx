@@ -29,7 +29,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       <Header />
       <main className="pt-16">
         <Shell>
-          <article className={`${pad} mx-auto max-w-[760px]`}>
+          <article className={`${pad} mx-auto max-w-[760px] !pt-[79px]`}>
             <Link href="/blog" className="inline-flex items-center gap-1.5 text-[13px] text-gray-500 hover:text-foreground"><ArrowLeft className="size-3.5" />All articles</Link>
             <div className="mt-8 flex items-center gap-2 text-[12px] text-gray-500">
               <span className="rounded-full bg-gray-50 px-2 py-0.5 ring-1 ring-black/[0.05]">{p.tag}</span>{p.m} · {p.date}

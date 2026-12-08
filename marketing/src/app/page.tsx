@@ -25,7 +25,7 @@ export default function Home() {
         {/* ---------------------------------------------------------- Hero */}
         <section className="relative isolate overflow-hidden pb-14">
           <HeroBackdrop />
-          <div className="mx-auto flex w-full max-w-[1000px] flex-col items-center px-5 pt-36 text-center sm:pt-40">
+          <div className="mx-auto flex w-full max-w-[1000px] flex-col items-center px-5 pt-[141px] text-center">
             <FadeIn><Eyebrow>AI sourcing for talent teams</Eyebrow></FadeIn>
             <BlurText as="h1" text="Describe the hire. Lasso finds the people worth talking to." className="mt-5 text-[44px] leading-[1.02] sm:text-[68px] lg:text-[80px] [text-wrap:balance]" step={24} />
             <BlurText as="p" by="word" delay={900} step={28} text="Write the brief the way you'd say it. Lasso searches, scores every profile against your criteria and helps you reach out from your own inbox." className="mt-6 max-w-[600px] text-[16px] leading-relaxed text-gray-700 sm:text-[18px]" />
@@ -144,7 +144,7 @@ export default function Home() {
 
         {/* ------------------------------------------- Features (dark) */}
         <section className="bg-ink-900 text-white">
-          <div className="mx-auto max-w-[1360px] border-x border-white/[0.08] p-6 py-20 sm:p-10 sm:py-24 lg:px-10 lg:pb-[140px] lg:pt-[140px]">
+          <div className="mx-auto max-w-[1360px] border-x border-white/[0.08] p-6 py-20 sm:p-10 sm:py-24 lg:px-10 lg:pb-[140px] lg:pt-[141px]">
             <FeatureStack />
           </div>
         </section>

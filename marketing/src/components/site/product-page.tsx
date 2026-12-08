@@ -24,7 +24,7 @@ const sec = "p-6 sm:p-10 lg:px-10 lg:py-14";
 export function ProductHero({ eyebrow, title, sub, shot, alt, bg = "/images/home-aud-inhouse.jpg" }: { eyebrow: string; title: string; sub: string; shot: string; alt: string; bg?: string }) {
   return (
     <section className="mx-auto max-w-[1360px] border-x border-black/[0.06] bg-white">
-      <div className={cn(pad, "grid gap-8 pb-14 pt-36 sm:pt-40 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16 lg:pb-16")}>
+      <div className={cn(pad, "grid gap-8 pb-14 pt-[141px] lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16 lg:pb-16")}>
         <div>
           <FadeIn><Eyebrow>{eyebrow}</Eyebrow></FadeIn>
           <BlurText as="h1" text={title} className="mt-5 max-w-[640px] text-[40px] leading-[1.04] sm:text-[56px] lg:text-[64px] [text-wrap:balance]" step={20} />

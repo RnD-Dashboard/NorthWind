@@ -29,7 +29,7 @@ export function PageHero({ eyebrow, title, sub, children }: { eyebrow: string; t
   return (
     <>
       <section className="mx-auto max-w-[1360px] border-x border-black/[0.06] bg-white">
-        <div className="flex flex-col items-center px-6 pb-14 pt-36 text-center sm:px-10 sm:pt-40 lg:pb-16">
+        <div className="flex flex-col items-center px-6 pb-14 pt-[141px] text-center sm:px-10 lg:pb-16">
           <FadeIn><Eyebrow>{eyebrow}</Eyebrow></FadeIn>
           <BlurText as="h1" text={title} className="mt-5 max-w-[760px] text-[40px] leading-[1.04] sm:text-[56px] lg:text-[64px] [text-wrap:balance]" step={20} />
           <BlurText as="p" by="word" delay={500} step={24} text={sub} className="mt-5 max-w-[520px] text-[16px] leading-relaxed text-gray-600 sm:text-[17px]" />
@@ -115,7 +115,7 @@ export function SiteFooter() {
       <img src="/images/footer.jpg" alt="" className="absolute inset-0 -z-20 size-full object-cover object-[50%_70%] fade-footer" />
       <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[50%] bg-gradient-to-b from-white via-white/60 to-transparent" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1/4 bg-gradient-to-t from-ink-900/30 to-transparent" />
-      <div className="mx-auto max-w-[1360px] px-6 pb-10 pt-24 sm:px-10 sm:pt-28 lg:px-10 lg:pt-32">
+      <div className="mx-auto max-w-[1360px] px-6 pb-10 pt-[151px] sm:px-10 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-24">
           <div>
             <BlurText text={"Stop searching. \n Start talking."} className="text-[40px] leading-[1.05] tracking-[-0.03em] sm:text-[52px]" />

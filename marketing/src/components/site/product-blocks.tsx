@@ -31,7 +31,7 @@ function Painting({ img, className, children }: { img: string; className?: strin
 export function CollageHero({ eyebrow, title, sub, img, children }: { eyebrow: string; title: string; sub: string; img: string; children: ReactNode }) {
   return (
     <section className="mx-auto max-w-[1360px] border-x border-black/[0.06] bg-white">
-      <div className={cn(pad, "pb-12 pt-36 sm:pt-40 lg:pb-14")}>
+      <div className={cn(pad, "pb-12 pt-[141px] lg:pb-14")}>
         <FadeIn><Eyebrow>{eyebrow}</Eyebrow></FadeIn>
         <BlurText as="h1" text={title} className="mt-5 max-w-[760px] text-[40px] leading-[1.04] sm:text-[56px] lg:text-[64px] [text-wrap:balance]" step={20} />
         <BlurText as="p" by="word" delay={500} step={24} text={sub} className="mt-5 max-w-[540px] text-[16px] leading-relaxed text-gray-600 sm:text-[17px]" />
