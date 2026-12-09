@@ -27,8 +27,8 @@ function Section({ id, title, children }: { id: string; title: string; children:
 function Item({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <h3 className="text-[17px] font-medium max-sm:m-title">{title}</h3>
-      <div className="mt-2 space-y-3 text-[15px] leading-relaxed text-gray-600 max-sm:mt-[7px] max-sm:m-body-s">{children}</div>
+      <h3 className="text-[17px] font-medium leading-5 max-sm:m-title">{title}</h3>
+      <div className="mt-[7px] space-y-3 text-[15px] leading-[24.5px] text-gray-600 max-sm:m-body-s">{children}</div>
     </div>
   );
 }
@@ -41,15 +41,15 @@ export default function LegalPage() {
         <PageHero eyebrow="Legal" title="Privacy & Terms" sub="How we handle your data, and the rules for using Lasso, in plain language." img="/images/meadow.jpg" />
 
         <Shell>
-          <div className={`${pad} grid gap-10 max-sm:gap-6 lg:grid-cols-[220px_1fr] lg:gap-16`}>
-            <nav className="lg:sticky lg:top-24 lg:self-start">
+          <div className={`${pad} grid gap-10 max-sm:gap-6`}>
+            <nav className="lg:hidden">
               <ul className="flex gap-4 text-[14px] max-sm:leading-5 lg:flex-col lg:gap-2">
                 <li><a href="#privacy" className="text-gray-600 hover:text-foreground">Privacy policy</a></li>
                 <li><a href="#terms" className="text-gray-600 hover:text-foreground">Terms of service</a></li>
               </ul>
             </nav>
 
-            <div className="max-w-[720px] space-y-20">
+            <div className="max-w-[720px] space-y-20 lg:pl-[284px] lg:max-w-none lg:[&>section]:max-w-[720px]">
               <Section id="privacy" title="Privacy policy">
                 <Item title="What we collect">
                   <p>Your account details (name, work email and company), the Google account you connect for sending email, the searches, collections, notes and sequences you create, and basic usage data such as pages visited and features used.</p>
