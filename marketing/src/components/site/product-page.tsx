@@ -170,7 +170,8 @@ export function StepsAccordion({ eyebrow, title, img, steps }: { eyebrow: string
         <BlurText text={title} className="mt-4 max-w-[460px] text-[32px] leading-[1.1] max-sm:mt-3 max-sm:m-h2 sm:text-[40px]" />
         <ol className="mt-10 max-sm:mt-8 border-t border-black/[0.08] lg:mt-auto">
           {steps.map((s, i) => (
-            <li key={s.title} className="border-b border-black/[0.08]">
+            <li key={s.title} className="relative border-b border-black/[0.08]">
+              {i === open && <span key={`${open}-${auto}`} className={cn("absolute -bottom-px left-0 z-10 h-px bg-ink-900", auto ? "fx-progress" : "w-full")} />}
               <button onClick={() => { setOpen(i); setAuto(false); }} className="flex w-full items-center justify-between gap-4 py-5 text-left max-sm:pt-[18px]">
                 <span className={cn("font-display text-[20px] leading-tight transition-colors max-sm:m-h4 sm:text-[22px]", i === open ? "text-foreground" : "text-gray-400")}>{s.title}</span>
                 <span className="font-mono text-[11px] text-gray-400 max-sm:m-mono">{String(i + 1).padStart(2, "0")}</span>
@@ -178,9 +179,6 @@ export function StepsAccordion({ eyebrow, title, img, steps }: { eyebrow: string
               <div className={cn("grid transition-[grid-template-rows] duration-500", i === open ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
                 <div className="overflow-hidden">
                   <p className="max-w-[440px] pb-5 text-[14px] leading-relaxed text-gray-500 max-sm:-mt-1 max-sm:m-body-s">{s.text}</p>
-                  <div className="mb-5 h-px w-full bg-black/[0.06]">
-                    {i === open && auto && <div key={open} className="fx-progress h-px bg-ink-900" />}
-                  </div>
                 </div>
               </div>
             </li>

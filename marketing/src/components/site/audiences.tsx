@@ -47,7 +47,7 @@ export function Audiences() {
   }, [i, inView]);
   return (
     <div ref={ref}>
-      <div role="tablist" aria-label="Who it's for" className="mx-auto flex w-fit max-w-full overflow-x-auto max-sm:mx-0 max-sm:w-full max-sm:gap-5 border-b border-black/[0.08] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div role="tablist" aria-label="Who it's for" className="mx-auto flex w-fit max-w-full overflow-x-auto max-sm:mx-0 max-sm:w-full max-sm:gap-5 shadow-[inset_0_-1px_0_rgb(0_0_0/0.08)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {TABS.map((t, k) => (
           <button
             key={t.key}
@@ -58,7 +58,7 @@ export function Audiences() {
           >
             {t.key}
             {k === i && (
-              <span key={`${i}-${inView}`} className="absolute bottom-0 left-0 h-[1.5px] bg-foreground" style={{ width: inView ? undefined : 0, animation: inView ? `fx-progress ${DURATION}ms linear forwards` : "none" }} />
+              <span key={`${i}-${inView}`} className="absolute bottom-0 left-0 h-px bg-foreground" style={{ width: inView ? undefined : 0, animation: inView ? `fx-progress ${DURATION}ms linear forwards` : "none" }} />
             )}
           </button>
         ))}
