@@ -114,7 +114,7 @@ export function SiteFooter() {
     <footer id="contact" className="relative isolate overflow-hidden">
       <img src="/images/footer.jpg" alt="" className="absolute inset-0 -z-20 size-full object-cover object-[50%_70%] fade-footer" />
       <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[50%] bg-gradient-to-b from-white via-white/60 to-transparent" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1/4 bg-gradient-to-t from-ink-900/30 to-transparent" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-[132px] bg-gradient-to-t from-ink-900/80 via-ink-900/42 via-50% to-transparent max-sm:h-[144px] max-sm:via-58%" />
       <div className="mx-auto max-w-[1360px] px-6 pb-10 pt-[151px] max-sm:px-5 max-sm:pb-[41px] max-sm:pt-20 sm:px-10 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-24">
           <div>
@@ -138,9 +138,9 @@ export function SiteFooter() {
             ))}
           </div>
         </div>
-        <div className="mt-[22vh] flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[15px] text-white/90 max-sm:mt-[183px] max-sm:flex-col max-sm:gap-y-1.5 max-sm:m-body-l sm:text-[17px]">
+        <div className="mt-[22vh] flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[15px] text-white text-shadow-[0_1px_3px_rgb(0_0_0/0.35)] max-sm:mt-[183px] max-sm:flex-col max-sm:gap-y-1.5 max-sm:m-body-l sm:text-[17px]">
           <span>© 2026 Lasso. All rights reserved.</span>
-          <span className="flex gap-4 text-[13px] max-sm:leading-[18px] sm:text-[14px]"><Link href="/legal#privacy" className="hover:underline">Privacy</Link><Link href="/legal#terms" className="hover:underline">Terms</Link></span>
+          <span className="flex gap-4 text-[13px] max-sm:leading-[18px] sm:text-[14px]"><Link href="/legal#privacy" className="underline hover:opacity-80">Privacy</Link><Link href="/legal#terms" className="underline hover:opacity-80">Terms</Link></span>
         </div>
       </div>
     </footer>
