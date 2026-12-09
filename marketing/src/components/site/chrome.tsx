@@ -48,7 +48,7 @@ export function Header() {
         <div className="ml-auto hidden items-center gap-2 md:flex">
           <Link href="/contact" className="rounded-md px-3 py-2 text-[14px] text-gray-800 transition-colors hover:text-foreground">Contact sales</Link>
           <Link href={`${APP_URL}/login`} className="rounded-md px-3 py-2 text-[14px] text-gray-800 transition-colors hover:text-foreground">Sign in</Link>
-          <Link href={`${APP_URL}/signup`} className="inline-flex h-9 items-center rounded-lg bg-ink-900 px-3.5 text-[14px] font-medium text-white shadow-[0_1px_2px_rgba(16,24,40,0.2)] transition-colors hover:bg-ink-800">Start free trial</Link>
+          <Link href={`${APP_URL}/signup`} className="fx-btn inline-flex h-9 items-center rounded-full bg-ink-900 px-4 text-[14px] font-medium text-white"><Roll>Start free trial</Roll></Link>
         </div>
         <button className="ml-auto grid size-9 place-items-center rounded-full bg-white/80 max-sm:rounded-lg md:hidden" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((o) => !o)}>
           {open ? <X className="size-4" /> : <Menu className="size-4" />}
@@ -58,8 +58,8 @@ export function Header() {
         <div className="fx-glass mx-4 mb-3 rounded-2xl p-2 md:hidden">
           <MobileNav onPick={() => setOpen(false)} />
           <div className="mt-1 grid grid-cols-2 gap-2 p-1">
-            <Link href={`${APP_URL}/login`} className="grid h-10 place-items-center rounded-full bg-white text-[13px] ring-1 ring-black/[0.06]">Sign in</Link>
-            <Link href={`${APP_URL}/signup`} className="grid h-10 place-items-center rounded-lg bg-ink-900 text-[13px] text-white">Start free trial</Link>
+            <Link href={`${APP_URL}/login`} className="fx-btn grid h-10 place-items-center rounded-full bg-white text-[13px] font-medium ring-1 ring-black/[0.06]"><Roll>Sign in</Roll></Link>
+            <Link href={`${APP_URL}/signup`} className="fx-btn grid h-10 place-items-center rounded-full bg-ink-900 text-[13px] font-medium text-white"><Roll>Start free trial</Roll></Link>
           </div>
         </div>
       )}
