@@ -56,12 +56,12 @@ export default function PricingPage() {
         <Shell>
           <div className={pad}>
             <div className="text-center"><Eyebrow>Compare plans</Eyebrow></div>
-            <BlurText text="Everything in each plan" className="mx-auto mt-4 text-center text-[32px] leading-[1.1] sm:text-[40px]" />
-            <FadeIn className="mt-10 overflow-x-auto">
-              <table className="w-full min-w-[560px] border-collapse text-[14px]">
+            <BlurText text="Everything in each plan" className="mx-auto mt-4 max-sm:mt-3 text-center text-[32px] leading-[1.1] max-sm:m-h2 sm:text-[40px]" />
+            <FadeIn className="mt-10 overflow-x-auto max-sm:mt-8">
+              <table className="w-full min-w-[560px] border-collapse text-[14px] max-sm:leading-5">
                 <thead>
                   <tr className="border-b border-black/[0.08] text-left">
-                    <th className="w-[40%] py-3 font-normal text-gray-500">Feature</th>
+                    <th className="w-[40%] py-3 font-normal text-gray-500 max-sm:w-[200px]">Feature</th>
                     {["Starter", "Growth", "Enterprise"].map((p) => <th key={p} className="py-3 text-center font-medium">{p}</th>)}
                   </tr>
                 </thead>

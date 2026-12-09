@@ -14,14 +14,14 @@ import { cn } from "@/lib/utils";
  * they'd type and the shortlist it returns. Same column, spacing and type as the home page.
  */
 
-const pad = "px-6 sm:px-10";
-const sec = "p-6 sm:p-10 lg:px-10 lg:py-14";
+const pad = "px-6 max-sm:px-5 sm:px-10";
+const sec = "p-6 max-sm:px-5 max-sm:py-10 sm:p-10 lg:px-10 lg:py-14";
 const card = "rounded-2xl bg-white ring-1 ring-black/[0.06] shadow-[0_24px_48px_-28px_rgba(16,24,40,0.45)]";
 const label = "font-mono text-[10px] uppercase tracking-[0.08em] text-gray-400";
 
 function Painting({ img, className, children }: { img: string; className?: string; children: ReactNode }) {
   return (
-    <div className={cn("relative overflow-hidden rounded-[28px]", className)}>
+    <div className={cn("relative overflow-hidden rounded-[28px] max-sm:rounded-[20px]", className)}>
       <img src={img} alt="" className="absolute inset-0 size-full object-cover" />
       <div className="absolute inset-0 bg-white/10" />
       <div className="relative size-full">{children}</div>
@@ -40,15 +40,15 @@ export type Flow = {
 export function SolutionHero({ eyebrow, title, sub, img, flow }: { eyebrow: string; title: string; sub: string; img: string; flow: Flow }) {
   return (
     <section className="mx-auto max-w-[1360px] border-x border-black/[0.06] bg-white">
-      <div className={cn(pad, "grid grid-cols-[minmax(0,1fr)] gap-10 pb-6 pt-[141px] sm:pb-10 lg:grid-cols-2 lg:pt-[133px] lg:gap-14")}>
-        <div className="flex flex-col justify-between gap-10 lg:py-2">
+      <div className={cn(pad, "grid grid-cols-[minmax(0,1fr)] gap-10 pb-6 pt-[141px] max-sm:gap-12 max-sm:pb-10 max-sm:pt-24 sm:pb-10 lg:grid-cols-2 lg:pt-[133px] lg:gap-14")}>
+        <div className="flex flex-col justify-between gap-10 max-sm:gap-4 lg:py-2">
           <div>
             <FadeIn><Eyebrow>{eyebrow}</Eyebrow></FadeIn>
-            <BlurText as="h1" text={title} className="mt-5 max-w-[560px] text-[40px] leading-[1.04] sm:text-[56px] lg:text-[64px] [text-wrap:balance]" step={20} />
+            <BlurText as="h1" text={title} className="mt-5 max-w-[560px] text-[40px] leading-[1.04] max-sm:mt-4 max-sm:m-display sm:text-[56px] lg:text-[64px] [text-wrap:balance]" step={20} />
           </div>
           <div>
-            <BlurText as="p" by="word" delay={500} step={24} text={sub} className="max-w-[460px] text-[16px] leading-relaxed text-gray-600 sm:text-[17px]" />
-            <FadeIn delay={800} className="mt-7 flex flex-wrap gap-2">
+            <BlurText as="p" by="word" delay={500} step={24} text={sub} className="max-w-[460px] text-[16px] leading-relaxed text-gray-600 max-sm:m-body-l sm:text-[17px]" />
+            <FadeIn delay={800} className="mt-7 flex flex-wrap gap-2 max-sm:mt-6">
               <PrimaryCta>Start free trial</PrimaryCta>
               <Link href="/contact" className="fx-btn inline-flex h-11 items-center rounded-full px-5 text-[14px] font-medium ring-1 ring-black/[0.08] hover:bg-gray-25">Book a demo</Link>
             </FadeIn>
@@ -56,7 +56,7 @@ export function SolutionHero({ eyebrow, title, sub, img, flow }: { eyebrow: stri
         </div>
         <FadeIn delay={300}>
           <Painting img={img}>
-            <div className="grid min-h-[460px] grid-cols-[minmax(0,1fr)] place-items-center p-4 sm:p-8 lg:min-h-[560px]">
+            <div className="grid min-h-[460px] grid-cols-[minmax(0,1fr)] place-items-center p-4 max-sm:px-5 max-sm:py-[25px] sm:p-8 lg:min-h-[560px]">
               <FlowCard flow={flow} />
             </div>
           </Painting>
@@ -164,11 +164,11 @@ export function PlatformColumns({ eyebrow, title }: { eyebrow: string; title: st
   return (
     <div className={sec}>
       <Eyebrow>{eyebrow}</Eyebrow>
-      <BlurText text={title} className="mt-4 max-w-[600px] text-[32px] leading-[1.1] sm:text-[40px] [text-wrap:balance]" />
-      <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-10 lg:mt-14 lg:grid-cols-3 lg:gap-6">
+      <BlurText text={title} className="mt-4 max-sm:mt-3 max-w-[600px] text-[32px] leading-[1.1] max-sm:m-h2 sm:text-[40px] [text-wrap:balance]" />
+      <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-10 max-sm:mt-8 max-sm:gap-8 lg:mt-14 lg:grid-cols-3 lg:gap-6">
         {cols.map((c, i) => (
           <FadeIn key={c.t} delay={i * 120}>
-            <Painting img={c.img} className="rounded-[24px]">
+            <Painting img={c.img} className="rounded-[24px] max-sm:rounded-2xl">
               <div className="flex h-[320px] items-end p-5">
                 <div className={cn(card, "flex h-[150px] w-full flex-col rounded-[20px] p-4")}>
                   <div className={cn(label, "flex items-center justify-between pb-3")}><span>{c.head}</span><span className="normal-case tracking-normal">{c.meta}</span></div>
@@ -176,9 +176,9 @@ export function PlatformColumns({ eyebrow, title }: { eyebrow: string; title: st
                 </div>
               </div>
             </Painting>
-            <div className="mt-5">
-              <span className="block text-[16px] font-medium">{c.t}</span>
-              <span className="mt-1 block max-w-[360px] text-[14px] leading-relaxed text-gray-500">{c.d}</span>
+            <div className="mt-5 max-sm:mt-6">
+              <span className="block text-[16px] font-medium max-sm:m-h3">{c.t}</span>
+              <span className="mt-1 block max-w-[360px] text-[14px] leading-relaxed text-gray-500 max-sm:mt-3 max-sm:m-body-s">{c.d}</span>
             </div>
           </FadeIn>
         ))}
@@ -200,17 +200,17 @@ export function SegmentRows({ items }: { items: Segment[] }) {
   return (
     <div className="divide-y divide-black/[0.06]">
       {items.map((s, i) => (
-        <div key={s.eyebrow} className={cn(sec, "grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-2 lg:gap-14")}>
-          <div className={cn("flex flex-col justify-between gap-8", i % 2 && "lg:order-2")}>
+        <div key={s.eyebrow} className={cn(sec, "grid grid-cols-[minmax(0,1fr)] gap-10 max-sm:gap-6 lg:grid-cols-2 lg:gap-14")}>
+          <div className={cn("flex flex-col justify-between gap-8 max-sm:gap-6", i % 2 && "lg:order-2")}>
             <div>
               <Eyebrow>{s.eyebrow}</Eyebrow>
-              <BlurText text={s.title} className="mt-4 max-w-[480px] text-[32px] leading-[1.1] sm:text-[40px] [text-wrap:balance]" />
-              <p className="mt-4 max-w-[440px] text-[15px] leading-relaxed text-gray-500">{s.text}</p>
+              <BlurText text={s.title} className="mt-4 max-w-[480px] text-[32px] leading-[1.1] max-sm:m-h2 sm:text-[40px] [text-wrap:balance]" />
+              <p className="mt-4 max-w-[440px] text-[15px] leading-relaxed text-gray-500 max-sm:m-body-l">{s.text}</p>
             </div>
-            <ul className="space-y-3">
+            <ul className="space-y-3 max-sm:space-y-[15px]">
               {s.points.map((x, k) => (
                 <FadeIn key={x} delay={k * 80}>
-                  <li className="flex items-center gap-3 text-[14px] text-gray-700"><span className="grid size-5 place-items-center rounded-full bg-ink-900 text-white"><Check className="size-3" strokeWidth={3} /></span>{x}</li>
+                  <li className="flex items-center gap-3 text-[14px] text-gray-700 max-sm:m-body-l"><span className="grid size-5 place-items-center rounded-full bg-ink-900 text-white"><Check className="size-3" strokeWidth={3} /></span>{x}</li>
                 </FadeIn>
               ))}
             </ul>

@@ -42,7 +42,7 @@ export function Header() {
   }, []);
   return (
     <header className={cn("fixed inset-x-0 top-0 z-50 transition-all duration-300", scrolled ? "fx-glass-bar border-b border-black/[0.05]" : "bg-transparent")}>
-      <div className="mx-auto flex h-16 max-w-[1360px] items-center gap-12 px-5 lg:px-10">
+      <div className="mx-auto flex h-16 max-w-[1360px] max-sm:h-14 items-center gap-12 px-5 lg:px-10">
         <Link href="/" aria-label="Lasso home" className="shrink-0"><Logo /></Link>
         <MegaNav />
         <div className="ml-auto hidden items-center gap-2 md:flex">
@@ -50,7 +50,7 @@ export function Header() {
           <Link href={`${APP_URL}/login`} className="rounded-md px-3 py-2 text-[14px] text-gray-800 transition-colors hover:text-foreground">Sign in</Link>
           <Link href={`${APP_URL}/signup`} className="inline-flex h-9 items-center rounded-lg bg-ink-900 px-3.5 text-[14px] font-medium text-white shadow-[0_1px_2px_rgba(16,24,40,0.2)] transition-colors hover:bg-ink-800">Start free trial</Link>
         </div>
-        <button className="ml-auto grid size-9 place-items-center rounded-full bg-white/80 md:hidden" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((o) => !o)}>
+        <button className="ml-auto grid size-9 place-items-center rounded-full bg-white/80 max-sm:rounded-lg md:hidden" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((o) => !o)}>
           {open ? <X className="size-4" /> : <Menu className="size-4" />}
         </button>
       </div>

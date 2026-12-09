@@ -70,16 +70,16 @@ export function HeroProduct({
   const p = useScrollProgress(600);
   const e = p * p * (3 - 2 * p);
   return (
-    <div className="relative mx-auto w-full max-w-[1200px] px-4 [perspective:1600px] sm:px-8">
+    <div className="relative mx-auto w-full max-w-[1200px] px-4 [perspective:1600px] max-sm:px-5 sm:px-8">
       <div
-        className="relative origin-top overflow-hidden rounded-[18px] bg-white/80 p-1.5 shadow-[0_40px_100px_-30px_rgba(16,24,40,0.55)] ring-1 ring-white/80 sm:rounded-[22px] sm:p-2"
+        className="relative origin-top overflow-hidden rounded-[18px] bg-white/80 p-1.5 max-sm:rounded-2xl max-sm:p-2 shadow-[0_40px_100px_-30px_rgba(16,24,40,0.55)] ring-1 ring-white/80 sm:rounded-[22px] sm:p-2"
         style={{ transform: e >= 1 ? "none" : `rotateX(${(1 - e) * 16}deg) scale(${0.93 + 0.07 * e})` }}
       >
         <div className="flex items-center gap-1.5 px-2 pb-2 pt-1 sm:px-3">
           <span className="size-2.5 rounded-full bg-black/10" /><span className="size-2.5 rounded-full bg-black/10" /><span className="size-2.5 rounded-full bg-black/10" />
           <span className="mx-auto hidden rounded-md bg-white/70 px-3 py-0.5 text-[11px] text-gray-500 ring-1 ring-black/[0.04] sm:block">app.lasso.ai</span>
         </div>
-        <div className="relative overflow-hidden rounded-[12px] ring-1 ring-black/[0.06] sm:rounded-[14px]">
+        <div className="relative overflow-hidden rounded-[12px] ring-1 ring-black/[0.06] max-sm:rounded-lg sm:rounded-[14px]">
           {/* Sized exactly to the window (1120px wide at rest) for 1x, 2x and 3x screens, so the browser never has to blur it down. */}
           <img
             src={src}

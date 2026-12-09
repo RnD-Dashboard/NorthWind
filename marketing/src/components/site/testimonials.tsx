@@ -32,24 +32,24 @@ function Story({ s, open, onOpen }: { s: (typeof STORIES)[number]; open: boolean
       onMouseEnter={onOpen}
       onClick={onOpen}
       className={cn(
-        "relative flex min-h-[340px] cursor-pointer flex-col overflow-hidden rounded-[24px] bg-white p-6 ring-1 ring-black/[0.06] transition-[flex-grow,background-color] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] max-md:min-h-0",
+        "relative flex min-h-[340px] cursor-pointer flex-col overflow-hidden rounded-[24px] bg-white p-6 ring-1 max-sm:rounded-2xl ring-black/[0.06] transition-[flex-grow,background-color] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] max-md:min-h-0",
         open ? "flex-[4]" : "flex-[1] hover:bg-gray-25",
       )}
     >
-      <img src={s.logo} alt={s.company} className={cn("h-7 w-auto self-start transition-all duration-500", open ? "opacity-100" : "opacity-40 grayscale")} />
+      <img src={s.logo} alt={s.company} className={cn("h-7 w-auto self-start transition-all duration-500 max-sm:h-6", open ? "opacity-100" : "opacity-40 grayscale")} />
 
       {/* Open state */}
-      <div className={cn("mt-auto transition-all duration-500 max-md:mt-5", open ? "translate-y-0 opacity-100 delay-150" : "pointer-events-none absolute inset-x-6 bottom-6 translate-y-3 opacity-0 max-md:hidden")}>
+      <div className={cn("mt-auto transition-all duration-500 max-md:mt-5 max-sm:mt-[22px]", open ? "translate-y-0 opacity-100 delay-150" : "pointer-events-none absolute inset-x-6 bottom-6 translate-y-3 opacity-0 max-md:hidden")}>
         <img src={s.a} alt="" className="h-[72px] w-[100px] rounded-lg object-cover object-[50%_25%]" />
         <div className="mt-5 flex items-end justify-between gap-6 max-sm:flex-col max-sm:items-start">
           <div className="max-w-[440px]">
-            <p className="text-[16px] leading-relaxed text-foreground">&ldquo;{s.q}&rdquo;</p>
-            <div className="mt-3 text-[13px] font-medium">{s.n}</div>
-            <div className="text-[12px] text-gray-500">{s.r}, {s.company}</div>
+            <p className="text-[16px] leading-relaxed text-foreground max-sm:leading-6">&ldquo;{s.q}&rdquo;</p>
+            <div className="mt-3 text-[13px] font-medium max-sm:leading-[18px]">{s.n}</div>
+            <div className="text-[12px] text-gray-500 max-sm:mt-px max-sm:m-label">{s.r}, {s.company}</div>
           </div>
           <div className="shrink-0 border-l border-black/[0.08] pl-4 max-sm:border-l-0 max-sm:pl-0">
-            <div className="text-[22px] font-medium tabular-nums tracking-[-0.02em]">{v}{s.unit}</div>
-            <div className="text-[12px] text-gray-500">{s.l}</div>
+            <div className="text-[22px] font-medium tabular-nums tracking-[-0.02em] max-sm:m-stat-s">{v}{s.unit}</div>
+            <div className="text-[12px] text-gray-500 max-sm:m-label">{s.l}</div>
           </div>
         </div>
       </div>

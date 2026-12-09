@@ -75,7 +75,7 @@ export function FadeIn({ children, className, delay = 0 }: { children: ReactNode
 /** Small section label: orange dot + text. */
 export function Eyebrow({ children, className, light }: { children: ReactNode; className?: string; light?: boolean }) {
   return (
-    <span className={cn("inline-flex items-center gap-2 text-[12px]", light ? "text-white/70" : "text-gray-500", className)}>
+    <span className={cn("inline-flex items-center gap-2 text-[12px] max-sm:m-label", light ? "text-white/70" : "text-gray-500", className)}>
       <span className="size-1.5 rounded-[2px] bg-brand-500" />
       {children}
     </span>

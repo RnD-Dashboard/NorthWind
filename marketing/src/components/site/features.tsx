@@ -52,7 +52,7 @@ export function FeatureStack() {
   const go = (i: number) => refs.current[i]?.scrollIntoView({ behavior: "smooth", block: "center" });
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16" style={{
+    <div className="grid gap-10 max-sm:gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-16" style={{
         ["--card-h" as string]: cardH ? `${cardH}px` : "auto",
         // Pin where the content already sits when the dark section meets the nav (64px nav + 140px section padding),
         // so nothing slides up under the nav first. Short screens pin higher so the whole card still fits.
@@ -60,7 +60,7 @@ export function FeatureStack() {
       }}>
       <div className="min-w-0 lg:sticky lg:top-[var(--pin)] lg:flex lg:min-h-[var(--card-h)] lg:flex-col lg:self-start">
         <Eyebrow light>Features</Eyebrow>
-        <BlurText text="Everything a search needs, in one place" className="mt-4 max-w-[440px] text-[32px] leading-[1.1] sm:text-[40px]" />
+        <BlurText text="Everything a search needs, in one place" className="mt-4 max-w-[440px] text-[32px] leading-[1.1] max-sm:mt-3 max-sm:m-h2 sm:text-[40px]" />
         <ol className="mt-10 hidden space-y-3 lg:mt-auto lg:block lg:pt-10">
           {FEATURES.map((f, i) => (
             <li key={f.n}>
@@ -72,7 +72,7 @@ export function FeatureStack() {
         </ol>
       </div>
 
-      <div className="flex min-w-0 flex-col gap-16 lg:gap-0">
+      <div className="flex min-w-0 flex-col gap-16 max-sm:gap-8 lg:gap-0">
         {FEATURES.map((f, i) => {
           const Kit = f.kit;
           return (
@@ -86,11 +86,11 @@ export function FeatureStack() {
                 <div className="absolute inset-0 bg-ink-900/10" />
                 <div data-kit className="relative w-full px-5 py-10 sm:px-10 sm:py-12"><Kit className="mx-auto max-w-[460px]" /></div>
               </div>
-              <div data-caption className="mt-5 grid gap-3 sm:grid-cols-[1.1fr_1fr] sm:gap-8">
-                <h3 className="font-display text-[24px] leading-[1.15] text-white">{f.title}</h3>
+              <div data-caption className="mt-5 grid gap-3 max-sm:mt-6 sm:grid-cols-[1.1fr_1fr] sm:gap-8">
+                <h3 className="font-display text-[24px] leading-[1.15] text-white max-sm:m-h3">{f.title}</h3>
                 <div>
-                  <p className="text-[14px] leading-relaxed text-white/50">{f.d}</p>
-                  {"href" in f && f.href && <Link href={f.href} className="mt-3 inline-flex items-center gap-1 text-[13px] text-white/85 hover:text-white">Learn more<ArrowRight className="size-3.5" /></Link>}
+                  <p className="text-[14px] leading-relaxed text-white/50 max-sm:m-body-s">{f.d}</p>
+                  {"href" in f && f.href && <Link href={f.href} className="mt-3 inline-flex items-center gap-1 text-[13px] text-white/85 max-sm:mt-2 max-sm:h-11 max-sm:m-label hover:text-white">Learn more<ArrowRight className="size-3.5" /></Link>}
                 </div>
               </div>
               </div>
