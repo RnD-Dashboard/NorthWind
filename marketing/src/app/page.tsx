@@ -238,7 +238,7 @@ export default function Home() {
                 ))}
               </div>
             </div>
-            <div className="grid min-w-0 border border-black/[0.08] max-sm:overflow-hidden max-sm:rounded-2xl md:grid-cols-3">
+            <div className="grid min-w-0 overflow-hidden rounded-[24px] border border-black/[0.08] max-sm:rounded-2xl md:grid-cols-3">
               {[
                 [UserCheck, "You approve every message", "Nothing goes out until you've read it. Edit any draft before it sends."],
                 [Sparkles, "Every score is explained", "See which criteria each person meets, so you can trust the shortlist."],
