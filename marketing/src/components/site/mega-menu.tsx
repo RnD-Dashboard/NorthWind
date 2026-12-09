@@ -104,24 +104,36 @@ export function MegaNav() {
 /** Phone navigation: each menu becomes an expandable group inside the slide-down panel. */
 export function MobileNav({ onPick }: { onPick: () => void }) {
   const [open, setOpen] = useState<string | null>(null);
+  const row = "flex w-full items-center justify-between border-b border-black/[0.06] py-4 text-left text-[18px] leading-[26px] text-foreground max-sm:m-title";
   return (
-    <div>
+    <nav aria-label="Mobile">
       {MENU.map((g) => (
-        <div key={g.label}>
-          <button onClick={() => setOpen((o) => (o === g.label ? null : g.label))} className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-[14px] hover:bg-black/[0.04]">
-            {g.label}<ChevronDown className={cn("size-4 text-gray-500 transition-transform", open === g.label && "rotate-180")} />
+        <div key={g.label} className="border-b border-black/[0.06]">
+          <button onClick={() => setOpen((o) => (o === g.label ? null : g.label))} aria-expanded={open === g.label} className={cn(row, "border-b-0")}>
+            {g.label}<ChevronDown className={cn("size-5 transition-transform duration-300", open === g.label && "rotate-180")} />
           </button>
           {open === g.label && (
-            <div className="mb-1 ml-3 border-l border-black/[0.08] pl-2">
-              {g.items.map((it) => it.href
-                ? <Link key={it.label} href={it.href} onClick={onPick} className="block rounded-lg px-3 py-2 text-[13.5px] text-gray-700 hover:bg-black/[0.04]">{it.label}</Link>
-                : <div key={it.label} className="flex items-center gap-2 px-3 py-2 text-[13.5px] text-gray-400">{it.label}<Soon /></div>)}
+            <div className="space-y-1 pb-4">
+              {g.items.map((it) => {
+                const body = (
+                  <>
+                    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-gray-50 ring-1 ring-inset ring-black/[0.05]"><it.icon className="size-4 text-gray-600" /></span>
+                    <span className="min-w-0">
+                      <span className="flex items-center gap-2 text-[14px] font-medium leading-5 max-sm:m-body-s-m">{it.label}{!it.href && <Soon />}</span>
+                      <span className="mt-0.5 block text-[13px] leading-[18px] text-gray-500 max-sm:m-label">{it.text}</span>
+                    </span>
+                  </>
+                );
+                return it.href
+                  ? <Link key={it.label} href={it.href} onClick={onPick} className="flex gap-3 py-2">{body}</Link>
+                  : <div key={it.label} className="flex gap-3 py-2 opacity-60">{body}</div>;
+              })}
             </div>
           )}
         </div>
       ))}
-      {LINKS.map((l) => <Link key={l.href} href={l.href} onClick={onPick} className="block rounded-xl px-3 py-2.5 text-[14px] hover:bg-black/[0.04]">{l.label}</Link>)}
-      <Link href="/contact" onClick={onPick} className="block rounded-xl px-3 py-2.5 text-[14px] hover:bg-black/[0.04]">Contact sales</Link>
-    </div>
+      {LINKS.map((l) => <Link key={l.href} href={l.href} onClick={onPick} className={row}>{l.label}</Link>)}
+      <Link href="/contact" onClick={onPick} className={row}>Contact sales</Link>
+    </nav>
   );
 }
